@@ -274,12 +274,15 @@ a{color:inherit;text-decoration:none}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,o
 .mt-av img{width:22px;height:22px;border-radius:6px}
 .mt-av i{position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#3ddba5;box-shadow:0 0 0 2px #fff;animation:mtlive 2s ease-out infinite}
 @keyframes mtlive{0%{box-shadow:0 0 0 2px #fff,0 0 0 2px rgba(23,166,115,.5)}100%{box-shadow:0 0 0 2px #fff,0 0 0 9px rgba(23,166,115,0)}}
-.mt .dh{max-width:900px;margin-top:22px;font-size:clamp(34px,4vw,64px);color:var(--ink)}
-.mt .dh .l2{color:var(--b)}
-.mt-lede{max-width:560px;margin-top:20px;font:400 17px/1.65 var(--T);color:var(--sl)}
-.mt-promise{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
-.mt-promise span{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:999px;background:rgba(229,72,77,.06);border:1px solid rgba(229,72,77,.22);font:500 13px/1 var(--T);color:#a8262b}
-.mt-promise span:before{content:"✕";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(229,72,77,.12);color:#cc3439;font:700 9.5px/1 var(--T)}
+.mt .dh{max-width:860px;margin-top:26px;font-size:clamp(34px,4.3vw,68px);line-height:1.02;color:var(--ink)}
+.mt .dh>span{text-wrap:balance}
+.mt .dh>span:first-child{font-size:max(.4em,17px);font-weight:500;line-height:1.2;letter-spacing:-.01em;color:var(--sl)}
+.mt .dh .l2{margin-top:.14em;font-size:1em;color:var(--ink)}
+.mt .dh .l2 .hl{color:var(--b)}
+.mt-lede{max-width:520px;margin-top:22px;font:400 17px/1.6 var(--T);color:var(--sl);text-wrap:balance}
+.mt-promise{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:22px}
+.mt-promise span{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1 var(--T);color:var(--ink)}
+.mt-promise span:before{content:"";width:18px;height:18px;border-radius:50%;background:rgba(23,166,115,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5.2 9.3l2.5 2.5 5.1-5.4' fill='none' stroke='%230f8a5c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
 .mt-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:56px}
 .mt-go{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 7px 0 22px;border-radius:999px;background:#fff;color:var(--nv);font:600 14.5px/1 var(--T);transition:box-shadow .25s}
 .mt-go span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--b);color:#fff;transition:transform .25s}
@@ -551,12 +554,6 @@ html:not(.js) .ax-lines li,.ax.ax-static .ax-lines li{position:static;grid-area:
 /* the run: one long line that glides across the screen in perspective (transform set by JS) */
 .tp-run{width:100%;min-width:0;contain:inline-size;margin-top:clamp(20px,4vh,40px);text-align:left;overflow:visible;transform:rotateY(-12deg);transform-style:preserve-3d}
 .js .tp-run .tp-q{display:inline-block;margin:0;white-space:nowrap;font-size:clamp(64px,10.5vw,190px);line-height:1.05;will-change:transform}
-/* stat cards that fade in above the line */
-.tp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,220px));margin-top:clamp(18px,3vh,30px);border-left:1px solid rgba(127,160,255,.12)}
-.tp-st{padding:14px 20px 16px;border-right:1px solid rgba(127,160,255,.12);text-align:left;opacity:var(--k,1);transform:translateY(calc((1 - var(--k,1))*18px))}
-.tp-st b{display:block;font:600 clamp(26px,2.4vw,38px)/1 var(--T);letter-spacing:-.02em;color:#fff}.tp-st b i{font-style:normal;color:var(--sky)}
-.tp-st span{display:block;margin-top:8px;font:400 12.5px/1.45 var(--T);color:rgba(214,224,255,.55)}
-@media(max-width:700px){.tp-stats{grid-template-columns:repeat(3,minmax(0,1fr));width:calc(100% - 32px)}.tp-st{padding:10px 10px 12px}.tp-st span{font-size:11px}}
 .tp-q{margin-top:26px;font:600 clamp(34px,5.2vw,86px)/1 var(--D);letter-spacing:-.01em;text-transform:uppercase;color:#fff}
 .tp-q em{font-style:normal}
 .tp-q .tw{color:rgba(214,224,255,.14);transition:color .4s,text-shadow .4s}
@@ -889,6 +886,41 @@ html.pl{overflow:hidden;scrollbar-gutter:stable}
 .dh .l2{font-size:1.08em}
 .bx h3{text-transform:none;font-weight:600;font-size:22px;letter-spacing:-.015em}
 .wm{padding-right:.1em;margin-right:-.1em}
+/* ===== continuity: one camera move from top to bottom =====
+   1. every light/dark change uses the same tall, eased melt and overlaps the section it leaves
+   2. pinned scenes dissolve out (--x 0..1 from JS) instead of being cut off where the pin ends
+   3. a chapter rail on the right edge carries you through the whole page */
+.hx:after{display:block;z-index:2;height:clamp(140px,24vh,260px);background:linear-gradient(rgba(5,10,31,0),var(--nv) 85%)}
+.fade-dk{height:clamp(240px,40vh,420px);margin-top:-14vh;z-index:3;background:radial-gradient(50% 34% at 50% 62%,rgba(47,91,255,.2),transparent 100%),radial-gradient(30% 28% at 50% 40%,rgba(90,200,250,.12),transparent 100%),linear-gradient(180deg,var(--blend))}
+#faq{padding-top:clamp(220px,34vh,360px);padding-bottom:clamp(110px,16vh,170px)}
+/* who rises into the melt: its top is see-through, so the cards arrive while the light is still fading */
+.fade-dk+.hz{z-index:4;margin-top:-22vh;background:linear-gradient(rgba(5,10,31,0),var(--nv) 22vh)}
+#faq:after{height:clamp(240px,40vh,420px);background:radial-gradient(50% 34% at 50% 40%,rgba(47,91,255,.2),transparent 100%),radial-gradient(30% 28% at 50% 62%,rgba(90,200,250,.12),transparent 100%),linear-gradient(0deg,var(--blend))}
+.tn{--x:0}
+.js .tn-field,.js .tn-count{opacity:calc(1 - var(--x))}
+/* the last step (with its CTA) holds on longer than the chips, then lifts away */
+.js .tn-st.on{opacity:calc(1 - max(0,var(--x) - .5)*1.7);transform:translateY(calc(max(0,var(--x) - .5)*-96px))}
+
+@media(min-width:961px){.js .hz{--x:0}.js .hz-in{opacity:calc(1 - var(--x)*.7);transform:translateY(calc(var(--x)*-40px)) scale(calc(1 - var(--x)*.03))}}
+/* the chapter rail */
+.rail{position:fixed;right:clamp(14px,1.6vw,26px);top:50%;z-index:49;display:flex;flex-direction:column;align-items:flex-end;height:min(46vh,420px);transform:translateY(-50%);opacity:0;transition:opacity .6s,color .45s;color:var(--ink);pointer-events:none}
+.rail.show{opacity:1}.rail.on-dk{color:#fff}
+.rail:before{content:"";position:absolute;right:-6px;top:-14px;bottom:-14px;width:20px;border-radius:999px;background:rgba(238,241,247,.6);box-shadow:inset 0 0 0 1px rgba(10,26,74,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .45s}
+.rail.on-dk:before{background:rgba(5,10,31,.5);box-shadow:inset 0 0 0 1px rgba(127,160,255,.12)}
+.rail-tr{position:absolute;right:3px;top:0;bottom:0;width:1.5px;border-radius:1px;background:currentColor;opacity:.16}
+.rail-fill{position:absolute;right:3px;top:0;width:1.5px;height:100%;border-radius:1px;background:linear-gradient(var(--sky),var(--b));transform:scaleY(var(--rp,0));transform-origin:top;box-shadow:0 0 10px rgba(90,200,250,.6)}
+.rail a{position:absolute;right:0;top:var(--at);display:flex;align-items:center;gap:12px;margin-top:-9px;padding:4px 0 4px 10px;pointer-events:auto;color:inherit}
+.rail a i{flex:none;order:2;width:7.5px;height:7.5px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1.5px currentColor;opacity:.4;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+.rail.on-dk a i{background:var(--nv)}
+.rail a span{font:500 10.5px/1 var(--M);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateX(8px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.rail a span{padding:5px 9px;border-radius:999px;background:rgba(238,241,247,.82);box-shadow:inset 0 0 0 1px rgba(10,26,74,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rail.on-dk a span{background:rgba(5,10,31,.78);box-shadow:inset 0 0 0 1px rgba(127,160,255,.14)}
+.rail a.past i{opacity:.75;background:currentColor}
+.rail a[aria-current="true"] i{opacity:1;transform:scale(1.5);background:var(--sky);box-shadow:0 0 0 1.5px var(--sky),0 0 12px var(--sky)}
+.rail a[aria-current="true"] span,.rail a:hover span,.rail a:focus-visible span{opacity:.85;transform:none}
+.rail a:focus-visible{outline:none}.rail a:focus-visible i{outline:2px solid var(--b);outline-offset:3px}
+@media(max-width:1100px){.rail{display:none}}
+@media(prefers-reduced-motion:reduce){.rail,.rail a i,.rail a span{transition:none}}
 </style>
 </head>
 <body>
@@ -1042,7 +1074,6 @@ requestAnimationFrame(frame);
   <div class="tp-pin">
     <div class="tp-a" id="tpA">
       <p class="lbl lt">The turning point</p>
-      <div class="tp-stats" aria-hidden="true"><p class="tp-st"><b>6<i> tools</i></b><span>in one workspace</span></p><p class="tp-st"><b>1<i> place</i></b><span>for keywords, links, rankings and audits</span></p><p class="tp-st"><b>0<i> sheets</i></b><span>to keep in sync by hand</span></p></div>
       <div class="tp-run"><h2 class="tp-q" id="tpQ">What if everything you need for SEO was in <em>one place?</em></h2></div>
       <p class="tp-hint" aria-hidden="true">Keep scrolling</p>
     </div>
@@ -1096,9 +1127,9 @@ requestAnimationFrame(frame);
 <section class="mt" id="meet" aria-labelledby="meetTitle"><div class="w">
   <div class="mt-hd">
     <p class="mt-badge" data-rv><span class="mt-av" aria-hidden="true"><img src="assets/scoutly-mark.svg" alt="" width="22" height="22"><i></i></span>Meet your SEO investigation partner</p>
-    <h2 class="dh" id="meetTitle"><span data-scr>Hi, I’m Scoutly.</span> <span class="l2" data-scr>Let’s find your next growth opportunity.</span></h2>
-    <p class="mt-lede" data-rv>I explore your website, check the signals that matter and turn scattered SEO data into a clear action plan.</p>
-    <p class="mt-promise" data-rv><span>No confusing reports</span><span>No guessing where to start</span></p>
+    <h2 class="dh" id="meetTitle"><span data-scr>Hi, I’m Scoutly.</span> <span class="l2" data-scr>Let’s find your next <span class="hl">growth opportunity.</span></span></h2>
+    <p class="mt-lede" data-rv>I explore your website, check the signals that matter and turn scattered SEO data into one clear action plan.</p>
+    <p class="mt-promise" data-rv><span>Findings in plain language</span><span>A clear place to start</span><span>Fixes you can re-check</span></p>
   </div>
   <div class="sc" id="sc">
     <svg class="sc-lines" id="scLines" aria-hidden="true"><path style="--c:#2f9fd8" pathLength="1"/><path style="--c:#7a5cff" pathLength="1"/><path style="--c:#17a673" pathLength="1"/></svg>
@@ -1248,8 +1279,30 @@ function prog(el){var r=el.getBoundingClientRect(),d=el.offsetHeight-innerHeight
 var ready=!document.getElementById('pl');addEventListener('scoutly:ready',function(){ready=true;flushScr()});
 
 /* header: switch to light text over dark sections */
-var hd=$('nav'),darks=q('.dk');
-function hdTheme(){var on=false;for(var i=0;i<darks.length;i++){var r=darks[i].getBoundingClientRect();if(r.top<=34&&r.bottom>=34){on=true;break}}hd.classList.toggle('on-dk',on)}
+var hd=$('nav'),darks=q('.dk,.fade,#faq');
+/* is the page dark at viewport y? fades count as dark on their dark half; the FAQ only across the top half of its melt */
+function darkAt(y){for(var i=0;i<darks.length;i++){var e=darks[i],r=e.getBoundingClientRect();if(r.top>y||r.bottom<y)continue;
+    if(e.classList.contains('dk'))return true;
+    if(e.id==='faq'){var fh=parseFloat(getComputedStyle(e,':after').height)||0;if(y-r.top<fh*.5)return true;continue}
+    var f=(y-r.top)/(r.height||1);if(e.classList.contains('fade-dk')?f>.5:f<.5)return true}
+  return false}
+function hdTheme(){hd.classList.toggle('on-dk',darkAt(34));if(rail)rail.classList.toggle('on-dk',darkAt(innerHeight/2))}
+
+/* chapter rail: one thread through the page; dots sit where each chapter starts, the line fills as you go */
+var CH=[['scan','Intro'],['problem','The problem'],['turn','Turning point'],['features','The tools'],['meet','Meet Scoutly'],['how','How it works'],['who','Who it’s for'],['faq','FAQ']];
+var rail=null,railA=[],railAt=[],railCur=-1,railMax=1;
+(function(){var nav=document.createElement('nav');nav.className='rail';nav.setAttribute('aria-label','Page sections');
+  nav.innerHTML='<span class="rail-tr"></span><span class="rail-fill"></span>';
+  CH.forEach(function(c,i){var el=$(c[0]);if(!el)return;var a=document.createElement('a');a.href='#'+c[0];a.innerHTML='<span>'+c[1]+'</span><i></i>';
+    a.addEventListener('click',function(e){e.preventDefault();scrollTo({top:railAt[i]+2,behavior:RM?'auto':'smooth'})});nav.appendChild(a);railA.push({a:a,el:el})});
+  document.body.appendChild(nav);rail=nav})();
+function railMeasure(){railMax=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  railA.forEach(function(o,i){railAt[i]=o.el.getBoundingClientRect().top+scrollY;o.a.style.setProperty('--at',(Math.min(1,railAt[i]/railMax)*100).toFixed(2)+'%')})}
+function railScroll(){var y=scrollY,p=clamp(y/railMax,0,1),n=0;rail.style.setProperty('--rp',p.toFixed(4));
+  for(var i=0;i<railAt.length;i++)if(y>=railAt[i]-innerHeight*.35)n=i;
+  rail.classList.toggle('show',y>innerHeight*.5);
+  if(n!==railCur){railCur=n;railA.forEach(function(o,i){o.a.setAttribute('aria-current',i===n?'true':'false');o.a.classList.toggle('past',i<n)})}}
+railMeasure();addEventListener('resize',railMeasure);addEventListener('load',railMeasure);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(railMeasure);
 
 /* book a demo (early access: nothing is sent) */
 var dlg=$('demo'),dform=$('demoForm');
@@ -1360,7 +1413,7 @@ var tp=$('turn'),tpQ=$('tpQ'),tpA=$('tpA'),tpB=$('tpB'),tpChips=q('.bm-c',tp),tp
   ns.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(\s+)/).forEach(function(w){if(!w)return;
     if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}var s=document.createElement('span');s.className='tw';s.textContent=w;f.appendChild(s)});
     t.parentNode.replaceChild(f,t)})})();
-var tpW=q('.tw',tpQ),tpStatic=RM,tpLast={},tpStats=q('.tp-st',tp),tpQW=0,TP_RY=-16;
+var tpW=q('.tw',tpQ),tpStatic=RM,tpLast={},tpQW=0,TP_RY=-16;
 /* word centres along the line (measured untransformed), and the line's full width */
 /* layout offsets, so neither the slide nor the stage tilt skews the measurement */
 function tpMeasure(){tpQW=tpQ.offsetWidth;var q0=tpQ.offsetLeft;tpW.forEach(function(w){w.__c=w.offsetLeft-q0+w.offsetWidth/2;w.__l=null})}
@@ -1371,7 +1424,6 @@ function turn(){if(tpStatic)return;var r=tp.getBoundingClientRect();if(r.bottom<
   var vw=innerWidth,g=band(p,0,.52),start=vw*.3,end=vw*.42-tpQW,tx=start+(end-start)*g;
   tpQ.style.transform='translate3d('+tx.toFixed(1)+'px,0,0)';
   tpW.forEach(function(w){var lit=tx+w.__c<vw*.6;if(w.__l!==lit){w.__l=lit;w.classList.toggle('lit',lit)}});
-  tpStats.forEach(function(st,i){st.style.setProperty('--k',ss(-.04+i*.09,.05+i*.09,p).toFixed(3))});
   var x=ss(.54,.64,p);tpA.style.opacity=(1-x).toFixed(3);tpA.style.transform='translateY('+(-60*x).toFixed(1)+'px) scale('+(1-.06*x).toFixed(3)+')';
   tpB.style.opacity=x.toFixed(3);tpB.style.transform='translateY('+(40*(1-x)).toFixed(1)+'px)';
   tpA.style.visibility=x>=1?'hidden':'';tpB.style.visibility=x<=0?'hidden':'';
@@ -1414,7 +1466,7 @@ for(var c3=0;c3<34;c3++){var d=document.createElement('div'),lab=CHIP[c3%CHIP.le
   chips.push({el:d,a:Math.random()*Math.PI*2,r:.35+Math.random()*.65,z:Math.random(),rot:(Math.random()-.5)*40})}
 var drift=0,tnVis=false;
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){tnVis=e[0].isIntersecting}).observe(tn);
-function tunnel(p){var W=field.clientWidth,H=field.clientHeight;
+function tunnel(p){var W=field.clientWidth,H=field.clientHeight;tn.style.setProperty('--x',RM?0:ss(.9,1,p).toFixed(3));
   chips.forEach(function(c){var z=(c.z+p*2.4+drift)%1,s=.25+z*z*2.2,x=Math.cos(c.a)*c.r*W*.55*(.3+z*1.2),y=Math.sin(c.a)*c.r*H*.55*(.3+z*1.2);
     var o=z<.1?z/.1:z>.82?(1-z)/.18:1;if(Math.abs(x)<300&&Math.abs(y)<140)o*=.25;
     c.el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+s.toFixed(3)+') rotate('+(c.rot*(1-z)).toFixed(1)+'deg)';c.el.style.opacity=o.toFixed(3)});
@@ -1422,7 +1474,7 @@ function tunnel(p){var W=field.clientWidth,H=field.clientHeight;
 
 /* ---------- 4. audiences: cards slide sideways while pinned ---------- */
 var hz=$('who'),track=$('hzTrack');
-function horizontal(){if(innerWidth<961){track.style.transform='';return}var p=prog(hz),max=track.scrollWidth-track.clientWidth;track.style.transform='translate3d('+(-max*ss(.05,.92,p)).toFixed(1)+'px,0,0)'}
+function horizontal(){if(innerWidth<961){track.style.transform='';return}var p=prog(hz),max=track.scrollWidth-track.clientWidth;hz.style.setProperty('--x',RM?0:ss(.93,1,p).toFixed(3));track.style.transform='translate3d('+(-max*ss(.05,.92,p)).toFixed(1)+'px,0,0)'}
 
 /* ---------- 5. ecosystem: the explorer follows the scroll. The section pins and each stretch of scrolling belongs to one tool;
    the active tab's bar fills as you go, and a click or an arrow key scrolls to that tool's stretch ---------- */
@@ -1464,7 +1516,7 @@ ftMark.addEventListener('pointerleave',function(){ftHover=false});
 
 /* drive everything from scroll */
 var queued=false;
-function frame(){queued=false;hdTheme();
+function frame(){queued=false;hdTheme();railScroll();
   heroScroll();
   if(tnVis||tstage<0)tunnel(prog(tn));turn();horizontal();pbScroll();exScroll();meetScroll()}
 function req(){if(!queued){queued=true;requestAnimationFrame(frame)}}
