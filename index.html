@@ -711,16 +711,6 @@ html:not(.js) .ax-lines li,.ax.ax-static .ax-lines li{position:static;grid-area:
 .fq-in{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,90px);align-items:start}
 .fq-side{position:sticky;top:110px}
 .fq-sub{margin-top:18px;max-width:420px;font:400 16.5px/1.6 var(--T);color:var(--sl)}
-.fq-help{position:relative;overflow:hidden;margin-top:30px;max-width:420px;padding:24px;border-radius:22px;background:linear-gradient(160deg,#10205a,#050a1f 70%);color:#fff;box-shadow:0 40px 80px -40px rgba(10,26,74,.6)}
-.fq-help:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(90,200,250,.35),transparent 70%);pointer-events:none}
-.fq-help>*{position:relative}
-.fq-av{position:relative;display:inline-block}.fq-av img{display:block;width:44px;height:44px}
-.fq-av i{position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;background:#3ddba5;box-shadow:0 0 0 2px #0c173f}
-.fq-help b{display:block;margin-top:16px;font:600 20px/1.2 var(--T);letter-spacing:-.01em}
-.fq-help p{margin-top:6px;font:400 14.5px/1.55 var(--T);color:rgba(214,224,255,.72)}
-.fq-btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:20px}
-.fq-btns .btn{height:42px;padding:0 18px;border-radius:999px}
-.fq-link{display:inline-flex;gap:6px;font:600 14px/1 var(--T);color:var(--sky);transition:gap .25s,color .25s}.fq-link:hover{gap:10px;color:#fff}
 .fq-cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .fq-cats button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.65);font:500 14px/1 var(--T);color:var(--sl);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .fq-cats button:hover{border-color:rgba(47,91,255,.35);color:var(--ink)}
@@ -1126,12 +1116,6 @@ requestAnimationFrame(frame);
     <p class="lbl" data-rv>FAQ</p>
     <h2 class="dh sm" id="faqTitle"><span data-scr>Frequently asked questions</span> <span class="l2" data-scr>about Scoutly and SEO.</span></h2>
     <p class="fq-sub" data-rv>Straight answers about what Scoutly does today, the data it relies on, and what’s still to come.</p>
-    <div class="fq-help" data-rv>
-      <span class="fq-av" aria-hidden="true"><img src="assets/scoutly-mark.svg" alt="" width="40" height="40"><i></i></span>
-      <b>Still have questions?</b>
-      <p>Book a short walkthrough, or look up a term in the SEO glossary.</p>
-      <div class="fq-btns"><button type="button" class="btn p fq-demo">Book a demo <span aria-hidden="true">→</span></button><a class="fq-link" href="seo-glossary/">Browse the glossary <span aria-hidden="true">→</span></a></div>
-    </div>
   </div>
   <div class="fq-main" data-rv>
     <div class="fq-cats" role="group" aria-label="Filter the questions"><button type="button" data-cat="all" aria-pressed="true">All <i>10</i></button><button type="button" data-cat="product" aria-pressed="false">Product <i>4</i></button><button type="button" data-cat="seo" aria-pressed="false">SEO basics <i>4</i></button><button type="button" data-cat="access" aria-pressed="false">Access &amp; pricing <i>2</i></button></div>
@@ -1407,7 +1391,6 @@ fqItems.forEach(function(d){var a=q('.a',d)[0];q('summary',d)[0].addEventListene
   var ease='cubic-bezier(.2,.8,.2,1)';
   if(d.open){a.animate([{height:a.offsetHeight+'px',opacity:1},{height:'0px',paddingBottom:'0px',opacity:0}],{duration:260,easing:ease}).onfinish=function(){d.open=false};return}
   fqItems.forEach(function(o){if(o!==d&&o.open)o.open=false});d.open=true;a.animate([{height:'0px',paddingBottom:'0px',opacity:0},{height:a.offsetHeight+'px',opacity:1}],{duration:340,easing:ease})})});
-q('.fq-demo',fq).forEach(function(b){b.addEventListener('click',function(){$('demoOpen').click()})});
 
 /* ---------- footer: the wordmark lights up under the cursor; on touch it sweeps by itself ---------- */
 var ftEl=$('ft'),ftMark=$('ftMark'),ftC=$('ftC'),ftX=-300,ftY=95,ftTX=-300,ftTY=95,ftHover=false,ftVis=false;
