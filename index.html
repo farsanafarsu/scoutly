@@ -389,7 +389,7 @@ code{font:400 12.5px var(--M)}
 .ax-pin:before{content:"";position:absolute;inset:0;background:radial-gradient(45% 40% at 50% 62%,rgba(47,91,255,.22),transparent 70%);pointer-events:none}
 /* the finale (--f 0..1 from scroll): the screen pulls back and blurs, a red glow rises, and the line builds letter by letter */
 .ax-pin:after{content:"";position:absolute;inset:0;background:radial-gradient(40% 40% at 50% 50%,rgba(229,72,77,.22),transparent 70%);opacity:var(--f,0);pointer-events:none}
-.js .ax-screen{transform:scale(calc(1 - var(--f,0)*.2));opacity:calc(1 - var(--f,0)*.85);filter:blur(calc(var(--f,0)*7px))}
+.js .ax-screen{transform:translateY(calc((1 - var(--e,1))*120px)) scale(calc((1 - var(--f,0)*.2)*var(--sc,1)));opacity:calc((1 - var(--f,0)*.85)*(.15 + var(--e,1)*.85));filter:blur(calc(var(--f,0)*7px))}
 .ax-final{opacity:calc(1 - var(--g,0));transform:scale(calc(1 + var(--g,0)*.12));filter:blur(calc(var(--g,0)*8px));position:absolute;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;padding:0 24px;text-align:center;pointer-events:none}
 .ax-final h3{margin:0;font:500 clamp(56px,9vw,150px)/1 var(--T);letter-spacing:-.045em;color:#fff;white-space:nowrap}
 .ax-final em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:#ff8a8d;text-shadow:0 0 40px rgba(229,72,77,.45)}
@@ -402,6 +402,14 @@ html:not(.js) .ax-final,.ax.ax-static .ax-final{position:static;--f:1;padding:40
 .ax-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
 .ax .dh{max-width:900px;margin-top:14px;font-size:clamp(26px,2.9vw,46px);color:#fff}
 .ax .dh .l2{color:#a9c4ff}
+/* entrance (--e 0..1 as the section scrolls in): the label opens, the heading builds word by word, the screen lifts in under it */
+.js .ax:not(.ax-static) .ax-in>.lbl{clip-path:inset(0 calc((1 - var(--e,1))*50%) round 2px);transform:translateY(calc((1 - var(--e,1))*14px))}
+.js .ax:not(.ax-static){--e:0}
+.js .ax:not(.ax-static) #pbTitle{perspective:900px}
+.js .ax:not(.ax-static) #pbTitle .wm{overflow:visible}
+.js .ax:not(.ax-static) #pbTitle .wi{--r:clamp(0,calc(var(--e,1)*13 - var(--k)*1.1 - 1),1);opacity:var(--r);transform:translateY(calc((1 - var(--r))*.7em)) rotateX(calc((1 - var(--r))*-55deg)) scale(calc(.94 + var(--r)*.06));filter:blur(calc((1 - var(--r))*12px));transform-origin:50% 100%;transition:none}
+.js .ax:not(.ax-static) #pbTitle .l2 .wi{background:linear-gradient(100deg,#fff 0%,#a9c4ff 40%,var(--sky) 100%);background-size:220% 100%;background-position:calc(100% - var(--r)*100%) 0;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.js .ax:not(.ax-static) .ax-screen{--sc:calc(.9 + var(--e,1)*.1)}
 /* the screen */
 .ax-screen{position:relative;width:min(100%,980px);height:clamp(300px,54vh,540px);margin-top:clamp(18px,3vh,30px);border-radius:22px;padding:8px;background:linear-gradient(180deg,#1b2350,#0b1030);border:1px solid rgba(127,160,255,.25);box-shadow:0 0 0 1px rgba(5,10,31,.8),0 60px 120px -40px rgba(0,0,0,.9),0 30px 90px -40px rgba(47,91,255,.7)}
 .ax-desk{position:relative;height:100%;overflow:hidden;border-radius:15px;background:radial-gradient(55% 75% at 18% 18%,#3a5cff 0%,transparent 62%),radial-gradient(50% 70% at 86% 26%,#7a5cff 0%,transparent 60%),radial-gradient(70% 60% at 52% 108%,#13a4c8 0%,transparent 62%),linear-gradient(160deg,#16206a,#0a1240);text-align:left}
@@ -1292,6 +1300,7 @@ pbSet(0);
 /* the pinned stretch is split into five steps: four tools, then "Sound familiar?" */
 var axFade=q('.ax-in>.lbl,.ax-in>.dh,.ax-lines,.ax-dots',ax);
 function pbScroll(){if(axStatic)return;var r=ax.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var p=prog(ax);
+  ax.style.setProperty('--e',clamp((innerHeight*.75-r.top)/(innerHeight*.75),0,1).toFixed(3));
   pbSet(Math.min(4,Math.floor(p*9)));
   /* finale: after the last tool the screen pulls back and "Sound familiar?" builds up, letter by letter, then word by word */
   var f=band(p,.47,.7);ax.style.setProperty('--f',f.toFixed(3));ax.style.setProperty('--g',band(p,.72,.86).toFixed(3));axFade.forEach(function(e){e.style.opacity=Math.max(0,1-f*1.6).toFixed(3)})}
