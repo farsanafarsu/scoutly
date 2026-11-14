@@ -264,93 +264,85 @@ a{color:inherit;text-decoration:none}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,o
 .scan .btn{height:44px}.scan[aria-busy="true"] .btn{opacity:.7;pointer-events:none}.scan input[aria-invalid="true"]{color:var(--cr)}
 .msg{min-height:20px;margin-top:8px;font:500 12px/1.5 var(--M);color:var(--b)}.msg.err{color:var(--cr)}.dk .msg{color:var(--sky)}.dk .msg.err{color:#ff9a9d}
 .note{font:400 13px/1.65 var(--T);color:var(--mu)}
-/* meet */
-/* meet: dark, like a trading floor: SEO signals stream along the top, the copy sits on the left, and "Find growth" repeats in big
-   type on the right while a glass lens glides over it (drifts on its own, follows the pointer; the rows slide with the scroll) */
-.mt{position:relative;overflow:clip;padding:0 0 100px;background:var(--nv);color:#fff}
-.mt:before{content:"";position:absolute;inset:0;background:radial-gradient(38% 46% at 6% 62%,rgba(90,200,250,.2),transparent 70%),radial-gradient(36% 46% at 72% 52%,rgba(47,91,255,.2),transparent 70%);pointer-events:none}
-.mt-tick{position:relative;display:grid;gap:7px;padding:16px 0;border-bottom:1px solid rgba(127,160,255,.1);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.mt-row{overflow:hidden}
-.mt-run{display:flex;gap:10px;width:max-content;animation:mtrun 70s linear infinite}
-.mt-row.r2 .mt-run{animation-direction:reverse;animation-duration:85s}
-@keyframes mtrun{to{transform:translateX(-50%)}}
-.mt-run span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 7px;border-radius:999px;background:rgba(255,255,255,.035);border:1px solid rgba(127,160,255,.1);font:500 11.5px/1 var(--T);color:rgba(214,224,255,.66);white-space:nowrap}
-.mt-run i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 8px color-mix(in srgb,var(--c) 60%,transparent)}
-.mt-run b{font:600 11.5px/1 var(--M);color:#fff}
-.mt-run em{padding:3px 6px;border-radius:999px;font:600 10px/1 var(--M);font-style:normal}
-.mt-run .up{background:rgba(61,219,165,.14);color:#3ddba5}.mt-run .dn{background:rgba(255,107,111,.14);color:#ff8a8d}
-.mt-in{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:center;min-height:min(720px,88vh);padding-top:60px}
-.mt .dh{font-size:clamp(30px,3.1vw,52px);color:#fff}
-.mt-lede{margin-top:22px;max-width:470px;font:400 17px/1.65 var(--T);color:rgba(214,224,255,.72)}.mt-lede b{color:#fff;font-weight:600}
-.mt-ev{display:grid;gap:10px;margin-top:26px}
-.mt-ev li{display:flex;align-items:center;gap:12px;font:400 14.5px/1.5 var(--T);color:rgba(214,224,255,.7)}
-.mt-ev li:before{content:"✓";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(90,200,250,.12);color:var(--sky);font:700 12px/1 var(--T)}
-.mt-ev b{color:#fff;font-weight:600}
-.mt-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:34px}
+/* meet: light. A centred intro, then a live scan of a sample page (--s 0..1 from scroll) with the what / where / how of one finding around it */
+.mt{position:relative;overflow:clip;padding:10px 0 120px;background:var(--bg);color:var(--ink)}
+.mt:before{content:"";position:absolute;inset:0;background:radial-gradient(40% 30% at 50% 58%,rgba(47,91,255,.1),transparent 70%),radial-gradient(30% 30% at 12% 70%,rgba(90,200,250,.12),transparent 70%);pointer-events:none}
+.mt>.w{position:relative}
+.mt-hd{display:flex;flex-direction:column;align-items:center;text-align:center}
+.mt-badge{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:999px;background:#fff;border:1px solid var(--ln);box-shadow:0 10px 24px -14px rgba(10,26,74,.35);font:500 13px/1 var(--T);color:var(--sl)}
+.mt-av{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(47,91,255,.12)}
+.mt-av img{width:22px;height:22px;border-radius:6px}
+.mt-av i{position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#3ddba5;box-shadow:0 0 0 2px #fff;animation:mtlive 2s ease-out infinite}
+@keyframes mtlive{0%{box-shadow:0 0 0 2px #fff,0 0 0 2px rgba(23,166,115,.5)}100%{box-shadow:0 0 0 2px #fff,0 0 0 9px rgba(23,166,115,0)}}
+.mt .dh{max-width:900px;margin-top:22px;font-size:clamp(34px,4vw,64px);color:var(--ink)}
+.mt .dh .l2{color:var(--b)}
+.mt-lede{max-width:560px;margin-top:20px;font:400 17px/1.65 var(--T);color:var(--sl)}
+.mt-promise{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.mt-promise span{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:999px;background:rgba(229,72,77,.06);border:1px solid rgba(229,72,77,.22);font:500 13px/1 var(--T);color:#a8262b}
+.mt-promise span:before{content:"✕";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(229,72,77,.12);color:#cc3439;font:700 9.5px/1 var(--T)}
+.mt-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:56px}
 .mt-go{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 7px 0 22px;border-radius:999px;background:#fff;color:var(--nv);font:600 14.5px/1 var(--T);transition:box-shadow .25s}
 .mt-go span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--b);color:#fff;transition:transform .25s}
 .mt-go:hover{box-shadow:0 14px 34px -12px rgba(90,200,250,.65)}.mt-go:hover span{transform:translateX(3px)}
-.mt-acts .btn{height:52px;padding:0 22px;border-radius:999px;border-color:rgba(255,255,255,.24)}
-/* the left column: a partner badge, a tinted italic line, promise chips, three evidence cards and a quiet secondary link */
-.mt-badge{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(127,160,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 13px/1 var(--T);color:rgba(214,224,255,.85)}
-.mt-av{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(47,91,255,.25)}
-.mt-av img{width:22px;height:22px;border-radius:6px}
-.mt-av i{position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#3ddba5;box-shadow:0 0 0 2px var(--nv);animation:mtlive 2s ease-out infinite}
-@keyframes mtlive{0%{box-shadow:0 0 0 2px var(--nv),0 0 0 2px rgba(61,219,165,.6)}100%{box-shadow:0 0 0 2px var(--nv),0 0 0 9px rgba(61,219,165,0)}}
-.mt .dh{margin-top:22px}
-.mt .dh .l2{color:#a9c4ff}
-.mt-lede{max-width:500px}
-.mt-promise{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.mt-promise span{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:999px;background:rgba(255,107,111,.07);border:1px solid rgba(255,107,111,.2);font:500 13px/1 var(--T);color:#ffd1d3}
-.mt-promise span:before{content:"✕";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(255,107,111,.18);color:#ff8a8d;font:700 9.5px/1 var(--T)}
-.mt-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px;max-width:100%}
-.mt-cards li{position:relative;padding:14px 14px 15px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(127,160,255,.14);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
-.mt-cards li:before{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent)}
-.mt-cards li:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
-.mt-cards .ic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
-.mt-cards svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.mt-cards b{display:block;margin-top:12px;font:600 15px/1 var(--T);color:#fff}
-.mt-cards span{display:block;margin-top:6px;font:400 12.5px/1.45 var(--T);color:rgba(214,224,255,.6)}
-.mt-link{display:inline-flex;align-items:center;gap:8px;padding:12px 6px;font:600 14px/1 var(--T);color:rgba(214,224,255,.85);transition:color .25s,gap .25s}
-.mt-link:hover{color:#fff;gap:12px}
-@media(max-width:600px){.mt-cards{grid-template-columns:minmax(0,1fr)}.mt-cards li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 12px}.mt-cards .ic{grid-row:1/3}.mt-cards b{margin-top:2px}}
-@media(prefers-reduced-motion:reduce){.mt-av i{animation:none}}
-/* the words and the lens */
-.mt-art{position:relative;height:clamp(420px,62vh,580px)}
-.mt-words{position:absolute;inset:0 0 0 8px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 78%,transparent);mask-composite:intersect;padding-left:44px}
-.mt-words p{font:600 clamp(44px,min(6vw,9.4vh),104px)/.94 var(--T);letter-spacing:-.045em;white-space:nowrap;background:linear-gradient(90deg,#5ac8fa,#2f5bff 55%,#a98bff);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:var(--o,1);will-change:transform}
-.mt-lens{position:absolute;left:42%;top:50%;z-index:3;width:clamp(170px,17vw,260px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.85);background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.22),transparent 38%),radial-gradient(circle at 70% 85%,rgba(90,200,250,.12),transparent 45%);box-shadow:0 0 0 1px rgba(90,200,250,.45),0 0 0 7px rgba(255,255,255,.04),0 30px 60px -20px rgba(0,0,0,.85),0 0 70px rgba(90,200,250,.28),inset 0 0 26px rgba(90,200,250,.22);pointer-events:none}
-/* the magnified copy: the same rows, enlarged around the lens centre and clipped to the glass (--lx, --ly, --lr set by JS) */
-.mt-mag{z-index:2;-webkit-mask-image:none!important;mask-image:none!important;clip-path:circle(var(--lr,0px) at var(--lx,50%) var(--ly,50%));transform:scale(1.32);transform-origin:var(--lx,50%) var(--ly,50%);pointer-events:none}
-.mt-mag p{background:linear-gradient(90deg,#fff,#d3e2ff 45%,#9fd8ff);-webkit-background-clip:text;background-clip:text;opacity:1!important;filter:drop-shadow(0 0 14px rgba(90,200,250,.45))}
-.mt-words:not(.mt-mag) p{opacity:calc(var(--o,1)*.55)}
-.mt-lens:after{content:"";position:absolute;left:84%;top:84%;width:34%;height:9%;min-height:12px;border-radius:999px;background:linear-gradient(180deg,#fff,#c9d6f0);box-shadow:0 10px 24px -8px rgba(0,0,0,.8);transform:rotate(45deg);transform-origin:0 50%}
-.mt-tag{position:absolute;left:50%;bottom:-16px;box-shadow:0 8px 20px -8px rgba(0,0,0,.8);border:1px solid rgba(127,160,255,.3);transform:translateX(-50%);padding:6px 11px;border-radius:999px;background:rgba(5,10,31,.78);font:600 11px/1 var(--M);color:#fff;white-space:nowrap}
-@media(max-width:960px){.mt-in{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:50px}.mt-art{height:340px}.mt-words p{font-size:clamp(40px,12vw,72px)}}
-@media(prefers-reduced-motion:reduce){.mt-run{animation:none}}
-/* Meet, light: it sits on the page background after the melt and runs straight into "How it works" */
-.mt{background:var(--bg);color:var(--ink)}
-.mt:before{background:radial-gradient(38% 46% at 6% 62%,rgba(90,200,250,.16),transparent 70%),radial-gradient(36% 46% at 72% 52%,rgba(47,91,255,.12),transparent 70%)}
-.mt-tick{border-bottom-color:var(--ln)}
-.mt-run span{background:#fff;border-color:var(--ln);color:var(--sl);box-shadow:0 6px 16px -12px rgba(10,26,74,.35)}
-.mt-run b{color:var(--ink)}
-.mt-run .up{background:rgba(23,166,115,.12);color:#0f8a5c}.mt-run .dn{background:rgba(229,72,77,.1);color:#cc3439}
-.mt .dh{color:var(--ink)}.mt .dh .l2{color:var(--b)}
-.mt-lede{color:var(--sl)}.mt-lede b{color:var(--ink)}
-.mt-badge{background:#fff;border-color:var(--ln);color:var(--sl);box-shadow:0 10px 24px -14px rgba(10,26,74,.35)}
-.mt-av{background:rgba(47,91,255,.12)}
-.mt-av i{box-shadow:0 0 0 2px #fff;animation-name:mtlivel}
-@keyframes mtlivel{0%{box-shadow:0 0 0 2px #fff,0 0 0 2px rgba(23,166,115,.5)}100%{box-shadow:0 0 0 2px #fff,0 0 0 9px rgba(23,166,115,0)}}
-.mt-promise span{background:rgba(229,72,77,.06);border-color:rgba(229,72,77,.22);color:#a8262b}
-.mt-promise span:before{background:rgba(229,72,77,.12);color:#cc3439}
-.mt-cards li{background:#fff;border-color:var(--ln);box-shadow:0 16px 34px -22px rgba(10,26,74,.35)}
-.mt-cards b{color:var(--ink)}.mt-cards span{color:var(--sl)}
 .mt .mt-go{background:var(--nv);color:#fff}.mt .mt-go:hover{box-shadow:0 14px 34px -12px rgba(47,91,255,.6)}
-.mt-link{color:var(--ink)}.mt-link:hover{color:var(--b)}
-.mt-words:not(.mt-mag) p{opacity:calc(var(--o,1)*.42)}
-.mt-mag p{background:linear-gradient(90deg,#0a1a4a,#2f5bff 55%,#5ac8fa);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 6px 14px rgba(47,91,255,.25))}
-.mt-lens{border-color:rgba(10,26,74,.82);background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.75),transparent 40%),radial-gradient(circle at 70% 85%,rgba(90,200,250,.14),transparent 45%);box-shadow:0 0 0 1px rgba(47,91,255,.3),0 0 0 7px rgba(255,255,255,.55),0 30px 60px -24px rgba(10,26,74,.5),0 0 60px rgba(90,200,250,.25),inset 0 0 26px rgba(90,200,250,.2)}
-.mt-lens:after{background:linear-gradient(180deg,#24336b,#0a1230);box-shadow:0 10px 24px -8px rgba(10,26,74,.5)}
+.mt-link{display:inline-flex;align-items:center;gap:8px;padding:12px 6px;font:600 14px/1 var(--T);color:var(--ink);transition:color .25s,gap .25s}
+.mt-link:hover{color:var(--b);gap:12px}
+@media(prefers-reduced-motion:reduce){.mt-av i{animation:none}}
+/* the scan stage */
+.sc{--s:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,1fr);gap:34px;align-items:center;margin-top:64px}
+.sc-col{display:grid;gap:22px}
+.sc-n{position:relative;padding:18px 18px 20px;border-radius:18px;background:#fff;border:1px solid var(--ln);box-shadow:0 22px 44px -30px rgba(10,26,74,.45);opacity:.38;transform:translateY(14px) scale(.97);filter:grayscale(1);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),filter .5s,box-shadow .5s,border-color .5s}
+.sc-n.on{opacity:1;transform:none;filter:none;border-color:color-mix(in srgb,var(--c) 35%,transparent);box-shadow:0 26px 50px -30px color-mix(in srgb,var(--c) 70%,#0a1a4a)}
+.sc-n:before{content:"";position:absolute;left:18px;right:18px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:0;transition:opacity .5s}
+.sc-n.on:before{opacity:1}
+.sc-col:first-child .sc-n:after,.sc-col:last-child .sc-n:after{content:"";position:absolute;top:50%;width:34px;height:1px;opacity:0;transition:opacity .5s}
+.sc-col:first-child .sc-n:after{left:100%;background:linear-gradient(90deg,var(--c),transparent)}
+.sc-col:last-child .sc-n:after{right:100%;background:linear-gradient(270deg,var(--c),transparent)}
+.sc-n.on:after{opacity:1}
+.sc-k{display:flex;align-items:center;gap:8px;font:600 10.5px/1 var(--M);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.sc-k .ic{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--c) 13%,transparent)}
+.sc-k svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sc-n b{display:block;margin-top:14px;font:600 17px/1.3 var(--T);letter-spacing:-.01em;color:var(--ink)}
+.sc-n>span{display:block;margin-top:6px;font:400 13.5px/1.5 var(--T);color:var(--sl)}
+.sc-ok{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:5px 9px;border-radius:999px;background:rgba(23,166,115,.1);font:600 10.5px/1 var(--M);font-style:normal;color:#0f8a5c}
+.sc-ok:before{content:"✓"}
+.sc-sum{position:relative;overflow:hidden;padding:20px 20px 22px;border-radius:18px;background:linear-gradient(160deg,#10205a,var(--nv) 75%);color:#fff;box-shadow:0 30px 60px -30px rgba(10,26,74,.7)}
+.sc-sum:before{content:"";position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(90,200,250,.35),transparent 70%)}
+.sc-sum b{position:relative;display:block;font:600 52px/1 var(--T);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sc-sum span{position:relative;display:block;margin-top:8px;font:400 13.5px/1.45 var(--T);color:rgba(214,224,255,.72)}
+.sc-sum i{position:relative;display:block;height:4px;margin-top:16px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.sc-sum i:after{content:"";position:absolute;inset:0;width:calc(var(--s)*100%);border-radius:4px;background:linear-gradient(90deg,var(--b),var(--sky))}
+.sc-sum small{position:relative;display:block;margin-top:12px;font:500 10px/1 var(--M);letter-spacing:.1em;text-transform:uppercase;color:rgba(214,224,255,.4)}
+/* the window and its sample page */
+.sc-win{position:relative;border-radius:20px;background:#fff;border:1px solid var(--ln);box-shadow:0 60px 110px -50px rgba(10,26,74,.5),0 0 0 8px rgba(255,255,255,.5);overflow:hidden}
+.sc-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--ln);background:#f7f9fd}
+.sc-bar i{width:10px;height:10px;border-radius:50%;background:#e2e7f1}
+.sc-bar span{margin-left:10px;padding:6px 12px;border-radius:8px;background:#fff;border:1px solid var(--ln);font:500 11.5px/1 var(--M);color:var(--sl)}
+.sc-bar em{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font:600 10.5px/1 var(--M);font-style:normal;letter-spacing:.06em;color:var(--b)}
+.sc-bar em:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 18%,transparent)}
+.sc-bar em.done{color:#0f8a5c}
+.sc-pg{position:relative;display:grid;gap:22px;padding:22px 26px 30px}
+.sc-pg:after{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--s)*100%);background:linear-gradient(180deg,rgba(47,91,255,.015),rgba(47,91,255,.05));pointer-events:none}
+.sc-pg span,.sc-pg .l{display:block;border-radius:6px;background:#e9edf5}
+.sc-nav{display:flex;align-items:center;gap:12px}.sc-nav span{width:44px;height:8px}.sc-nav .lg{width:70px;height:14px;margin-right:auto;background:#d5ddf0}
+.sc-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
+.sc-h1{position:relative;display:grid;gap:10px}.sc-h1 .t1{height:20px;width:92%;background:#d5ddf0}.sc-h1 .t2{height:20px;width:64%;background:#d5ddf0}
+.sc-img{position:relative;height:120px;border-radius:14px;background:linear-gradient(135deg,#dfe7fb,#eef2fb)}
+.sc-txt{display:grid;gap:10px}.sc-txt .l{height:9px}.sc-txt .w8{width:82%}.sc-txt .w6{width:60%}
+.sc-ln{position:relative;display:flex;align-items:center;gap:8px}.sc-ln .w3{width:30%;height:9px}.sc-ln .w2{flex:1;height:9px}
+.sc-ln a{font:500 12.5px/1 var(--T);color:var(--b);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;border-radius:4px;transition:color .4s,background .4s,box-shadow .4s}
+.sc-ln.hit a{color:#cc3439;background:rgba(229,72,77,.08);box-shadow:0 0 0 4px rgba(229,72,77,.08)}
+.sc-cards{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sc-cards span{height:74px;border-radius:12px}
+/* findings: a tag pops up on each element as the scan line passes it */
+.sc-pg mark{position:absolute;right:0;top:-12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;background:#fff;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);box-shadow:0 10px 22px -12px color-mix(in srgb,var(--c) 80%,#0a1a4a);font:600 10.5px/1 var(--M);color:var(--c);white-space:nowrap;opacity:0;transform:translateY(8px) scale(.85);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.3)}
+.sc-pg mark:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.sc-pg .hit mark{opacity:1;transform:none}
+.sc-h1 mark{top:-30px;right:auto;left:0}.sc-img mark{right:10px;top:10px}.sc-ln mark{top:-30px;right:auto;left:30%}.sc-cards mark{top:-14px;right:8px}
+.sc-beam{position:absolute;left:0;right:0;top:calc(var(--s)*100%);height:2px;background:linear-gradient(90deg,transparent,var(--b) 20%,var(--sky) 50%,var(--b) 80%,transparent)!important;border-radius:0!important;box-shadow:0 0 18px rgba(47,91,255,.6);opacity:calc(min(1,var(--s)*12)*min(1,(1 - var(--s))*12));pointer-events:none}
+.sc-beam:before{content:"";position:absolute;left:0;right:0;bottom:2px;height:70px;background:linear-gradient(180deg,transparent,rgba(47,91,255,.1))}
+@media(max-width:1100px){.sc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.sc-win{grid-column:1/-1;grid-row:1}.sc-col{display:contents}.sc-n[data-step="0"]{order:1}.sc-n[data-step="1"]{order:2}.sc-n[data-step="2"]{order:3}.sc-sum{order:4}.sc-col:first-child .sc-n:after,.sc-col:last-child .sc-n:after{display:none}}
+@media(max-width:640px){.sc{grid-template-columns:minmax(0,1fr)}.sc-hero{grid-template-columns:minmax(0,1fr)}.sc-img{height:90px}.sc-pg{padding:18px 18px 24px;gap:18px}.sc-bar span{display:none}.mt-acts{margin-top:40px}}
+.sc-static .sc-beam{display:none}
 /* tunnel */
 .tn{position:relative;background:var(--bg)}
 .js .tn{height:460vh}
@@ -1075,31 +1067,39 @@ requestAnimationFrame(frame);
 </div></section>
 <div class="fade fade-lt melt" aria-hidden="true"></div>
 
-<!-- 3. MEET SCOUTLY -->
-<section class="mt" id="meet" aria-labelledby="meetTitle">
-  <div class="mt-tick" aria-hidden="true">
-    <div class="mt-row"><div class="mt-run"><span><i style="--c:#6f8dff"></i>seo management tool <b>#3</b><em class="up">▲ 2</em></span><span><i style="--c:#3ddba5"></i>Backlinks <b>184</b><em class="up">+12</em></span><span><i style="--c:#f5b53d"></i>Site health <b>92</b><em class="up">▲ 3</em></span><span><i style="--c:#a98bff"></i>backlink tracker <b>#7</b><em class="up">▲ 4</em></span><span><i style="--c:#ff8a8d"></i>/journal <b>404</b><em class="dn">fix</em></span><span><i style="--c:#5ac8fa"></i>LCP <b>2.1s</b><em class="up">good</em></span><span><i style="--c:#4fd1e8"></i>Keyword gaps <b>37</b><em class="up">new</em></span><span><i style="--c:#6f8dff"></i>rank tracking software <b>#11</b><em class="dn">▼ 1</em></span><span><i style="--c:#6f8dff"></i>seo management tool <b>#3</b><em class="up">▲ 2</em></span><span><i style="--c:#3ddba5"></i>Backlinks <b>184</b><em class="up">+12</em></span><span><i style="--c:#f5b53d"></i>Site health <b>92</b><em class="up">▲ 3</em></span><span><i style="--c:#a98bff"></i>backlink tracker <b>#7</b><em class="up">▲ 4</em></span><span><i style="--c:#ff8a8d"></i>/journal <b>404</b><em class="dn">fix</em></span><span><i style="--c:#5ac8fa"></i>LCP <b>2.1s</b><em class="up">good</em></span><span><i style="--c:#4fd1e8"></i>Keyword gaps <b>37</b><em class="up">new</em></span><span><i style="--c:#6f8dff"></i>rank tracking software <b>#11</b><em class="dn">▼ 1</em></span></div></div>
-    <div class="mt-row r2"><div class="mt-run"><span><i style="--c:#a98bff"></i>Search visibility <b>68%</b><em class="up">▲ 4.2</em></span><span><i style="--c:#3ddba5"></i>industry-blog.example <b>live</b><em class="up">new</em></span><span><i style="--c:#f5b53d"></i>Alt text <b>6 missing</b><em class="dn">med</em></span><span><i style="--c:#6f8dff"></i>seo dashboard <b>#5</b><em class="up">▲ 3</em></span><span><i style="--c:#4fd1e8"></i>Competitor overlap <b>41%</b><em class="up">▲ 2</em></span><span><i style="--c:#ff8a8d"></i>old-directory.example <b>lost</b><em class="dn">−1</em></span><span><i style="--c:#5ac8fa"></i>Pages crawled <b>25</b><em class="up">today</em></span><span><i style="--c:#3ddba5"></i>Top 10 keywords <b>48</b><em class="up">▲ 6</em></span><span><i style="--c:#a98bff"></i>Search visibility <b>68%</b><em class="up">▲ 4.2</em></span><span><i style="--c:#3ddba5"></i>industry-blog.example <b>live</b><em class="up">new</em></span><span><i style="--c:#f5b53d"></i>Alt text <b>6 missing</b><em class="dn">med</em></span><span><i style="--c:#6f8dff"></i>seo dashboard <b>#5</b><em class="up">▲ 3</em></span><span><i style="--c:#4fd1e8"></i>Competitor overlap <b>41%</b><em class="up">▲ 2</em></span><span><i style="--c:#ff8a8d"></i>old-directory.example <b>lost</b><em class="dn">−1</em></span><span><i style="--c:#5ac8fa"></i>Pages crawled <b>25</b><em class="up">today</em></span><span><i style="--c:#3ddba5"></i>Top 10 keywords <b>48</b><em class="up">▲ 6</em></span></div></div>
+<!-- 3. MEET SCOUTLY: a live scan of a sample page; one finding is explained as what, where and how -->
+<section class="mt" id="meet" aria-labelledby="meetTitle"><div class="w">
+  <div class="mt-hd">
+    <p class="mt-badge" data-rv><span class="mt-av" aria-hidden="true"><img src="assets/scoutly-mark.svg" alt="" width="22" height="22"><i></i></span>Meet your SEO investigation partner</p>
+    <h2 class="dh" id="meetTitle"><span data-scr>Hi, I’m Scoutly.</span> <span class="l2" data-scr>Let’s find your next growth opportunity.</span></h2>
+    <p class="mt-lede" data-rv>I explore your website, check the signals that matter and turn scattered SEO data into a clear action plan.</p>
+    <p class="mt-promise" data-rv><span>No confusing reports</span><span>No guessing where to start</span></p>
   </div>
-  <div class="w mt-in">
-    <div>
-      <p class="mt-badge" data-rv><span class="mt-av" aria-hidden="true"><img src="assets/scoutly-mark.svg" alt="" width="22" height="22"><i></i></span>Meet your SEO investigation partner</p>
-      <h2 class="dh" id="meetTitle"><span data-scr>Hi, I’m Scoutly.</span> <span class="l2" data-scr>Let’s find your next growth opportunity.</span></h2>
-      <p class="mt-lede" data-rv>I explore your website, check the signals that matter and turn scattered SEO data into a clear action plan.</p>
-      <p class="mt-promise" data-rv><span>No confusing reports</span><span>No guessing where to start</span></p>
-      <ul class="mt-cards" data-rv aria-label="Every finding comes with">
-        <li style="--c:#5ac8fa"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>What</b><span>Found, in plain language</span></li>
-        <li style="--c:#a98bff"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>Where</b><span>Down to the page and the link</span></li>
-        <li style="--c:#3ddba5"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></span><b>How</b><span>To fix it, and check it worked</span></li>
-      </ul>
-      <div class="mt-acts" data-rv><a class="mt-go" href="login.html">Let Scoutly investigate<span aria-hidden="true">→</span></a><a class="mt-link" href="#how">See how it works <span aria-hidden="true">→</span></a></div>
+  <div class="sc" id="sc">
+    <div class="sc-col">
+      <article class="sc-n" data-step="0" style="--c:#2f9fd8"><p class="sc-k"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>What</p><b>A broken link</b><span>Found, in plain language: a link on your blog points to a page that no longer exists.</span></article>
+      <article class="sc-n" data-step="2" style="--c:#17a673"><p class="sc-k"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></span>How</p><b>Point it to /guides/seo</b><span>To fix it, and check it worked.</span><em class="sc-ok">Re-checked · 200 OK</em></article>
     </div>
-    <div class="mt-art" id="mtArt" aria-hidden="true">
-      <div class="mt-words"><p style="--o:1">Find growth</p><p style="--o:0.55">Find growth</p><p style="--o:0.85">Find growth</p><p style="--o:0.4">Find growth</p><p style="--o:0.7">Find growth</p><p style="--o:0.3">Find growth</p><p style="--o:0.6">Find growth</p></div>
-      <div class="mt-lens" id="mtLens"><span class="mt-tag">✦ 37 opportunities</span></div>
+    <div class="sc-win" aria-hidden="true">
+      <p class="sc-bar"><i></i><i></i><i></i><span>yourwebsite.com/journal</span><em id="scSt">Scanning…</em></p>
+      <div class="sc-pg" id="scPg">
+        <div class="sc-nav"><span class="lg"></span><span></span><span></span><span></span></div>
+        <div class="sc-hero">
+          <div class="sc-h1" data-hit><span class="t1"></span><span class="t2"></span><mark style="--c:#17a673">H1 · ok</mark></div>
+          <div class="sc-img" data-hit><mark style="--c:#e08a00">Alt text missing</mark></div>
+        </div>
+        <div class="sc-txt"><span class="l"></span><span class="l w8"></span><p class="sc-ln" data-hit data-link><span class="l w3"></span><a>Read our SEO guide</a><span class="l w2"></span><mark style="--c:#e5484d">404 · broken link</mark></p><span class="l w6"></span></div>
+        <div class="sc-cards" data-hit><span></span><span></span><span></span><mark style="--c:#e08a00">LCP 3.9s · slow</mark></div>
+        <span class="sc-beam"></span>
+      </div>
+    </div>
+    <div class="sc-col">
+      <article class="sc-n" data-step="1" style="--c:#7a5cff"><p class="sc-k"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Where</p><b>/journal · “Read our SEO guide”</b><span>Down to the page and the link.</span></article>
+      <div class="sc-sum" aria-hidden="true"><b id="scN">0</b><span>opportunities found<br>on yourwebsite.com</span><i></i><small>Illustrative example</small></div>
     </div>
   </div>
-</section>
+  <div class="mt-acts" data-rv><a class="mt-go" href="login.html">Let Scoutly investigate<span aria-hidden="true">→</span></a><a class="mt-link" href="#how">See how it works <span aria-hidden="true">→</span></a></div>
+</div></section>
 
 <!-- 4. HOW IT WORKS: pinned tunnel -->
 <section class="tn" id="how" aria-labelledby="howTitle">
@@ -1266,24 +1266,18 @@ if('IntersectionObserver' in window){
 }else q('[data-rv]').forEach(function(e){e.classList.add('in')});
 function count(el){if(RM)return;var to=+el.dataset.to,t0=performance.now();(function f(now){var p=clamp((now-t0)/1400,0,1),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=(v<10?'0':'')+v;if(p<1)requestAnimationFrame(f)})(t0)}
 
-/* ---------- meet: the "Find growth" rows slide with the scroll; the glass lens drifts on its own and follows the pointer ---------- */
-var mt=$('meet'),mtArt=$('mtArt'),mtBase=q('.mt-words',mt)[0],mtLens=$('mtLens');
-var mtMag=mtBase.cloneNode(true);mtMag.classList.add('mt-mag');mtArt.insertBefore(mtMag,mtLens);
-var mtRows=q('.mt-words p',mt),mtPer=q('p',mtBase).length,mlx=.42,mly=.5,mtx=.42,mty=.5,mtHover=false,mtVis=false,mtW=1,mtH=1,mtR=100,mtOff=0;
-function mtMeasure(){mtW=mtArt.offsetWidth||1;mtH=mtArt.offsetHeight||1;mtR=mtLens.offsetWidth/2-3;mtOff=mtBase.offsetLeft}
-/* lens position (fractions of the art box) -> lens element + the magnified copy's clip and origin */
-function mtPlace(){mtLens.style.left=(mlx*100).toFixed(2)+'%';mtLens.style.top=(mly*100).toFixed(2)+'%';
-  var x=mlx*mtW-mtOff,y=mly*mtH;mtArt.style.setProperty('--lx',x.toFixed(1)+'px');mtArt.style.setProperty('--ly',y.toFixed(1)+'px');mtArt.style.setProperty('--lr',(mtR/1.32).toFixed(1)+'px')}
-mtArt.addEventListener('pointermove',function(e){var r=mtArt.getBoundingClientRect();mtHover=true;mtx=clamp((e.clientX-r.left)/r.width,.2,.68);mty=clamp((e.clientY-r.top)/r.height,.22,.78)},{passive:true});
-mtArt.addEventListener('pointerleave',function(){mtHover=false});
-if('IntersectionObserver' in window)new IntersectionObserver(function(e){mtVis=e[0].isIntersecting;if(mtVis){mtMeasure();mtPlace()}}).observe(mt);else mtVis=true;
-addEventListener('resize',function(){mtMeasure();mtPlace()});mtMeasure();mtPlace();
-function meetScroll(){if(!mtVis||RM)return;var r=mt.getBoundingClientRect(),p=clamp((innerHeight-r.top)/(innerHeight+r.height),0,1)-.5;
-  mtRows.forEach(function(row,i){var k=i%mtPer;row.style.transform='translate3d('+((k%2?1:-1)*p*90+(k%2?-24:0)).toFixed(1)+'px,0,0)'})}
-/* on its own the lens glides slowly over the words; on hover it follows the pointer, staying over the text */
-(function mtLoop(now){requestAnimationFrame(mtLoop);if(!mtVis||RM)return;
-  if(!mtHover){mtx=.42+Math.sin(now/3200)*.17;mty=.5+Math.cos(now/4100)*.22}
-  mlx+=(mtx-mlx)*.06;mly+=(mty-mly)*.06;mtPlace()})(0);
+/* ---------- meet: the scan line follows the scroll down the sample page; each element reports a finding as it passes,
+   the broken link's what / where / how light up in turn, and the count climbs to 37 ---------- */
+var sc=$('sc'),scPg=$('scPg'),scHits=q('[data-hit]',sc),scNotes=q('.sc-n',sc),scN=$('scN'),scSt=$('scSt'),scLink=q('[data-link]',sc)[0],scAt=[],scLk=.5,scLast=-1;
+function scMeasure(){var h=scPg.offsetHeight||1;scHits.forEach(function(e,i){scAt[i]=(e.offsetTop+e.offsetHeight*.5)/h});scLk=(scLink.offsetTop+scLink.offsetHeight*.5)/h}
+scMeasure();addEventListener('resize',scMeasure);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(scMeasure);
+function scSet(v){if(Math.abs(v-scLast)<.001)return;scLast=v;sc.style.setProperty('--s',v.toFixed(3));
+  scHits.forEach(function(e,i){e.classList.toggle('hit',v>=scAt[i])});
+  scNotes.forEach(function(n){n.classList.toggle('on',v>=Math.min(.97,scLk+(+n.getAttribute('data-step'))*.12))});
+  scN.textContent=Math.round(37*v);scSt.textContent=v>=1?'Done · 37 found':'Scanning…';scSt.classList.toggle('done',v>=1)}
+if(RM){sc.classList.add('sc-static');scSet(1)}else scSet(0);
+function meetScroll(){if(RM)return;var r=sc.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
+  scSet(clamp((innerHeight*.8-r.top)/(innerHeight*.62),0,1))}
 
 /* ---------- 1. hero: a dark Scoutly dashboard rises out of the glowing horizon as you scroll; the light builds with it ---------- */
 function band(p,a,b){return clamp((p-a)/(b-a),0,1)}
