@@ -159,3 +159,39 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .provline i{width:8px;height:8px;background:var(--mu)}.provline.ok i{background:var(--ok)}.provline.bad i{background:var(--cr)}
 .provline code{padding:1px 5px;background:var(--bg2);font:500 11.5px/1.4 var(--M)}
 .src{font:400 11px/1.5 var(--M);color:var(--mu)}
+
+/* ---- phones: shared mobile layer for every app page ---- */
+@media(max-width:640px){
+  /* 16px text in form fields stops iOS Safari zooming the page when a field is tapped */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+  input,select,textarea{min-width:0;max-width:100%}
+  /* pill tabs stay on one row and scroll sideways instead of wrapping into a broken grid */
+  .seg{flex-wrap:nowrap;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{flex:none;height:40px}
+  /* toolbars: search takes its own row, controls are thumb-sized */
+  .toolbar{padding:12px}
+  .toolbar input[type=search]{flex:1 1 100%;min-width:0;height:42px}
+  .toolbar select{height:42px;max-width:100%}
+  .toolbar .grow{display:none}
+  /* tables keep scrolling sideways inside their card, with tighter cells */
+  .dt th,.dt td{padding:8px 10px}
+  /* wide result tables size to their content and scroll sideways, instead of crushing a column to two letters */
+  .dt-wrap>table,.tbl>table{width:max-content;min-width:100%}
+  .dt-wrap>table td,.tbl>table td{max-width:260px}
+  .dt-wrap>table td.u,.tbl>table td.u{min-width:200px;max-width:260px}
+  .dt-wrap{max-height:70vh}
+  /* paid-provider notice: icon above the text */
+  .lockbox{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px}
+  .res-act{justify-content:stretch}.res-act .btn{flex:1 1 auto}
+  .pad{padding:14px 16px}
+  /* panel headers: actions drop under the title instead of squeezing it into a narrow column */
+  .panel-h{flex-wrap:wrap;padding:14px 16px;gap:10px 12px}
+  .panel-h>div{flex:1 1 0;min-width:0}
+  .panel-h .ic{flex:none}
+  .panel-h>span:last-child:not(.ic),.panel-h>.btn{flex-basis:100%;margin-left:0!important;flex-wrap:wrap}
+  .panel-h>span.tag:last-child{flex-basis:auto;max-width:100%;white-space:normal}
+  /* nothing may push the page sideways */
+  img,svg,video,canvas,iframe{max-width:100%}
+  pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
+}

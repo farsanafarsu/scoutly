@@ -35,6 +35,7 @@ a{color:inherit;text-decoration:none}h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}ul,ol{pa
 .nav.open .nav-burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}.nav.open .nav-burger i:nth-child(2){opacity:0}.nav.open .nav-burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @media(max-width:1100px){.lk{display:none}.nav-burger{display:grid}
   .nav.open .lk{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;padding:10px 16px 18px;background:#071033;border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 30px 40px -20px rgba(0,0,0,.6)}.nav.open .lk a{padding:13px 12px;font-size:16px}}
+@media(max-width:380px){.rt .btn.nav-cta{display:none}}
 @media(max-width:640px){.nav-util a:not(:last-child){display:none}.rt .btn.nav-login{display:none}.rt .btn.nav-cta{min-height:40px;padding:0 14px;font-size:14px}.nav-logo{padding:0 16px;margin-left:-16px}.nav-row{gap:12px}.w{padding:0 16px}}
 
 /* page hero */

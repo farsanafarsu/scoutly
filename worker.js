@@ -21,6 +21,12 @@ export default {
     } catch (e) {
       return fail('The Scoutly server didn’t respond. It may be waking up; try again in a minute.', 502);
     }
+  },
+
+  /* Cron Trigger (wrangler.jsonc "triggers"): call /api/health every 10 minutes so Render's free plan,
+     which sleeps after 15 idle minutes, stays awake. One free service gets 750 hours a month, enough for 24/7. */
+  async scheduled(event, env, ctx) {
+    if (env.API_ORIGIN) ctx.waitUntil(fetch(env.API_ORIGIN + '/api/health').catch(() => {}));
   }
 };
 

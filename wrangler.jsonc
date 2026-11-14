@@ -11,6 +11,8 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
+  // keep the free Render server awake: worker.js's scheduled() calls /api/health every 10 minutes
+  "triggers": { "crons": ["*/10 * * * *"] },
   "vars": {
     // the hosted Python server, e.g. https://scoutly-api.onrender.com (no trailing slash).
     // API_KEY is a secret set in the Cloudflare dashboard, not here.

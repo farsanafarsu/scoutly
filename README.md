@@ -44,7 +44,20 @@ The app pages (dashboard, audits, keyword and domain tools) call `/api/…`, ans
 3. Put the Render URL in `API_ORIGIN` in `wrangler.jsonc` (no trailing slash) and push to `main`. Set it there, not in the dashboard: a deploy replaces dashboard variables with the ones in `wrangler.jsonc`.
 4. Check: `https://<your site>/api/health` should return `{"ok": true}`, then try Domain Overview.
 
-Render's free plan sleeps after 15 minutes without traffic, so the first tool run after a quiet spell can take up to a minute. Optional Render variables: `PAGESPEED_API_KEY` (own PageSpeed quota), and `DATAFORSEO_LOGIN` / `DATAFORSEO_PASSWORD`, which turn on paid data billed to that account for anyone using the live site.
+Render's free plan sleeps after 15 minutes without traffic. To keep it awake, a Cron Trigger in `wrangler.jsonc` runs `scheduled()` in `worker.js` every 10 minutes, and that calls `/api/health`. One free service gets 750 instance hours a month, which covers running all month. Optional Render variables: `PAGESPEED_API_KEY` (own PageSpeed quota), and `DATAFORSEO_LOGIN` / `DATAFORSEO_PASSWORD`, which turn on paid data billed to that account for anyone using the live site.
+
+### Hosting the API somewhere other than Render
+
+The server needs a host that runs a normal long-lived Python process with threads and unrestricted outbound internet (it fetches the sites you audit). PythonAnywhere doesn't work: it disables threads in web apps, only runs WSGI apps, and limits free accounts to an allowlist of sites. `Procfile` (`web: python server.py`) and `.python-version` (3.12) let Koyeb and Railway build the repo with no other changes. Both set `PORT`, which the server reads.
+
+1. **Create the service from this GitHub repository.**
+   - **Koyeb:** Create Web Service → GitHub. Builder: Buildpack. Instance: Free. Health check: HTTP, path `/api/health`.
+   - **Railway:** New Project → Deploy from GitHub repo. Then Settings → Networking → Generate Domain.
+2. **Add the environment variables** from `render.yaml`: `SCOUTLY_API_ONLY=1`, `SCOUTLY_PROXY_KEY` and `SCOUTLY_TEAM_KEY` (long random values; Render generated these for you, so reuse them to keep teammates' saved key working), plus `MONGODB_URI`, `ANTHROPIC_API_KEY` and the optional ones.
+3. **Point Cloudflare at it.** Set `API_ORIGIN` in `wrangler.jsonc` to the new URL (no trailing slash) and push to `main`. If you changed `SCOUTLY_PROXY_KEY`, update the `API_KEY` secret in Cloudflare too.
+4. **Check** that `https://<your site>/api/health` returns `{"ok": true}`, then run Domain Overview.
+
+Koyeb's free instance scales to zero after an hour with no traffic, so the first request after that waits a few seconds. Railway is paid by usage and doesn't sleep.
 
 ### The team's backlinks database
 
