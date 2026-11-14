@@ -380,7 +380,9 @@ code{font:400 12.5px var(--M)}
    The section pins; each scroll step presses the keys and brings the next tool's window forward. "Sound familiar?" (.chaos)
    spills every window across the screen and the notifications pour in ===== */
 @keyframes hxblink{50%{opacity:0}}
-.ax{position:relative;background:var(--nv);color:#fff}
+.ax{position:relative;z-index:1;background:var(--nv);color:#fff}
+/* continuity: the turning point starts a screen early and slides up over the pinned finale, fading in from its top edge */
+.js .tp:not(.tp-static){z-index:2;margin-top:-100vh;background:linear-gradient(180deg,rgba(5,10,31,0) 0,var(--nv) 36vh)}
 .js .ax{height:470vh}
 .ax-pin{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px 0 40px;overflow:hidden}
 .js .ax-pin{position:sticky;top:0;height:100vh;height:100svh}
@@ -388,7 +390,7 @@ code{font:400 12.5px var(--M)}
 /* the finale (--f 0..1 from scroll): the screen pulls back and blurs, a red glow rises, and the line builds letter by letter */
 .ax-pin:after{content:"";position:absolute;inset:0;background:radial-gradient(40% 40% at 50% 50%,rgba(229,72,77,.22),transparent 70%);opacity:var(--f,0);pointer-events:none}
 .js .ax-screen{transform:scale(calc(1 - var(--f,0)*.2));opacity:calc(1 - var(--f,0)*.85);filter:blur(calc(var(--f,0)*7px))}
-.ax-final{position:absolute;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;padding:0 24px;text-align:center;pointer-events:none}
+.ax-final{opacity:calc(1 - var(--g,0));transform:scale(calc(1 + var(--g,0)*.12));filter:blur(calc(var(--g,0)*8px));position:absolute;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;padding:0 24px;text-align:center;pointer-events:none}
 .ax-final h3{margin:0;font:500 clamp(56px,9vw,150px)/1 var(--T);letter-spacing:-.045em;color:#fff;white-space:nowrap}
 .ax-final em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:#ff8a8d;text-shadow:0 0 40px rgba(229,72,77,.45)}
 .ax-final .c{--r:clamp(0,calc(var(--f,0)*var(--n)*1.5 - var(--i)),1);display:inline-block;opacity:var(--r);transform:translateY(calc((1 - var(--r))*.45em)) scale(calc(.9 + var(--r)*.1));filter:blur(calc((1 - var(--r))*14px))}
@@ -1306,9 +1308,9 @@ pbSet(0);
 /* the pinned stretch is split into five steps: four tools, then "Sound familiar?" */
 var axFade=q('.ax-in>.lbl,.ax-in>.dh,.ax-lines,.ax-dots',ax);
 function pbScroll(){if(axStatic)return;var r=ax.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var p=prog(ax);
-  pbSet(Math.min(4,Math.floor(p*6.6)));
+  pbSet(Math.min(4,Math.floor(p*9)));
   /* finale: after the last tool the screen pulls back and "Sound familiar?" builds up, letter by letter, then word by word */
-  var f=band(p,.62,.92);ax.style.setProperty('--f',f.toFixed(3));axFade.forEach(function(e){e.style.opacity=Math.max(0,1-f*1.6).toFixed(3)})}
+  var f=band(p,.47,.7);ax.style.setProperty('--f',f.toFixed(3));ax.style.setProperty('--g',band(p,.72,.86).toFixed(3));axFade.forEach(function(e){e.style.opacity=Math.max(0,1-f*1.6).toFixed(3)})}
 
 /* ---------- 3. turning point: the question lights up word by word, then Scoutly appears and its tools settle into orbit ---------- */
 var tp=$('turn'),tpQ=$('tpQ'),tpA=$('tpA'),tpB=$('tpB'),tpChips=q('.orb-c',tp),tpWhy=$('tpWhy'),tpTx=$('tpTx'),tpEye=$('tpEye'),tpPts=$('tpPts');
@@ -1324,10 +1326,10 @@ tpMeasure();addEventListener('resize',tpMeasure);if(document.fonts&&document.fon
 if(tpStatic){tp.classList.add('tp-static');tpW.forEach(function(w){w.classList.add('lit')})}
 function turn(){if(tpStatic)return;var r=tp.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;var p=prog(tp);
   /* the line glides from the right edge until its last word sits left of centre; each word lights as it passes ~60% of the screen */
-  var vw=innerWidth,g=band(p,0,.52),start=vw*.7,end=vw*.42-tpQW,tx=start+(end-start)*g;
+  var vw=innerWidth,g=band(p,0,.52),start=vw*.3,end=vw*.42-tpQW,tx=start+(end-start)*g;
   tpQ.style.transform='translate3d('+tx.toFixed(1)+'px,0,0)';
   tpW.forEach(function(w){var lit=tx+w.__c<vw*.6;if(w.__l!==lit){w.__l=lit;w.classList.toggle('lit',lit)}});
-  tpStats.forEach(function(st,i){st.style.setProperty('--k',ss(.04+i*.11,.14+i*.11,p).toFixed(3))});
+  tpStats.forEach(function(st,i){st.style.setProperty('--k',ss(-.04+i*.09,.05+i*.09,p).toFixed(3))});
   var x=ss(.54,.64,p);tpA.style.opacity=(1-x).toFixed(3);tpA.style.transform='translateY('+(-60*x).toFixed(1)+'px) scale('+(1-.06*x).toFixed(3)+')';
   tpB.style.opacity=x.toFixed(3);tpB.style.transform='translateY('+(40*(1-x)).toFixed(1)+'px)';
   tpA.style.visibility=x>=1?'hidden':'';tpB.style.visibility=x<=0?'hidden':'';
