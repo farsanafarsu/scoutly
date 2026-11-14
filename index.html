@@ -289,59 +289,84 @@ a{color:inherit;text-decoration:none}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,o
 .mt-link:hover{color:var(--b);gap:12px}
 @media(prefers-reduced-motion:reduce){.mt-av i{animation:none}}
 /* the scan stage */
-.sc{--s:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,1fr);gap:34px;align-items:center;margin-top:64px}
+.sc{--s:1;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px) minmax(0,1fr);gap:40px;align-items:center;margin-top:64px}
 .sc-col{display:grid;gap:22px}
-.sc-n{position:relative;padding:18px 18px 20px;border-radius:18px;background:#fff;border:1px solid var(--ln);box-shadow:0 22px 44px -30px rgba(10,26,74,.45);opacity:.38;transform:translateY(14px) scale(.97);filter:grayscale(1);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),filter .5s,box-shadow .5s,border-color .5s}
+/* callout lines: from the broken link out to each card, drawn as its card lights (paths set by JS) */
+.sc-lines{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none}
+.sc-lines path{fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--c) 55%,transparent));transition:stroke-dashoffset .9s cubic-bezier(.6,0,.2,1)}
+.sc-lines path.on{stroke-dashoffset:0}
+.sc-n{position:relative;z-index:4;padding:18px 18px 20px;border-radius:18px;background:#fff;border:1px solid var(--ln);box-shadow:0 22px 44px -30px rgba(10,26,74,.45);opacity:.4;transform:translateY(14px) scale(.97);filter:grayscale(1);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),filter .5s,box-shadow .5s,border-color .5s}
 .sc-n.on{opacity:1;transform:none;filter:none;border-color:color-mix(in srgb,var(--c) 35%,transparent);box-shadow:0 26px 50px -30px color-mix(in srgb,var(--c) 70%,#0a1a4a)}
 .sc-n:before{content:"";position:absolute;left:18px;right:18px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:0;transition:opacity .5s}
 .sc-n.on:before{opacity:1}
-.sc-col:first-child .sc-n:after,.sc-col:last-child .sc-n:after{content:"";position:absolute;top:50%;width:34px;height:1px;opacity:0;transition:opacity .5s}
-.sc-col:first-child .sc-n:after{left:100%;background:linear-gradient(90deg,var(--c),transparent)}
-.sc-col:last-child .sc-n:after{right:100%;background:linear-gradient(270deg,var(--c),transparent)}
-.sc-n.on:after{opacity:1}
 .sc-k{display:flex;align-items:center;gap:8px;font:600 10.5px/1 var(--M);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
 .sc-k .ic{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--c) 13%,transparent)}
 .sc-k svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sc-k em{margin-left:auto;font-style:normal;letter-spacing:.06em;color:var(--mu)}
 .sc-n b{display:block;margin-top:14px;font:600 17px/1.3 var(--T);letter-spacing:-.01em;color:var(--ink)}
 .sc-n>span{display:block;margin-top:6px;font:400 13.5px/1.5 var(--T);color:var(--sl)}
-.sc-ok{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:5px 9px;border-radius:999px;background:rgba(23,166,115,.1);font:600 10.5px/1 var(--M);font-style:normal;color:#0f8a5c}
+.sc-path{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.sc-path span{display:inline-flex;align-items:center;padding:4px 8px;border-radius:6px;background:rgba(122,92,255,.08);font:500 10.5px/1 var(--M);color:#5b3fd9}
+.sc-path span+span:before{content:"›";margin:0 6px 0 -2px;color:var(--mu)}
+.sc-diff{display:grid;gap:4px;margin-top:12px;padding:8px 10px;border-radius:10px;background:#f6f8fc;border:1px solid var(--ln);font:500 11px/1.3 var(--M)}
+.sc-diff del{color:#cc3439;text-decoration:line-through}.sc-diff del:before{content:"− ";text-decoration:none}
+.sc-diff ins{color:#0f8a5c;text-decoration:none}.sc-diff ins:before{content:"+ "}
+.sc-ok{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 9px;border-radius:999px;background:rgba(23,166,115,.1);font:600 10.5px/1 var(--M);font-style:normal;color:#0f8a5c}
 .sc-ok:before{content:"✓"}
-.sc-sum{position:relative;overflow:hidden;padding:20px 20px 22px;border-radius:18px;background:linear-gradient(160deg,#10205a,var(--nv) 75%);color:#fff;box-shadow:0 30px 60px -30px rgba(10,26,74,.7)}
+.sc-sum{position:relative;z-index:4;overflow:hidden;padding:20px 20px 20px;border-radius:18px;background:linear-gradient(160deg,#10205a,var(--nv) 75%);color:#fff;box-shadow:0 30px 60px -30px rgba(10,26,74,.7)}
 .sc-sum:before{content:"";position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(90,200,250,.35),transparent 70%)}
-.sc-sum b{position:relative;display:block;font:600 52px/1 var(--T);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.sc-sum span{position:relative;display:block;margin-top:8px;font:400 13.5px/1.45 var(--T);color:rgba(214,224,255,.72)}
-.sc-sum i{position:relative;display:block;height:4px;margin-top:16px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
-.sc-sum i:after{content:"";position:absolute;inset:0;width:calc(var(--s)*100%);border-radius:4px;background:linear-gradient(90deg,var(--b),var(--sky))}
-.sc-sum small{position:relative;display:block;margin-top:12px;font:500 10px/1 var(--M);letter-spacing:.1em;text-transform:uppercase;color:rgba(214,224,255,.4)}
+.sc-sum>*{position:relative}
+.sc-sum>b{display:block;font:600 52px/1 var(--T);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sc-sum>span{display:block;margin-top:8px;font:400 13.5px/1.45 var(--T);color:rgba(214,224,255,.72)}
+.sc-sev{display:flex;gap:3px;height:6px;margin-top:16px}
+.sc-sev i{flex:var(--n) 1 0;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+.sc-sev i:after{content:"";position:absolute;inset:0;width:calc(var(--s)*100%);background:var(--c);box-shadow:0 0 10px var(--c)}
+.sc-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}
+.sc-leg span{display:inline-flex;align-items:center;gap:6px;font:400 12px/1 var(--T);color:rgba(214,224,255,.7)}
+.sc-leg span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.sc-leg b{font:600 12px/1 var(--M);color:#fff}
+.sc-sum small{display:block;margin-top:14px;font:500 10px/1 var(--M);letter-spacing:.1em;text-transform:uppercase;color:rgba(214,224,255,.4)}
 /* the window and its sample page */
-.sc-win{position:relative;border-radius:20px;background:#fff;border:1px solid var(--ln);box-shadow:0 60px 110px -50px rgba(10,26,74,.5),0 0 0 8px rgba(255,255,255,.5);overflow:hidden}
+.sc-win{position:relative;z-index:2;border-radius:20px;background:#fff;border:1px solid var(--ln);box-shadow:0 60px 110px -50px rgba(10,26,74,.5),0 0 0 8px rgba(255,255,255,.55);overflow:hidden}
 .sc-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--ln);background:#f7f9fd}
 .sc-bar i{width:10px;height:10px;border-radius:50%;background:#e2e7f1}
 .sc-bar span{margin-left:10px;padding:6px 12px;border-radius:8px;background:#fff;border:1px solid var(--ln);font:500 11.5px/1 var(--M);color:var(--sl)}
 .sc-bar em{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font:600 10.5px/1 var(--M);font-style:normal;letter-spacing:.06em;color:var(--b)}
 .sc-bar em:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 18%,transparent)}
 .sc-bar em.done{color:#0f8a5c}
-.sc-pg{position:relative;display:grid;gap:22px;padding:22px 26px 30px}
-.sc-pg:after{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--s)*100%);background:linear-gradient(180deg,rgba(47,91,255,.015),rgba(47,91,255,.05));pointer-events:none}
-.sc-pg span,.sc-pg .l{display:block;border-radius:6px;background:#e9edf5}
-.sc-nav{display:flex;align-items:center;gap:12px}.sc-nav span{width:44px;height:8px}.sc-nav .lg{width:70px;height:14px;margin-right:auto;background:#d5ddf0}
-.sc-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
-.sc-h1{position:relative;display:grid;gap:10px}.sc-h1 .t1{height:20px;width:92%;background:#d5ddf0}.sc-h1 .t2{height:20px;width:64%;background:#d5ddf0}
-.sc-img{position:relative;height:120px;border-radius:14px;background:linear-gradient(135deg,#dfe7fb,#eef2fb)}
-.sc-txt{display:grid;gap:10px}.sc-txt .l{height:9px}.sc-txt .w8{width:82%}.sc-txt .w6{width:60%}
-.sc-ln{position:relative;display:flex;align-items:center;gap:8px}.sc-ln .w3{width:30%;height:9px}.sc-ln .w2{flex:1;height:9px}
-.sc-ln a{font:500 12.5px/1 var(--T);color:var(--b);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;border-radius:4px;transition:color .4s,background .4s,box-shadow .4s}
-.sc-ln.hit a{color:#cc3439;background:rgba(229,72,77,.08);box-shadow:0 0 0 4px rgba(229,72,77,.08)}
-.sc-cards{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sc-cards span{height:74px;border-radius:12px}
+.sc-pg{position:relative;display:grid;gap:22px;padding:20px 26px 28px}
+.sc-pg:after{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--s)*100%);background:linear-gradient(180deg,rgba(47,91,255,.012),rgba(47,91,255,.045));pointer-events:none}
+.sc-nav{display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid #eef1f7;font:500 11.5px/1 var(--T);color:var(--mu)}
+.sc-nav b{display:inline-flex;align-items:center;gap:7px;margin-right:auto;font:700 13px/1 var(--T);color:var(--ink)}
+.sc-nav b i{width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,#6f8dff,#a98bff)}
+.sc-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center}
+.sc-h1{position:relative}
+.sc-h1 small{display:block;font:600 10px/1 var(--M);letter-spacing:.1em;text-transform:uppercase;color:var(--b)}
+.sc-h1 strong{display:block;margin-top:10px;font:600 21px/1.18 var(--T);letter-spacing:-.02em;color:var(--ink)}
+.sc-by{display:flex;align-items:center;gap:7px;margin-top:12px;font:400 11px/1 var(--T);color:var(--mu)}
+.sc-by i{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#ffcb6b,#ff8a8d)}
+.sc-img{position:relative;height:124px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#dfe7fb,#efe9ff)}
+.sc-img i{position:absolute;border-radius:50%}
+.sc-img i:nth-child(1){left:14%;top:22%;width:58px;height:58px;background:linear-gradient(135deg,#6f8dff,#a98bff);opacity:.75}
+.sc-img i:nth-child(2){left:44%;top:40%;width:80px;height:80px;background:linear-gradient(135deg,#5ac8fa,#6f8dff);opacity:.5}
+.sc-img i:nth-child(3){right:12%;top:16%;width:30px;height:30px;background:#ffcb6b;opacity:.8}
+.sc-txt{position:relative;font:400 13.5px/1.7 var(--T);color:var(--sl)}
+.sc-txt a{position:relative;white-space:nowrap;color:var(--b);font-weight:500;text-decoration:underline;text-underline-offset:3px;border-radius:4px;transition:color .4s,background .4s,box-shadow .4s}
+.sc-txt.hit a{color:#cc3439;background:rgba(229,72,77,.08);box-shadow:0 0 0 3px rgba(229,72,77,.08);text-decoration-style:wavy}
+.sc-rel{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sc-rel span{display:block;padding:8px;border-radius:12px;border:1px solid #eef1f7;font:600 11.5px/1.2 var(--T);color:var(--ink)}
+.sc-rel span i{display:block;height:46px;margin-bottom:8px;border-radius:8px;background:var(--g)}
 /* findings: a tag pops up on each element as the scan line passes it */
 .sc-pg mark{position:absolute;right:0;top:-12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;background:#fff;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);box-shadow:0 10px 22px -12px color-mix(in srgb,var(--c) 80%,#0a1a4a);font:600 10.5px/1 var(--M);color:var(--c);white-space:nowrap;opacity:0;transform:translateY(8px) scale(.85);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.3)}
 .sc-pg mark:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
 .sc-pg .hit mark{opacity:1;transform:none}
-.sc-h1 mark{top:-30px;right:auto;left:0}.sc-img mark{right:10px;top:10px}.sc-ln mark{top:-30px;right:auto;left:30%}.sc-cards mark{top:-14px;right:8px}
-.sc-beam{position:absolute;left:0;right:0;top:calc(var(--s)*100%);height:2px;background:linear-gradient(90deg,transparent,var(--b) 20%,var(--sky) 50%,var(--b) 80%,transparent)!important;border-radius:0!important;box-shadow:0 0 18px rgba(47,91,255,.6);opacity:calc(min(1,var(--s)*12)*min(1,(1 - var(--s))*12));pointer-events:none}
-.sc-beam:before{content:"";position:absolute;left:0;right:0;bottom:2px;height:70px;background:linear-gradient(180deg,transparent,rgba(47,91,255,.1))}
-@media(max-width:1100px){.sc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.sc-win{grid-column:1/-1;grid-row:1}.sc-col{display:contents}.sc-n[data-step="0"]{order:1}.sc-n[data-step="1"]{order:2}.sc-n[data-step="2"]{order:3}.sc-sum{order:4}.sc-col:first-child .sc-n:after,.sc-col:last-child .sc-n:after{display:none}}
-@media(max-width:640px){.sc{grid-template-columns:minmax(0,1fr)}.sc-hero{grid-template-columns:minmax(0,1fr)}.sc-img{height:90px}.sc-pg{padding:18px 18px 24px;gap:18px}.sc-bar span{display:none}.mt-acts{margin-top:40px}}
+.sc-h1 mark{top:-6px;right:0}.sc-img mark{right:10px;top:10px}.sc-txt mark{top:-30px;left:0;right:auto}.sc-rel mark{top:-12px;right:8px}
+/* the scan line, with the Scoutly mark riding its left end */
+.sc-beam{position:absolute;left:0;right:0;top:calc(var(--s)*100%);height:2px;background:linear-gradient(90deg,var(--b),var(--sky) 50%,transparent);box-shadow:0 0 18px rgba(47,91,255,.6);opacity:calc(min(1,var(--s)*12)*min(1,(1 - var(--s))*12));pointer-events:none}
+.sc-beam:before{content:"";position:absolute;left:0;right:0;bottom:2px;height:80px;background:linear-gradient(180deg,transparent,rgba(47,91,255,.1))}
+.sc-beam:after{content:"";position:absolute;left:8px;top:-12px;width:26px;height:26px;border-radius:8px;background:url(assets/scoutly-mark.svg) center/cover;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 20px rgba(47,91,255,.7)}
+@media(max-width:1100px){.sc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.sc-win{grid-column:1/-1;grid-row:1}.sc-col{display:contents}.sc-n[data-step="0"]{order:1}.sc-n[data-step="1"]{order:2}.sc-n[data-step="2"]{order:3}.sc-sum{order:4}.sc-lines{display:none}}
+@media(max-width:640px){.sc{grid-template-columns:minmax(0,1fr)}.sc-hero{grid-template-columns:minmax(0,1fr)}.sc-img{height:90px}.sc-pg{padding:16px 18px 22px;gap:18px}.sc-bar span{display:none}.sc-nav span{display:none}.sc-h1 strong{font-size:18px}.sc-rel{grid-template-columns:repeat(2,minmax(0,1fr))}.sc-rel span:nth-child(3){display:none}.mt-acts{margin-top:40px}}
 .sc-static .sc-beam{display:none}
 /* tunnel */
 .tn{position:relative;background:var(--bg)}
@@ -1076,26 +1101,30 @@ requestAnimationFrame(frame);
     <p class="mt-promise" data-rv><span>No confusing reports</span><span>No guessing where to start</span></p>
   </div>
   <div class="sc" id="sc">
+    <svg class="sc-lines" id="scLines" aria-hidden="true"><path style="--c:#2f9fd8" pathLength="1"/><path style="--c:#7a5cff" pathLength="1"/><path style="--c:#17a673" pathLength="1"/></svg>
     <div class="sc-col">
-      <article class="sc-n" data-step="0" style="--c:#2f9fd8"><p class="sc-k"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>What</p><b>A broken link</b><span>Found, in plain language: a link on your blog points to a page that no longer exists.</span></article>
-      <article class="sc-n" data-step="2" style="--c:#17a673"><p class="sc-k"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></span>How</p><b>Point it to /guides/seo</b><span>To fix it, and check it worked.</span><em class="sc-ok">Re-checked · 200 OK</em></article>
+      <article class="sc-n" data-step="0" style="--c:#2f9fd8"><p class="sc-k"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>What<em>01</em></p><b>A broken link</b><span>Found, in plain language: a link on your blog points to a page that no longer exists.</span></article>
+      <article class="sc-n" data-step="2" style="--c:#17a673"><p class="sc-k"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></span>How<em>03</em></p><b>Point it to the live guide</b><span>To fix it, and check it worked.</span><p class="sc-diff"><del>/old-seo-guide</del><ins>/guides/seo</ins></p><em class="sc-ok">Re-checked · 200 OK</em></article>
     </div>
     <div class="sc-win" aria-hidden="true">
       <p class="sc-bar"><i></i><i></i><i></i><span>yourwebsite.com/journal</span><em id="scSt">Scanning…</em></p>
       <div class="sc-pg" id="scPg">
-        <div class="sc-nav"><span class="lg"></span><span></span><span></span><span></span></div>
+        <div class="sc-nav"><b><i></i>yourwebsite</b><span>Blog</span><span>Guides</span><span>About</span></div>
         <div class="sc-hero">
-          <div class="sc-h1" data-hit><span class="t1"></span><span class="t2"></span><mark style="--c:#17a673">H1 · ok</mark></div>
-          <div class="sc-img" data-hit><mark style="--c:#e08a00">Alt text missing</mark></div>
+          <div class="sc-h1" data-hit><small>SEO · 6 min read</small><strong>How to plan your SEO for the year ahead</strong><span class="sc-by"><i></i>Alex Rivera · Mar 12</span><mark style="--c:#17a673">H1 · ok</mark></div>
+          <div class="sc-img" data-hit><i></i><i></i><i></i><mark style="--c:#e08a00">Alt text missing</mark></div>
         </div>
-        <div class="sc-txt"><span class="l"></span><span class="l w8"></span><p class="sc-ln" data-hit data-link><span class="l w3"></span><a>Read our SEO guide</a><span class="l w2"></span><mark style="--c:#e5484d">404 · broken link</mark></p><span class="l w6"></span></div>
-        <div class="sc-cards" data-hit><span></span><span></span><span></span><mark style="--c:#e08a00">LCP 3.9s · slow</mark></div>
+        <p class="sc-txt" data-hit data-link>Start with what your audience searches for, then fix what holds your pages back. <a>Read our SEO guide<mark style="--c:#e5484d">404 · broken link</mark></a> for the full checklist.</p>
+        <div class="sc-rel" data-hit><span><i style="--g:linear-gradient(135deg,#c9d8ff,#e9e0ff)"></i>Keyword basics</span><span><i style="--g:linear-gradient(135deg,#c8f0e1,#d9ecff)"></i>Link building</span><span><i style="--g:linear-gradient(135deg,#ffe6c4,#ffd9e0)"></i>Site speed</span><mark style="--c:#e08a00">LCP 3.9s · slow</mark></div>
         <span class="sc-beam"></span>
       </div>
     </div>
     <div class="sc-col">
-      <article class="sc-n" data-step="1" style="--c:#7a5cff"><p class="sc-k"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Where</p><b>/journal · “Read our SEO guide”</b><span>Down to the page and the link.</span></article>
-      <div class="sc-sum" aria-hidden="true"><b id="scN">0</b><span>opportunities found<br>on yourwebsite.com</span><i></i><small>Illustrative example</small></div>
+      <article class="sc-n" data-step="1" style="--c:#7a5cff"><p class="sc-k"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Where<em>02</em></p><b>/journal · “Read our SEO guide”</b><span>Down to the page and the link.</span><p class="sc-path"><span>yourwebsite.com</span><span>journal</span><span>paragraph 2</span><span>link</span></p></article>
+      <div class="sc-sum" aria-hidden="true"><b id="scN">0</b><span>opportunities found on yourwebsite.com</span>
+        <p class="sc-sev"><i style="--c:#ff6b6f;--n:4"></i><i style="--c:#f5b53d;--n:12"></i><i style="--c:#5ac8fa;--n:21"></i></p>
+        <p class="sc-leg"><span style="--c:#ff6b6f"><b data-n="4">0</b> high</span><span style="--c:#f5b53d"><b data-n="12">0</b> medium</span><span style="--c:#5ac8fa"><b data-n="21">0</b> ideas</span></p>
+        <small>Illustrative example</small></div>
     </div>
   </div>
   <div class="mt-acts" data-rv><a class="mt-go" href="login.html">Let Scoutly investigate<span aria-hidden="true">→</span></a><a class="mt-link" href="#how">See how it works <span aria-hidden="true">→</span></a></div>
@@ -1268,13 +1297,21 @@ function count(el){if(RM)return;var to=+el.dataset.to,t0=performance.now();(func
 
 /* ---------- meet: the scan line follows the scroll down the sample page; each element reports a finding as it passes,
    the broken link's what / where / how light up in turn, and the count climbs to 37 ---------- */
-var sc=$('sc'),scPg=$('scPg'),scHits=q('[data-hit]',sc),scNotes=q('.sc-n',sc),scN=$('scN'),scSt=$('scSt'),scLink=q('[data-link]',sc)[0],scAt=[],scLk=.5,scLast=-1;
-function scMeasure(){var h=scPg.offsetHeight||1;scHits.forEach(function(e,i){scAt[i]=(e.offsetTop+e.offsetHeight*.5)/h});scLk=(scLink.offsetTop+scLink.offsetHeight*.5)/h}
+var sc=$('sc'),scPg=$('scPg'),scHits=q('[data-hit]',sc),scNotes=q('.sc-n',sc),scN=$('scN'),scSt=$('scSt'),scLink=q('[data-link] a',sc)[0],scLines=$('scLines'),scPaths=q('path',scLines),scLeg=q('.sc-leg b',sc),scAt=[],scLk=.5,scLast=-1;
+/* layout offsets (ignoring the cards' own entrance transforms) relative to an ancestor */
+function scOff(e,root){var x=0,y=0;while(e&&e!==root){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return [x,y]}
+function scMeasure(){var h=scPg.offsetHeight||1;scHits.forEach(function(e,i){scAt[i]=(scOff(e,scPg)[1]+e.offsetHeight*.5)/h});
+  var lp=scOff(scLink,scPg);scLk=(lp[1]+scLink.offsetHeight*.5)/h;
+  /* callout lines: from the link out to the facing edge of each card */
+  var win=q('.sc-win',sc)[0],wo=scOff(win,sc),sy=scOff(scLink,sc)[1]+scLink.offsetHeight/2,mid=wo[0]+win.offsetWidth/2;scLines.setAttribute('viewBox','0 0 '+sc.offsetWidth+' '+sc.offsetHeight);
+  scNotes.forEach(function(n){var st=+n.getAttribute('data-step'),p=scOff(n,sc),left=p[0]<mid,sx=left?wo[0]:wo[0]+win.offsetWidth,ex=left?p[0]+n.offsetWidth:p[0],ey=p[1]+n.offsetHeight/2,mx=(sx+ex)/2;
+    scPaths[st].setAttribute('d','M'+sx.toFixed(1)+' '+sy.toFixed(1)+' C'+mx.toFixed(1)+' '+sy.toFixed(1)+' '+mx.toFixed(1)+' '+ey.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1))})}
 scMeasure();addEventListener('resize',scMeasure);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(scMeasure);
 function scSet(v){if(Math.abs(v-scLast)<.001)return;scLast=v;sc.style.setProperty('--s',v.toFixed(3));
   scHits.forEach(function(e,i){e.classList.toggle('hit',v>=scAt[i])});
-  scNotes.forEach(function(n){n.classList.toggle('on',v>=Math.min(.97,scLk+(+n.getAttribute('data-step'))*.12))});
-  scN.textContent=Math.round(37*v);scSt.textContent=v>=1?'Done · 37 found':'Scanning…';scSt.classList.toggle('done',v>=1)}
+  scNotes.forEach(function(n){var st=+n.getAttribute('data-step'),on=v>=Math.min(.97,scLk+st*.12);n.classList.toggle('on',on);scPaths[st].classList.toggle('on',on)});
+  scN.textContent=Math.round(37*v);scLeg.forEach(function(b){b.textContent=Math.round(+b.getAttribute('data-n')*v)});
+  scSt.textContent=v>=1?'Done · 37 found':'Scanning…';scSt.classList.toggle('done',v>=1)}
 if(RM){sc.classList.add('sc-static');scSet(1)}else scSet(0);
 function meetScroll(){if(RM)return;var r=sc.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
   scSet(clamp((innerHeight*.8-r.top)/(innerHeight*.62),0,1))}
