@@ -328,6 +328,29 @@ a{color:inherit;text-decoration:none}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,o
 .mt-tag{position:absolute;left:50%;bottom:-16px;box-shadow:0 8px 20px -8px rgba(0,0,0,.8);border:1px solid rgba(127,160,255,.3);transform:translateX(-50%);padding:6px 11px;border-radius:999px;background:rgba(5,10,31,.78);font:600 11px/1 var(--M);color:#fff;white-space:nowrap}
 @media(max-width:960px){.mt-in{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:50px}.mt-art{height:340px}.mt-words p{font-size:clamp(40px,12vw,72px)}}
 @media(prefers-reduced-motion:reduce){.mt-run{animation:none}}
+/* Meet, light: it sits on the page background after the melt and runs straight into "How it works" */
+.mt{background:var(--bg);color:var(--ink)}
+.mt:before{background:radial-gradient(38% 46% at 6% 62%,rgba(90,200,250,.16),transparent 70%),radial-gradient(36% 46% at 72% 52%,rgba(47,91,255,.12),transparent 70%)}
+.mt-tick{border-bottom-color:var(--ln)}
+.mt-run span{background:#fff;border-color:var(--ln);color:var(--sl);box-shadow:0 6px 16px -12px rgba(10,26,74,.35)}
+.mt-run b{color:var(--ink)}
+.mt-run .up{background:rgba(23,166,115,.12);color:#0f8a5c}.mt-run .dn{background:rgba(229,72,77,.1);color:#cc3439}
+.mt .dh{color:var(--ink)}.mt .dh .l2{color:var(--b)}
+.mt-lede{color:var(--sl)}.mt-lede b{color:var(--ink)}
+.mt-badge{background:#fff;border-color:var(--ln);color:var(--sl);box-shadow:0 10px 24px -14px rgba(10,26,74,.35)}
+.mt-av{background:rgba(47,91,255,.12)}
+.mt-av i{box-shadow:0 0 0 2px #fff;animation-name:mtlivel}
+@keyframes mtlivel{0%{box-shadow:0 0 0 2px #fff,0 0 0 2px rgba(23,166,115,.5)}100%{box-shadow:0 0 0 2px #fff,0 0 0 9px rgba(23,166,115,0)}}
+.mt-promise span{background:rgba(229,72,77,.06);border-color:rgba(229,72,77,.22);color:#a8262b}
+.mt-promise span:before{background:rgba(229,72,77,.12);color:#cc3439}
+.mt-cards li{background:#fff;border-color:var(--ln);box-shadow:0 16px 34px -22px rgba(10,26,74,.35)}
+.mt-cards b{color:var(--ink)}.mt-cards span{color:var(--sl)}
+.mt .mt-go{background:var(--nv);color:#fff}.mt .mt-go:hover{box-shadow:0 14px 34px -12px rgba(47,91,255,.6)}
+.mt-link{color:var(--ink)}.mt-link:hover{color:var(--b)}
+.mt-words:not(.mt-mag) p{opacity:calc(var(--o,1)*.42)}
+.mt-mag p{background:linear-gradient(90deg,#0a1a4a,#2f5bff 55%,#5ac8fa);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 6px 14px rgba(47,91,255,.25))}
+.mt-lens{border-color:rgba(10,26,74,.82);background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.75),transparent 40%),radial-gradient(circle at 70% 85%,rgba(90,200,250,.14),transparent 45%);box-shadow:0 0 0 1px rgba(47,91,255,.3),0 0 0 7px rgba(255,255,255,.55),0 30px 60px -24px rgba(10,26,74,.5),0 0 60px rgba(90,200,250,.25),inset 0 0 26px rgba(90,200,250,.2)}
+.mt-lens:after{background:linear-gradient(180deg,#24336b,#0a1230);box-shadow:0 10px 24px -8px rgba(10,26,74,.5)}
 /* tunnel */
 .tn{position:relative;background:var(--bg)}
 .js .tn{height:460vh}
@@ -376,6 +399,7 @@ code{font:400 12.5px var(--M)}
 .fade{position:relative;height:clamp(110px,11vw,170px);margin:-1px 0;pointer-events:none}
 .fade-dk{background:radial-gradient(55% 42% at 50% 55%,rgba(47,91,255,.15),transparent 100%),linear-gradient(180deg,var(--blend))}
 .fade-lt{background:radial-gradient(55% 42% at 50% 45%,rgba(47,91,255,.15),transparent 100%),linear-gradient(0deg,var(--blend))}
+.melt{height:clamp(260px,46vh,460px);background:radial-gradient(50% 36% at 50% 40%,rgba(47,91,255,.2),transparent 100%),radial-gradient(30% 30% at 50% 62%,rgba(90,200,250,.14),transparent 100%),linear-gradient(0deg,var(--blend))}
 /* ===== the problem, on a real-looking screen: one app window per tool over a wallpaper, and the ⌘+Tab switcher on top.
    The section pins; each scroll step presses the keys and brings the next tool's window forward. "Sound familiar?" (.chaos)
    spills every window across the screen and the notifications pour in ===== */
@@ -602,6 +626,10 @@ html:not(.js) .ax-lines li,.ax.ax-static .ax-lines li{position:static;grid-area:
 .js .ex-track{height:440vh}
 .js .ex-track .ex{position:sticky;top:max(84px,calc(50vh - 290px))}
 .ex-track.ex-static{height:auto}.ex-track.ex-static .ex{position:static}
+/* zoom-in: the preview starts small and tilted back, and grows to full size exactly as the explorer pins; the list slides in beside it */
+.js .ex-track:not(.ex-static) .ex{--z:0}
+.js .ex-track:not(.ex-static) .ex-stage{transform:perspective(1600px) rotateX(calc((1 - var(--z))*20deg)) scale(calc(.6 + var(--z)*.4));transform-origin:50% 0;opacity:calc(.25 + var(--z)*.75);box-shadow:0 60px 110px -50px rgba(0,0,0,.8),0 40px calc(40px + var(--z)*70px) -60px rgba(47,91,255,.9),0 0 calc(var(--z)*120px) calc(var(--z)*-30px) rgba(47,91,255,.45)}
+.js .ex-track:not(.ex-static) .ex-tabs{opacity:calc(.1 + var(--z)*.9);transform:translateX(calc((1 - var(--z))*-60px))}
 .ex-v.on .ex-art{transform:translateY(calc((.5 - var(--lp,.5))*18px));transition:transform .2s linear}
 /* the stage */
 .ex-stage{position:relative;display:grid;min-height:480px;border-radius:22px;background:radial-gradient(70% 60% at 70% 20%,rgba(47,91,255,.18),transparent 70%),linear-gradient(180deg,#0d1640,#070d29);border:1px solid rgba(127,160,255,.18);box-shadow:0 60px 110px -50px rgba(0,0,0,.8),0 40px 90px -60px rgba(47,91,255,.7);overflow:hidden}
@@ -1045,9 +1073,10 @@ requestAnimationFrame(frame);
   </div></div>
   <p class="fine" data-rv>Scoutly is in early access. Each tool page explains how it works, what data it relies on and where it stands today. See the <a href="about/#product-status">product status overview</a>.</p>
 </div></section>
+<div class="fade fade-lt melt" aria-hidden="true"></div>
 
 <!-- 3. MEET SCOUTLY -->
-<section class="mt dk" id="meet" aria-labelledby="meetTitle">
+<section class="mt" id="meet" aria-labelledby="meetTitle">
   <div class="mt-tick" aria-hidden="true">
     <div class="mt-row"><div class="mt-run"><span><i style="--c:#6f8dff"></i>seo management tool <b>#3</b><em class="up">▲ 2</em></span><span><i style="--c:#3ddba5"></i>Backlinks <b>184</b><em class="up">+12</em></span><span><i style="--c:#f5b53d"></i>Site health <b>92</b><em class="up">▲ 3</em></span><span><i style="--c:#a98bff"></i>backlink tracker <b>#7</b><em class="up">▲ 4</em></span><span><i style="--c:#ff8a8d"></i>/journal <b>404</b><em class="dn">fix</em></span><span><i style="--c:#5ac8fa"></i>LCP <b>2.1s</b><em class="up">good</em></span><span><i style="--c:#4fd1e8"></i>Keyword gaps <b>37</b><em class="up">new</em></span><span><i style="--c:#6f8dff"></i>rank tracking software <b>#11</b><em class="dn">▼ 1</em></span><span><i style="--c:#6f8dff"></i>seo management tool <b>#3</b><em class="up">▲ 2</em></span><span><i style="--c:#3ddba5"></i>Backlinks <b>184</b><em class="up">+12</em></span><span><i style="--c:#f5b53d"></i>Site health <b>92</b><em class="up">▲ 3</em></span><span><i style="--c:#a98bff"></i>backlink tracker <b>#7</b><em class="up">▲ 4</em></span><span><i style="--c:#ff8a8d"></i>/journal <b>404</b><em class="dn">fix</em></span><span><i style="--c:#5ac8fa"></i>LCP <b>2.1s</b><em class="up">good</em></span><span><i style="--c:#4fd1e8"></i>Keyword gaps <b>37</b><em class="up">new</em></span><span><i style="--c:#6f8dff"></i>rank tracking software <b>#11</b><em class="dn">▼ 1</em></span></div></div>
     <div class="mt-row r2"><div class="mt-run"><span><i style="--c:#a98bff"></i>Search visibility <b>68%</b><em class="up">▲ 4.2</em></span><span><i style="--c:#3ddba5"></i>industry-blog.example <b>live</b><em class="up">new</em></span><span><i style="--c:#f5b53d"></i>Alt text <b>6 missing</b><em class="dn">med</em></span><span><i style="--c:#6f8dff"></i>seo dashboard <b>#5</b><em class="up">▲ 3</em></span><span><i style="--c:#4fd1e8"></i>Competitor overlap <b>41%</b><em class="up">▲ 2</em></span><span><i style="--c:#ff8a8d"></i>old-directory.example <b>lost</b><em class="dn">−1</em></span><span><i style="--c:#5ac8fa"></i>Pages crawled <b>25</b><em class="up">today</em></span><span><i style="--c:#3ddba5"></i>Top 10 keywords <b>48</b><em class="up">▲ 6</em></span><span><i style="--c:#a98bff"></i>Search visibility <b>68%</b><em class="up">▲ 4.2</em></span><span><i style="--c:#3ddba5"></i>industry-blog.example <b>live</b><em class="up">new</em></span><span><i style="--c:#f5b53d"></i>Alt text <b>6 missing</b><em class="dn">med</em></span><span><i style="--c:#6f8dff"></i>seo dashboard <b>#5</b><em class="up">▲ 3</em></span><span><i style="--c:#4fd1e8"></i>Competitor overlap <b>41%</b><em class="up">▲ 2</em></span><span><i style="--c:#ff8a8d"></i>old-directory.example <b>lost</b><em class="dn">−1</em></span><span><i style="--c:#5ac8fa"></i>Pages crawled <b>25</b><em class="up">today</em></span><span><i style="--c:#3ddba5"></i>Top 10 keywords <b>48</b><em class="up">▲ 6</em></span></div></div>
@@ -1071,7 +1100,6 @@ requestAnimationFrame(frame);
     </div>
   </div>
 </section>
-<div class="fade fade-lt" aria-hidden="true"></div>
 
 <!-- 4. HOW IT WORKS: pinned tunnel -->
 <section class="tn" id="how" aria-labelledby="howTitle">
@@ -1375,6 +1403,7 @@ function exGo(n,focus){if(n!==exI){exI=n;exTabs.forEach(function(t,i){t.setAttri
     if(exList.scrollWidth>exList.clientWidth+4)exList.scrollTo({left:Math.max(0,exTabs[n].offsetLeft-16),behavior:RM?'auto':'smooth'})}
   if(focus)exTabs[n].focus({preventScroll:true})}
 function exScroll(){if(!exPin)return;var r=exTrack.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  var pin=Math.max(84,innerHeight/2-290);exEl.style.setProperty('--z',ss(0,1,(innerHeight-r.top)/(innerHeight-pin)).toFixed(3));
   var p=prog(exTrack)*exTabs.length,n=Math.min(exTabs.length-1,Math.floor(p)),f=n===exTabs.length-1&&p>=exTabs.length?1:clamp(p-n,0,1);
   exGo(n);exTabs[n].style.setProperty('--bp',f.toFixed(3));exP.style.setProperty('--lp',f.toFixed(3))}
 function exJump(n,focus){if(!exPin){exGo(n,focus);return}
