@@ -619,37 +619,31 @@ html:not(.js) .ax-lines li,.ax.ax-static .ax-lines li{position:static;grid-area:
 .eco .fh-h{color:#fff}
 .eco .fh-sub{color:rgba(214,224,255,.7)}
 .eco .hx-pill{background:rgba(255,255,255,.05);border-color:rgba(127,160,255,.3);color:rgba(214,224,255,.8);box-shadow:none}
-/* the explorer: six tools as tabs on the left, a big live visual on the right; it advances by itself (the active tab's bar fills),
-   pauses on hover, and answers clicks and arrow keys */
-.ex{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:22px;margin-top:56px;align-items:stretch}
-.ex-tabs{display:grid;gap:6px;align-content:start}
-.ex-tabs button{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px 18px;border:1px solid transparent;border-radius:16px;background:none;color:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:background .35s,border-color .35s}
-.ex-tabs button:hover{background:rgba(255,255,255,.03)}
-.ex-tabs button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-.ex-tabs [aria-selected="true"]{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-color:rgba(127,160,255,.18)}
-.ex-ix{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.05);font:600 11px/1 var(--M);color:rgba(214,224,255,.5);transition:background .35s,color .35s,box-shadow .35s}
-.ex-tabs [aria-selected="true"] .ex-ix{background:var(--c);color:#fff;box-shadow:0 8px 20px -8px var(--c)}
-.ex-tx b{display:block;font:600 18px/1.2 var(--T);letter-spacing:-.01em;color:rgba(230,236,255,.6);transition:color .35s}
-.ex-tx span{display:block;max-height:0;overflow:hidden;margin-top:0;font:400 14.5px/1.5 var(--T);color:rgba(214,224,255,.62);opacity:0;transition:max-height .45s,opacity .35s,margin .35s}
-.ex-tabs [aria-selected="true"] .ex-tx b{color:#fff}
-.ex-tabs [aria-selected="true"] .ex-tx span{max-height:60px;margin-top:6px;opacity:1}
-.ex-bar{position:absolute;left:18px;right:18px;bottom:0;height:2px;background:rgba(127,160,255,.1);border-radius:1px}
-.ex-bar i{display:block;width:0;height:100%;border-radius:1px;background:linear-gradient(90deg,var(--c),#fff)}
-.ex-tabs [aria-selected="true"] .ex-bar i{width:calc(var(--bp,1)*100%)}
-/* scroll-driven: the explorer pins inside a tall track; --lp (0..1 through the current tool) lets the visual drift */
-.js .ex-track{height:440vh}
-.js .ex-track .ex{position:sticky;top:max(84px,calc(50vh - 290px))}
-.ex-track.ex-static{height:auto}.ex-track.ex-static .ex{position:static}
-/* zoom-in: the preview starts small and tilted back, and grows to full size exactly as the explorer pins; the list slides in beside it */
-.js .ex-track:not(.ex-static) .ex{--z:0}
-.js .ex-track:not(.ex-static) .ex-stage{transform:perspective(1600px) rotateX(calc((1 - var(--z))*20deg)) scale(calc(.6 + var(--z)*.4));transform-origin:50% 0;opacity:calc(.25 + var(--z)*.75);box-shadow:0 60px 110px -50px rgba(0,0,0,.8),0 40px calc(40px + var(--z)*70px) -60px rgba(47,91,255,.9),0 0 calc(var(--z)*120px) calc(var(--z)*-30px) rgba(47,91,255,.45)}
-.js .ex-track:not(.ex-static) .ex-tabs{opacity:calc(.1 + var(--z)*.9);transform:translateX(calc((1 - var(--z))*-60px))}
-.ex-v.on .ex-art{transform:translateY(calc((.5 - var(--lp,.5))*18px));transition:transform .2s linear}
-/* the stage */
-.ex-stage{position:relative;display:grid;min-height:480px;border-radius:22px;background:radial-gradient(70% 60% at 70% 20%,rgba(47,91,255,.18),transparent 70%),linear-gradient(180deg,#0d1640,#070d29);border:1px solid rgba(127,160,255,.18);box-shadow:0 60px 110px -50px rgba(0,0,0,.8),0 40px 90px -60px rgba(47,91,255,.7);overflow:hidden}
-.ex-stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(127,160,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(127,160,255,.05) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(75% 70% at 50% 50%,#000,transparent);mask-image:radial-gradient(75% 70% at 50% 50%,#000,transparent);pointer-events:none}
-.ex-v{grid-area:1/1;position:relative;display:flex;flex-direction:column;padding:22px 24px 24px;opacity:0;visibility:hidden;transform:translateY(14px) scale(.985);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
-.ex-v.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .1s,transform .6s cubic-bezier(.2,.8,.2,1) .1s,visibility 0s}
+/* the tools: full-width cards that stack as you scroll (--d: how many cards now lie over this one, set by JS) */
+.stk{position:relative;display:grid;gap:clamp(40px,9vh,100px);margin-top:64px;padding-bottom:20px}
+.stk-c{--d:0;position:sticky;top:calc(96px + var(--i)*14px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;min-height:min(560px,calc(100vh - 150px));padding:32px;border-radius:30px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(60% 80% at 0% 100%,color-mix(in srgb,var(--c) 20%,transparent),transparent 65%),radial-gradient(50% 60% at 100% 0%,rgba(47,91,255,.16),transparent 70%),linear-gradient(160deg,#0f1a48,#070d29 70%);
+  border:1px solid color-mix(in srgb,var(--c) 30%,rgba(127,160,255,.12));box-shadow:0 -24px 70px -30px rgba(0,0,0,.95),0 40px 90px -50px color-mix(in srgb,var(--c) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.08);
+  transform-origin:50% 0;transform:scale(calc(1 - var(--d)*.045));filter:brightness(calc(1 - min(var(--d),2)*.24))}
+.stk-c:before{content:"";position:absolute;left:32px;right:32px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.8}
+.stk-tx{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:4px 0 2px}
+.stk-ix{display:flex;align-items:center;gap:12px;font:500 12px/1 var(--M);letter-spacing:.08em}
+.stk-ix b{font-weight:600;color:#fff}.stk-ix em{font-style:normal;color:rgba(214,224,255,.4)}
+.stk .bx-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 34%,transparent),0 10px 30px -10px var(--c)}
+.stk .bx-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stk-big{position:absolute;left:-10px;top:58px;z-index:-1;font:600 clamp(150px,15vw,250px)/.9 var(--T);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1.2px color-mix(in srgb,var(--c) 34%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 12%,transparent),transparent 80%);-webkit-background-clip:text;background-clip:text;pointer-events:none}
+.stk h3{margin-top:auto;font:500 clamp(34px,3.5vw,58px)/1 var(--T);letter-spacing:-.035em;color:#fff}
+.stk-d{margin-top:14px;max-width:380px;font:400 clamp(15px,1.2vw,18px)/1.55 var(--T);color:rgba(214,224,255,.72)}
+.stk-go{display:inline-flex;align-items:center;gap:12px;height:48px;margin-top:28px;padding:0 6px 0 20px;border-radius:999px;background:#fff;color:var(--nv);font:600 14px/1 var(--T);transition:box-shadow .25s}
+.stk-go span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;transition:transform .25s}
+.stk-go:hover{box-shadow:0 14px 34px -12px var(--c)}.stk-go:hover span{transform:translateX(3px)}
+/* the preview panel */
+.stk .ex-v{grid-area:auto;display:flex;flex-direction:column;opacity:1;visibility:visible;transform:none;transition:none;padding:22px;border-radius:22px;background:radial-gradient(70% 60% at 70% 20%,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%),rgba(5,10,31,.55);border:1px solid rgba(127,160,255,.14);overflow:hidden}
+.stk .ex-v:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(127,160,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(127,160,255,.05) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(75% 70% at 50% 50%,#000,transparent);mask-image:radial-gradient(75% 70% at 50% 50%,#000,transparent);pointer-events:none}
+.stk-tag{position:relative;font:500 10.5px/1 var(--M);letter-spacing:.12em;text-transform:uppercase;color:rgba(214,224,255,.4)}
+.stk .ex-art{margin-top:16px}
+@media(max-width:900px){.stk-c{grid-template-columns:minmax(0,1fr);gap:22px;min-height:0;padding:22px;border-radius:24px;top:calc(76px + var(--i)*10px)}.stk h3{margin-top:22px;font-size:clamp(30px,8vw,40px)}.stk-big{top:auto;bottom:-20px;left:auto;right:-6px;font-size:120px}.stk-go{margin-top:20px}.stk .ex-art{min-height:270px}}
+.stk-static .stk-c{position:relative;top:auto;transform:none;filter:none}
 .ex-hd{display:flex;align-items:center;gap:12px}
 .ex-hd .bx-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 32%,transparent)}
 .ex-hd .bx-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1100,24 +1094,68 @@ requestAnimationFrame(frame);
     <p class="fh-sub" data-rv>Six focused tools in one workspace, from the first keyword idea to the fix that moves your rankings.</p>
   </div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98bff" stop-opacity=".35"/><stop offset="1" stop-color="#a98bff" stop-opacity="0"/></linearGradient></defs></svg>
-  <div class="ex-track" id="exTrack"><div class="ex" id="ex">
-    <div class="ex-tabs" role="tablist" aria-label="Scoutly tools" aria-orientation="vertical">
-      <button type="button" role="tab" id="exT0" aria-selected="true" aria-controls="exP" style="--c:#6f8dff"><span class="ex-ix">01</span><span class="ex-tx"><b>Keyword Research</b><span>Discover and organise keyword opportunities.</span></span><i class="ex-bar" aria-hidden="true"><i></i></i></button>
-      <button type="button" role="tab" id="exT1" aria-selected="false" aria-controls="exP" tabindex="-1" style="--c:#3ddba5"><span class="ex-ix">02</span><span class="ex-tx"><b>Backlink Manager</b><span>Save, organise, and monitor backlink opportunities.</span></span><i class="ex-bar" aria-hidden="true"><i></i></i></button>
-      <button type="button" role="tab" id="exT2" aria-selected="false" aria-controls="exP" tabindex="-1" style="--c:#a98bff"><span class="ex-ix">03</span><span class="ex-tx"><b>Rank Tracking</b><span>Keep track of keyword performance.</span></span><i class="ex-bar" aria-hidden="true"><i></i></i></button>
-      <button type="button" role="tab" id="exT3" aria-selected="false" aria-controls="exP" tabindex="-1" style="--c:#f5b53d"><span class="ex-ix">04</span><span class="ex-tx"><b>Website Audit</b><span>Identify technical SEO issues.</span></span><i class="ex-bar" aria-hidden="true"><i></i></i></button>
-      <button type="button" role="tab" id="exT4" aria-selected="false" aria-controls="exP" tabindex="-1" style="--c:#4fd1e8"><span class="ex-ix">05</span><span class="ex-tx"><b>Competitor Analysis</b><span>Understand competitor strategies and opportunities.</span></span><i class="ex-bar" aria-hidden="true"><i></i></i></button>
-      <button type="button" role="tab" id="exT5" aria-selected="false" aria-controls="exP" tabindex="-1" style="--c:#5ac8fa"><span class="ex-ix">06</span><span class="ex-tx"><b>SEO Dashboard</b><span>Bring your important SEO insights together.</span></span><i class="ex-bar" aria-hidden="true"><i></i></i></button>
-    </div>
-    <div class="ex-stage" id="exP" role="tabpanel" aria-labelledby="exT0">
-      <div class="ex-v on" style="--c:#6f8dff"><div class="ex-hd"><span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><div><b>Keyword Research</b><br><em>Illustrative preview</em></div><a href="keyword-research/">Explore keywords <span aria-hidden="true">→</span></a></div><div class="ex-art"><span class="xk" style="--x:30%;--y:40%;--s:168px;--c:#f5b53d;--dl:0s"><b>seo management tool</b><small>2.4k/mo</small></span><span class="xk" style="--x:60%;--y:30%;--s:142px;--c:#3ddba5;--dl:-1.2s"><b>backlink tracker</b><small>1.9k/mo</small></span><span class="xk" style="--x:79%;--y:62%;--s:124px;--c:#ff8a8d;--dl:-2.4s"><b>rank tracking software</b><small>1.3k/mo</small></span><span class="xk" style="--x:52%;--y:70%;--s:132px;--c:#3ddba5;--dl:-3.6s"><b>seo dashboard</b><small>1.6k/mo</small></span><span class="xk" style="--x:17%;--y:76%;--s:100px;--c:#f5b53d;--dl:-4.8s"><b>site audit tool</b><small>880/mo</small></span><span class="xk" style="--x:88%;--y:22%;--s:90px;--c:#3ddba5;--dl:-1.8s"><b>keyword gap</b><small>720/mo</small></span><span class="xk" style="--x:11%;--y:22%;--s:84px;--c:#3ddba5;--dl:-3s"><b>seo workspace</b><small>590/mo</small></span><p class="xk-leg"><span style="--c:#3ddba5">Easy</span><span style="--c:#f5b53d">Medium</span><span style="--c:#ff8a8d">Hard</span></p><p class="ex-note">Bubble size: monthly searches · sample data</p></div></div>
-      <div class="ex-v" style="--c:#3ddba5"><div class="ex-hd"><span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><div><b>Backlink Manager</b><br><em>Illustrative preview</em></div><a href="backlinks.html">Open the manager <span aria-hidden="true">→</span></a></div><div class="ex-art xn"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="50" x2="18" y2="22" style="--c:#3ddba5" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="80" y2="16" style="--c:#f5b53d" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="87" y2="54" style="--c:#3ddba5" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="74" y2="88" style="--c:#ff8a8d" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="24" y2="86" style="--c:#f5b53d" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="11" y2="52" style="--c:#3ddba5" vector-effect="non-scaling-stroke"/></svg><span class="xn-n" style="--x:18%;--y:22%;--c:#3ddba5">industry-blog.example</span><span class="xn-n" style="--x:80%;--y:16%;--c:#f5b53d">partner-site.example</span><span class="xn-n" style="--x:87%;--y:54%;--c:#3ddba5">news-site.example</span><span class="xn-n" style="--x:74%;--y:88%;--c:#ff8a8d">old-directory.example</span><span class="xn-n" style="--x:24%;--y:86%;--c:#f5b53d">guest-post.example</span><span class="xn-n" style="--x:11%;--y:52%;--c:#3ddba5">seo-weekly.example</span><div class="xn-me"><b>184</b><span>backlinks<br>+12 this week</span></div><p class="ex-note">Live · pending · lost · sample data</p></div></div>
-      <div class="ex-v" style="--c:#a98bff"><div class="ex-hd"><span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><b>Rank Tracking</b><br><em>Illustrative preview</em></div><a href="position-tracking.html">Open rank tracking <span aria-hidden="true">→</span></a></div><div class="ex-art xr2"><svg viewBox="0 0 600 260" preserveAspectRatio="none"><defs><linearGradient id="xrA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98bff" stop-opacity=".4"/><stop offset="1" stop-color="#a98bff" stop-opacity="0"/></linearGradient><linearGradient id="xrL" x1="0" x2="1"><stop offset="0" stop-color="#2f5bff"/><stop offset=".6" stop-color="#a98bff"/><stop offset="1" stop-color="#5ac8fa"/></linearGradient></defs><path class="gl" d="M40 20H600M40 90H600M40 160H600M40 230H600"/><path class="ar" d="M40 230 C110 222 160 210 220 196 S320 160 380 132 S480 70 530 52 S585 30 600 24 L600 260 L40 260Z"/><path class="ln" pathLength="1" d="M40 230 C110 222 160 210 220 196 S320 160 380 132 S480 70 530 52 S585 30 600 24"/></svg><p class="xr2-y"><span>#1</span><span>#10</span><span>#20</span><span>#30</span></p><p class="xr2-pin"><small>Avg. position · Apr</small>#3 ▲ 11</p><p class="xr2-tiers"><span><b>12</b>Top 3</span><span><b>48</b>Top 10</span><span><b>162</b>Top 100</span></p></div></div>
-      <div class="ex-v" style="--c:#f5b53d"><div class="ex-hd"><span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><div><b>Website Audit</b><br><em>Illustrative preview</em></div><a href="website-seo-audit/">Explore the audit <span aria-hidden="true">→</span></a></div><div class="ex-art"><div class="xa"><div class="xa-ring"><svg viewBox="0 0 44 44"><defs><linearGradient id="xaG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5b53d"/><stop offset="1" stop-color="#3ddba5"/></linearGradient></defs><circle cx="22" cy="22" r="19"/><circle class="v" cx="22" cy="22" r="19" pathLength="100"/></svg><b>92<small>Site health</small></b></div><ul class="xa-bars"><li style="--c:#3ddba5;--w:96%">Crawlability<b>96</b><i></i></li><li style="--c:#5ac8fa;--w:88%">On-page SEO<b>88</b><i></i></li><li style="--c:#f5b53d;--w:74%">Performance<b>74</b><i></i></li><li style="--c:#a98bff;--w:91%">Internal links<b>91</b><i></i></li></ul></div><p class="ex-note">Sample data</p></div></div>
-      <div class="ex-v" style="--c:#4fd1e8"><div class="ex-hd"><span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><div><b>Competitor Analysis</b><br><em>Illustrative preview</em></div><a href="competitor-analysis/">Explore competitors <span aria-hidden="true">→</span></a></div><div class="ex-art"><div class="xc"><svg viewBox="0 0 360 290"><circle cx="135" cy="160" r="105" fill="rgba(47,91,255,.42)"/><circle cx="238" cy="118" r="88" fill="rgba(79,209,232,.32)"/><circle cx="230" cy="208" r="72" fill="rgba(169,139,255,.32)"/><text x="105" y="168">You</text><text x="268" y="98">Rival one</text><text x="252" y="238">Rival two</text></svg><div><p class="xc-gap">37</p><p>keyword gaps your rivals rank for, and you don’t yet</p><ul><li style="--c:#2f5bff">yourwebsite.com · 412 keywords</li><li style="--c:#4fd1e8">rival-one.example · 538 keywords</li><li style="--c:#a98bff">rival-two.example · 301 keywords</li></ul></div></div><p class="ex-note">Sample data</p></div></div>
-      <div class="ex-v" style="--c:#5ac8fa"><div class="ex-hd"><span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><div><b>SEO Dashboard</b><br><em>Illustrative preview</em></div><a href="dashboard.html">Open the dashboard <span aria-hidden="true">→</span></a></div><div class="ex-art"><div class="xd"><div class="w3" style="--c:#5ac8fa"><span>Search visibility</span><b>68%</b><em>▲ 4.2 this month</em><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 24 L15 22 L30 25 L45 16 L60 18 L75 10 L90 11 L100 4"/></svg></div><div class="w3" style="--c:#6f8dff"><span>Keywords tracked</span><b>248</b><em>▲ 32 new</em><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 26 L15 23 L30 20 L45 21 L60 14 L75 15 L90 8 L100 6"/></svg></div><div class="w2" style="--c:#3ddba5"><span>Backlinks</span><b>184</b><em>▲ 12</em></div><div class="w2" style="--c:#a98bff"><span>Avg. position</span><b>8.4</b><em>▲ 2.1</em></div><div class="w2" style="--c:#f5b53d"><span>Site health</span><b>92</b><em>▲ 3</em></div></div><p class="ex-note">Sample data</p></div></div>
-    </div>
-  </div></div>
+  <div class="stk" id="stk">
+    <article class="stk-c" style="--c:#6f8dff;--i:0">
+      <div class="stk-tx">
+        <p class="stk-ix"><span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><b>01</b><em>/ 06</em></p>
+        <span class="stk-big" aria-hidden="true">01</span>
+        <h3>Keyword Research</h3>
+        <p class="stk-d">Discover and organise keyword opportunities.</p>
+        <a class="stk-go" href="keyword-research/">Explore keywords<span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ex-v stk-v"><p class="stk-tag" aria-hidden="true">Illustrative preview</p><div class="ex-art"><span class="xk" style="--x:30%;--y:40%;--s:168px;--c:#f5b53d;--dl:0s"><b>seo management tool</b><small>2.4k/mo</small></span><span class="xk" style="--x:60%;--y:30%;--s:142px;--c:#3ddba5;--dl:-1.2s"><b>backlink tracker</b><small>1.9k/mo</small></span><span class="xk" style="--x:79%;--y:62%;--s:124px;--c:#ff8a8d;--dl:-2.4s"><b>rank tracking software</b><small>1.3k/mo</small></span><span class="xk" style="--x:52%;--y:70%;--s:132px;--c:#3ddba5;--dl:-3.6s"><b>seo dashboard</b><small>1.6k/mo</small></span><span class="xk" style="--x:17%;--y:76%;--s:100px;--c:#f5b53d;--dl:-4.8s"><b>site audit tool</b><small>880/mo</small></span><span class="xk" style="--x:88%;--y:22%;--s:90px;--c:#3ddba5;--dl:-1.8s"><b>keyword gap</b><small>720/mo</small></span><span class="xk" style="--x:11%;--y:22%;--s:84px;--c:#3ddba5;--dl:-3s"><b>seo workspace</b><small>590/mo</small></span><p class="xk-leg"><span style="--c:#3ddba5">Easy</span><span style="--c:#f5b53d">Medium</span><span style="--c:#ff8a8d">Hard</span></p><p class="ex-note">Bubble size: monthly searches · sample data</p></div></div>
+    </article>
+    <article class="stk-c" style="--c:#3ddba5;--i:1">
+      <div class="stk-tx">
+        <p class="stk-ix"><span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><b>02</b><em>/ 06</em></p>
+        <span class="stk-big" aria-hidden="true">02</span>
+        <h3>Backlink Manager</h3>
+        <p class="stk-d">Save, organise, and monitor backlink opportunities.</p>
+        <a class="stk-go" href="backlinks.html">Open the manager<span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ex-v stk-v"><p class="stk-tag" aria-hidden="true">Illustrative preview</p><div class="ex-art xn"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="50" x2="18" y2="22" style="--c:#3ddba5" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="80" y2="16" style="--c:#f5b53d" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="87" y2="54" style="--c:#3ddba5" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="74" y2="88" style="--c:#ff8a8d" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="24" y2="86" style="--c:#f5b53d" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="11" y2="52" style="--c:#3ddba5" vector-effect="non-scaling-stroke"/></svg><span class="xn-n" style="--x:18%;--y:22%;--c:#3ddba5">industry-blog.example</span><span class="xn-n" style="--x:80%;--y:16%;--c:#f5b53d">partner-site.example</span><span class="xn-n" style="--x:87%;--y:54%;--c:#3ddba5">news-site.example</span><span class="xn-n" style="--x:74%;--y:88%;--c:#ff8a8d">old-directory.example</span><span class="xn-n" style="--x:24%;--y:86%;--c:#f5b53d">guest-post.example</span><span class="xn-n" style="--x:11%;--y:52%;--c:#3ddba5">seo-weekly.example</span><div class="xn-me"><b>184</b><span>backlinks<br>+12 this week</span></div><p class="ex-note">Live · pending · lost · sample data</p></div></div>
+    </article>
+    <article class="stk-c" style="--c:#a98bff;--i:2">
+      <div class="stk-tx">
+        <p class="stk-ix"><span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><b>03</b><em>/ 06</em></p>
+        <span class="stk-big" aria-hidden="true">03</span>
+        <h3>Rank Tracking</h3>
+        <p class="stk-d">Keep track of keyword performance.</p>
+        <a class="stk-go" href="position-tracking.html">Open rank tracking<span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ex-v stk-v"><p class="stk-tag" aria-hidden="true">Illustrative preview</p><div class="ex-art xr2"><svg viewBox="0 0 600 260" preserveAspectRatio="none"><defs><linearGradient id="xrA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98bff" stop-opacity=".4"/><stop offset="1" stop-color="#a98bff" stop-opacity="0"/></linearGradient><linearGradient id="xrL" x1="0" x2="1"><stop offset="0" stop-color="#2f5bff"/><stop offset=".6" stop-color="#a98bff"/><stop offset="1" stop-color="#5ac8fa"/></linearGradient></defs><path class="gl" d="M40 20H600M40 90H600M40 160H600M40 230H600"/><path class="ar" d="M40 230 C110 222 160 210 220 196 S320 160 380 132 S480 70 530 52 S585 30 600 24 L600 260 L40 260Z"/><path class="ln" pathLength="1" d="M40 230 C110 222 160 210 220 196 S320 160 380 132 S480 70 530 52 S585 30 600 24"/></svg><p class="xr2-y"><span>#1</span><span>#10</span><span>#20</span><span>#30</span></p><p class="xr2-pin"><small>Avg. position · Apr</small>#3 ▲ 11</p><p class="xr2-tiers"><span><b>12</b>Top 3</span><span><b>48</b>Top 10</span><span><b>162</b>Top 100</span></p></div></div>
+    </article>
+    <article class="stk-c" style="--c:#f5b53d;--i:3">
+      <div class="stk-tx">
+        <p class="stk-ix"><span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><b>04</b><em>/ 06</em></p>
+        <span class="stk-big" aria-hidden="true">04</span>
+        <h3>Website Audit</h3>
+        <p class="stk-d">Identify technical SEO issues.</p>
+        <a class="stk-go" href="website-seo-audit/">Explore the audit<span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ex-v stk-v"><p class="stk-tag" aria-hidden="true">Illustrative preview</p><div class="ex-art"><div class="xa"><div class="xa-ring"><svg viewBox="0 0 44 44"><defs><linearGradient id="xaG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5b53d"/><stop offset="1" stop-color="#3ddba5"/></linearGradient></defs><circle cx="22" cy="22" r="19"/><circle class="v" cx="22" cy="22" r="19" pathLength="100"/></svg><b>92<small>Site health</small></b></div><ul class="xa-bars"><li style="--c:#3ddba5;--w:96%">Crawlability<b>96</b><i></i></li><li style="--c:#5ac8fa;--w:88%">On-page SEO<b>88</b><i></i></li><li style="--c:#f5b53d;--w:74%">Performance<b>74</b><i></i></li><li style="--c:#a98bff;--w:91%">Internal links<b>91</b><i></i></li></ul></div><p class="ex-note">Sample data</p></div></div>
+    </article>
+    <article class="stk-c" style="--c:#4fd1e8;--i:4">
+      <div class="stk-tx">
+        <p class="stk-ix"><span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><b>05</b><em>/ 06</em></p>
+        <span class="stk-big" aria-hidden="true">05</span>
+        <h3>Competitor Analysis</h3>
+        <p class="stk-d">Understand competitor strategies and opportunities.</p>
+        <a class="stk-go" href="competitor-analysis/">Explore competitors<span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ex-v stk-v"><p class="stk-tag" aria-hidden="true">Illustrative preview</p><div class="ex-art"><div class="xc"><svg viewBox="0 0 360 290"><circle cx="135" cy="160" r="105" fill="rgba(47,91,255,.42)"/><circle cx="238" cy="118" r="88" fill="rgba(79,209,232,.32)"/><circle cx="230" cy="208" r="72" fill="rgba(169,139,255,.32)"/><text x="105" y="168">You</text><text x="268" y="98">Rival one</text><text x="252" y="238">Rival two</text></svg><div><p class="xc-gap">37</p><p>keyword gaps your rivals rank for, and you don’t yet</p><ul><li style="--c:#2f5bff">yourwebsite.com · 412 keywords</li><li style="--c:#4fd1e8">rival-one.example · 538 keywords</li><li style="--c:#a98bff">rival-two.example · 301 keywords</li></ul></div></div><p class="ex-note">Sample data</p></div></div>
+    </article>
+    <article class="stk-c" style="--c:#5ac8fa;--i:5">
+      <div class="stk-tx">
+        <p class="stk-ix"><span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><b>06</b><em>/ 06</em></p>
+        <span class="stk-big" aria-hidden="true">06</span>
+        <h3>SEO Dashboard</h3>
+        <p class="stk-d">Bring your important SEO insights together.</p>
+        <a class="stk-go" href="dashboard.html">Open the dashboard<span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ex-v stk-v"><p class="stk-tag" aria-hidden="true">Illustrative preview</p><div class="ex-art"><div class="xd"><div class="w3" style="--c:#5ac8fa"><span>Search visibility</span><b>68%</b><em>▲ 4.2 this month</em><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 24 L15 22 L30 25 L45 16 L60 18 L75 10 L90 11 L100 4"/></svg></div><div class="w3" style="--c:#6f8dff"><span>Keywords tracked</span><b>248</b><em>▲ 32 new</em><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 26 L15 23 L30 20 L45 21 L60 14 L75 15 L90 8 L100 6"/></svg></div><div class="w2" style="--c:#3ddba5"><span>Backlinks</span><b>184</b><em>▲ 12</em></div><div class="w2" style="--c:#a98bff"><span>Avg. position</span><b>8.4</b><em>▲ 2.1</em></div><div class="w2" style="--c:#f5b53d"><span>Site health</span><b>92</b><em>▲ 3</em></div></div><p class="ex-note">Sample data</p></div></div>
+    </article>
+  </div>
   <p class="fine" data-rv>Scoutly is in early access. Each tool page explains how it works, what data it relies on and where it stands today. See the <a href="about/#product-status">product status overview</a>.</p>
 </div></section>
 <div class="fade fade-lt melt" aria-hidden="true"></div>
@@ -1477,23 +1515,16 @@ function horizontal(){if(innerWidth<961){track.style.transform='';return}var p=p
 
 /* ---------- 5. ecosystem: the explorer follows the scroll. The section pins and each stretch of scrolling belongs to one tool;
    the active tab's bar fills as you go, and a click or an arrow key scrolls to that tool's stretch ---------- */
-var exEl=$('ex'),exTrack=$('exTrack'),exTabs=q('[role="tab"]',exEl),exVs=q('.ex-v',exEl),exP=$('exP'),exList=q('.ex-tabs',exEl)[0],exI=-1,exPin=!RM;
-if(!exPin)exTrack.classList.add('ex-static');
-function exGo(n,focus){if(n!==exI){exI=n;exTabs.forEach(function(t,i){t.setAttribute('aria-selected',i===n);t.tabIndex=i===n?0:-1});
-    exVs.forEach(function(v,i){v.classList.toggle('on',i===n)});exP.setAttribute('aria-labelledby',exTabs[n].id);
-    /* phones: keep the active tool in view in the sideways row */
-    if(exList.scrollWidth>exList.clientWidth+4)exList.scrollTo({left:Math.max(0,exTabs[n].offsetLeft-16),behavior:RM?'auto':'smooth'})}
-  if(focus)exTabs[n].focus({preventScroll:true})}
-function exScroll(){if(!exPin)return;var r=exTrack.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-  var pin=Math.max(84,innerHeight/2-290);exEl.style.setProperty('--z',ss(0,1,(innerHeight-r.top)/(innerHeight-pin)).toFixed(3));
-  var p=prog(exTrack)*exTabs.length,n=Math.min(exTabs.length-1,Math.floor(p)),f=n===exTabs.length-1&&p>=exTabs.length?1:clamp(p-n,0,1);
-  exGo(n);exTabs[n].style.setProperty('--bp',f.toFixed(3));exP.style.setProperty('--lp',f.toFixed(3))}
-function exJump(n,focus){if(!exPin){exGo(n,focus);return}
-  var top=exTrack.getBoundingClientRect().top+scrollY,d=exTrack.offsetHeight-innerHeight;
-  scrollTo({top:top+d*(n+.08)/exTabs.length,behavior:'smooth'});exGo(n,focus)}
-exGo(0);
-exTabs.forEach(function(t,i){t.addEventListener('click',function(){exJump(i)})});
-exList.addEventListener('keydown',function(e){var k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();exJump((exI+k+exTabs.length)%exTabs.length,true)});
+/* tools stack: each card's arrival (0..1 as it slides up to its pinned spot) pushes every card above it back and darker;
+   a card's preview plays once the card is well on screen and not yet buried */
+var stk=$('stk'),stkC=q('.stk-c',stk),stkV=q('.stk-v',stk),stkTop=[],stkOn=!RM;
+function stkMeasure(){stkC.forEach(function(c,i){stkTop[i]=parseFloat(getComputedStyle(c).top)||0})}
+stkMeasure();addEventListener('resize',stkMeasure);
+if(!stkOn){stk.classList.add('stk-static');stkV.forEach(function(v){v.classList.add('on')})}
+function exScroll(){if(!stkOn)return;var r=stk.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  var H=innerHeight*.8,acc=0,i,t,e;
+  for(i=stkC.length-1;i>=0;i--){t=stkC[i].getBoundingClientRect().top;e=clamp(1-(t-stkTop[i])/H,0,1);
+    stkC[i].style.setProperty('--d',acc.toFixed(3));stkV[i].classList.toggle('on',t<innerHeight*.72&&acc<1.5);acc+=i>0?e:0}}
 
 /* ---------- faq: category filters; answers open and close with a smooth height animation, one at a time ---------- */
 var fq=$('faq'),fqItems=q('.fq-list details',fq),fqCats=q('.fq-cats button',fq);
