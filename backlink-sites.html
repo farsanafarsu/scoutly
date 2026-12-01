@@ -35,6 +35,8 @@
 .tools select{height:42px;min-width:150px;padding:0 10px;border:1px solid var(--ln);border-radius:3px;background:#fff;font:400 13px/1 var(--M);color:var(--ink)}
 .search input:focus,.tools select:focus{outline:0;border-color:var(--b);box-shadow:0 0 0 3px rgba(47,91,255,.12)}
 .tools .grow{flex:1}
+#clearF{align-self:flex-end;height:46px}
+.zero .btn{margin-top:14px}
 .count{align-self:center;font:500 11px/1 var(--M);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
 .sites{display:grid;gap:10px;margin-top:14px;padding:0;list-style:none}
 .site{display:grid;grid-template-columns:46px 44px minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:14px 18px;background:var(--card);border:1px solid var(--ln);border-left:3px solid transparent}
@@ -92,6 +94,7 @@
       <label>Show<select id="fUsed"><option value="">All sites</option><option value="used">Used by the team</option><option value="new">Not used yet</option></select></label>
       <label>Sort by<select id="fSort"><option value="da">Domain score</option><option value="used">Times used</option><option value="name">Name</option></select></label>
       <span class="grow"></span>
+      <button class="btn sm" type="button" id="clearF" data-clear hidden>Clear filters</button>
       <span class="count" id="count" aria-live="polite"></span>
     </div>
 
@@ -100,7 +103,8 @@
     <section class="panel empty zero" id="zero" hidden>
       <div class="empty-i" aria-hidden="true"><svg class="i"><use href="#i-globe"/></svg></div>
       <h3>No sites match</h3>
-      <p>Try another category or search, or lower the domain score filter.</p>
+      <p id="zeroP">Try another category or search, or lower the domain score filter.</p>
+      <button class="btn" type="button" data-clear>Clear filters</button>
     </section>
     <p class="note">Domain score is Moz Domain Authority (0–100). For well-known sites it’s an approximate figure; for sites from your Backlink Manager it’s the highest DA logged on your links there. Sites showing “—” have no DA yet: log a link there with its DA and it fills in. Always check a site’s current rules before posting.</p>
   </main>
@@ -232,29 +236,36 @@
     render()}
 
   function priceOf(s){var o=priceSet[s.domain];return o==null?(s.src||''):(o==='none'?'':o)}
-  /* the Pricing and Country menus show how many sites each choice has */
-  function menus(){var pc={free:0,paid:0,'':0},cc={};sites.forEach(function(s){pc[s.price]++;cc[s.cc]=(cc[s.cc]||0)+1});
+  function state(){return {q:$('q').value.trim().toLowerCase(),min:+$('fDa').value,u:$('fUsed').value,pr:$('fPrice').value,co:$('fCc').value,cat:cat}}
+  function match(s,f,skip){return (skip==='cat'||!f.cat||s.cat===f.cat)&&(skip==='price'||!f.pr||(f.pr==='none'?!s.price:s.price===f.pr))&&(skip==='cc'||!f.co||s.cc===f.co)&&
+    (!f.q||s.domain.indexOf(f.q)>-1||s.cat.toLowerCase().indexOf(f.q)>-1||s.cc.toLowerCase().indexOf(f.q)>-1)&&(!f.min||(s.da||0)>=f.min)&&(!f.u||(f.u==='used'?s.used>0:!s.used))}
+  /* the Pricing and Country menus count within the category and the other filters, so each number is what you'd get by picking it */
+  function menus(f){var pc={free:0,paid:0,'':0},cc={},all={};
+    sites.forEach(function(s){all[s.cc]=1;if(match(s,f,'price'))pc[s.price]++;if(match(s,f,'cc'))cc[s.cc]=(cc[s.cc]||0)+1});
     var fp=$('fPrice'),v=fp.value;fp.innerHTML='<option value="">Any</option><option value="free">Free ('+pc.free.toLocaleString()+')</option><option value="paid">Paid ('+pc.paid.toLocaleString()+')</option><option value="none">Not stated ('+pc[''].toLocaleString()+')</option>';fp.value=v;
-    var fc=$('fCc'),w=fc.value,order=Object.keys(cc).sort(function(a,b){var r=function(x){return x==='India'?0:x==='United States'?1:x==='Global'?3:2};return r(a)-r(b)||cc[b]-cc[a]||a.localeCompare(b)});
-    fc.innerHTML='<option value="">All countries</option>'+order.map(function(c){return '<option value="'+esc(c)+'">'+esc(c==='Global'?'Global (.com, .org…)':c)+' ('+cc[c].toLocaleString()+')</option>'}).join('');fc.value=cc[w]?w:''}
-  function filtered(){var q=$('q').value.trim().toLowerCase(),min=+$('fDa').value,u=$('fUsed').value,so=$('fSort').value,pr=$('fPrice').value,co=$('fCc').value;
-    return sites.filter(function(s){return (!cat||s.cat===cat)&&(!pr||(pr==='none'?!s.price:s.price===pr))&&(!co||s.cc===co)&&(!q||s.domain.indexOf(q)>-1||s.cat.toLowerCase().indexOf(q)>-1)&&(!min||(s.da||0)>=min)&&(!u||(u==='used'?s.used>0:!s.used))})
+    var w=$('fCc').value,order=Object.keys(all).filter(function(c){return cc[c]||c===w}).sort(function(a,b){var r=function(x){return x==='India'?0:x==='United States'?1:x==='Global'?3:2};return r(a)-r(b)||(cc[b]||0)-(cc[a]||0)||a.localeCompare(b)});
+    $('fCc').innerHTML='<option value="">All countries</option>'+order.map(function(c){return '<option value="'+esc(c)+'">'+esc(c==='Global'?'Global (.com, .org…)':c)+' ('+(cc[c]||0).toLocaleString()+')</option>'}).join('');$('fCc').value=w}
+  function filtered(){var f=state(),so=$('fSort').value;
+    return sites.filter(function(s){return match(s,f)})
       .sort(function(a,b){return so==='name'?a.domain.localeCompare(b.domain):so==='used'?b.used-a.used||(b.da||0)-(a.da||0):(b.da==null?-1:b.da)-(a.da==null?-1:a.da)||b.used-a.used})}
   function daTag(v){if(v==null)return '<span class="da no" title="No DA logged yet">—</span>';
     return '<span class="da '+(v>=70?'hi':v>=40?'md':'lo')+'" title="Domain Authority '+v+'"><span>'+(Math.round(v*10)/10)+'<small>DA</small></span></span>'}
   function render(){
-    menus();var n={};sites.forEach(function(s){n[s.cat]=(n[s.cat]||0)+1});
-    $('cats').innerHTML=[['','All sites',sites.length]].concat(CATS.filter(function(c){return n[c]}).map(function(c){return [c,c,n[c]]}))
+    var f=state();menus(f);var n={},nc=0,tot={};sites.forEach(function(s){tot[s.cat]=(tot[s.cat]||0)+1;if(match(s,f,'cat')){n[s.cat]=(n[s.cat]||0)+1;nc++}});
+    $('cats').innerHTML=[['','All sites',nc]].concat(CATS.filter(function(c){return n[c]||c===cat}).map(function(c){return [c,c,n[c]||0]}))
       .map(function(c){return '<button class="cat" type="button" data-cat="'+esc(c[0])+'" aria-pressed="'+(cat===c[0])+'">'+esc(c[1])+' <i>'+c[2]+'</i></button>'}).join('');
     var das=sites.filter(function(s){return s.da!=null}).map(function(s){return s.da}),used=sites.filter(function(s){return s.used}).length;
-    $('kpis').innerHTML=[['globe','Total sites',sites.length,CATS.filter(function(c){return n[c]}).length+' categories'],
+    $('kpis').innerHTML=[['globe','Total sites',sites.length,CATS.filter(function(c){return tot[c]}).length+' categories'],
       ['star','DA 90+',das.filter(function(d){return d>=90}).length,'Top authority sites'],
       ['trend','Average DA',das.length?(das.reduce(function(a,b){return a+b},0)/das.length).toFixed(1):'—','Of '+das.length+' sites with a DA'],
       ['link','Used by the team',used,'From the Backlink Manager'],['plus','Not used yet',sites.length-used,'Opportunities left']]
       .map(function(k){return '<div class="kpi"><small><svg class="i"><use href="#i-'+k[0]+'"/></svg>'+k[1]+'</small><b>'+k[2].toLocaleString()+'</b><span>'+k[3]+'</span></div>'}).join('');
     var rows=filtered();
-    $('count').textContent=rows.length.toLocaleString()+' site'+(rows.length===1?'':'s');
+    var on=[];if(cat)on.push(cat);if(f.pr)on.push(f.pr==='none'?'pricing not stated':f.pr==='free'?'free':'paid');if(f.co)on.push(f.co);if(f.min)on.push('DA '+f.min+'+');if(f.u)on.push(f.u==='used'?'used by the team':'not used yet');if(f.q)on.push('“'+f.q+'”');
+    $('count').textContent=rows.length.toLocaleString()+' site'+(rows.length===1?'':'s')+(on.length?' · '+on.length+' filter'+(on.length===1?'':'s'):'');
+    $('clearF').hidden=!on.length;
     $('zero').hidden=rows.length>0;
+    if(!rows.length)$('zeroP').textContent='Nothing matches '+on.join(' + ')+'.'+(f.min?' Many sites have no DA yet, so a domain score filter hides them.':'')+' Clear a filter or two to see more.';
     $('sites').innerHTML=rows.slice(0,shown).map(function(s,i){var url='https://'+s.domain;
       return '<li class="site"><span class="rk">#'+(i+1)+'</span><span class="gl" aria-hidden="true"><svg class="i"><use href="#i-globe"/></svg></span>'+
         '<div class="nm"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer nofollow">'+esc(s.domain)+'</a><small>'+esc(url)+'</small></div>'+
@@ -265,6 +276,8 @@
   $('cats').addEventListener('click',function(e){var b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;shown=100;render()});
   $('q').addEventListener('input',function(){shown=100;render()});
   ['fDa','fUsed','fSort','fPrice','fCc'].forEach(function(i){$(i).addEventListener('change',function(){shown=100;render()})});
+  /* Clear filters: back to every site (sort order is kept) */
+  [].forEach.call(document.querySelectorAll('[data-clear]'),function(b){b.addEventListener('click',function(){$('q').value='';['fDa','fUsed','fPrice','fCc'].forEach(function(i){$(i).value=i==='fDa'?'0':''});cat='';shown=100;render()})});
   /* set a site's pricing from its row; kept in this browser */
   $('sites').addEventListener('change',function(e){var t=e.target.closest('[data-pz]');if(!t)return;var d=t.dataset.pz,s=sites.find(function(x){return x.domain===d});if(!s)return;
     priceSet[d]=t.value;try{localStorage.setItem(PK,JSON.stringify(priceSet))}catch(_){}s.price=priceOf(s);render();S.say(d+' marked '+PRICE[s.price]+'.')});
