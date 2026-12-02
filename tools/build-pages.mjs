@@ -87,7 +87,7 @@ function footer(r) {
 <nav aria-labelledby="f-platform"><h2 id="f-platform">Platform</h2><ul>${FEATURES.map((f) => `<li><a href="${r}${f.slug}/">${f.footer || f.name}</a></li>`).join('')}</ul></nav>
 <nav aria-labelledby="f-resources"><h2 id="f-resources">Resources</h2><ul><li><a href="${r}seo-glossary/">SEO glossary</a></li><li><a href="${r}website-seo-audit/#what-it-checks">Technical SEO checks</a></li><li><a href="${r}backlink-checker/#link-building">Link-building guidance</a></li><li><a href="${r}#faq">FAQ</a></li></ul></nav>
 <nav aria-labelledby="f-company"><h2 id="f-company">Company</h2><ul><li><a href="${r}about/">About Scoutly</a></li><li><a href="${r}about/#product-status">Product status</a></li><li><a href="${r}about/#data-sources">Data sources</a></li><li><a href="${r}login.html?mode=login">Log in</a></li></ul></nav>
-</div><div class="lgl"><p>© 2026 Scoutly. All rights reserved.</p><p>Scoutly is in early access. Product visuals on this site are illustrative examples, not real audit data.</p></div></div></footer>`;
+</div><div class="lgl"><p>© 2026 Scoutly. All rights reserved. · Built by <a class="by-me" href="https://farsanaa.in" target="_blank" rel="noopener">Farsana N</a></p><p>Scoutly is in early access. Product visuals on this site are illustrative examples, not real audit data.</p></div></div></footer>`;
 }
 
 const scanForm = (r, id, label = 'Scan Your Website Free') => `<form class="scan" id="${id}" action="${r}login.html" method="get" data-scan data-msg="${id}Msg" novalidate>
