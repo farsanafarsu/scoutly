@@ -557,7 +557,7 @@ html:not(.js) .ax-lines li,.ax.ax-static .ax-lines li{position:static;grid-area:
   .ax-panel{gap:2px;padding:14px 8px 10px;border-radius:20px}.ax-app{width:42px;height:42px;border-radius:12px}.ax-app.dim{display:none}.ax-keys kbd{min-width:30px;height:28px;font-size:11px}
   .ax-menu span:nth-of-type(n+3){display:none}.ax-toasts{width:62%}.ax-toasts p{padding:8px 10px}.ax-cap span{display:none}}
 @media(prefers-reduced-motion:reduce){.ax.chaos .ax-app,.ax.chaos .ax-win{animation:none}}
-/* ===== the turning point: pinned; the question lights word by word, then Scoutly appears and its six tools settle into orbit ===== */
+/* ===== the turning point: pinned; the question fills with colour letter by letter as you scroll ===== */
 .tp{position:relative;background:var(--nv);color:#fff}
 .js .tp{height:300vh}
 .tp-pin{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;display:grid;place-items:center;text-align:center}
@@ -567,14 +567,17 @@ html:not(.js) .ax-lines li,.ax.ax-static .ax-lines li{position:static;grid-area:
 .tp-a{grid-area:1/1;position:relative;z-index:2;will-change:opacity,transform}
 .tp-a{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;perspective:1300px;perspective-origin:50% 50%}
 .js .tp-pin{grid-template-columns:minmax(0,1fr)}
-/* the run: one long line that glides across the screen in perspective (transform set by JS) */
-.tp-run{width:100%;min-width:0;contain:inline-size;margin-top:clamp(20px,4vh,40px);text-align:left;overflow:visible;transform:rotateY(-12deg);transform-style:preserve-3d}
-.js .tp-run .tp-q{display:inline-block;margin:0;white-space:nowrap;font-size:clamp(64px,10.5vw,190px);line-height:1.05;will-change:transform}
+/* the question: still, centred and large; --p (0..1, from the scroll) sweeps the colour through it */
+.tp-run{width:100%;min-width:0;margin-top:clamp(20px,4vh,40px);padding:0 24px;text-align:center}
+.js .tp-run .tp-q{margin:0 auto;max-width:1180px;font-size:clamp(44px,7.2vw,128px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
 .tp-q{margin-top:26px;font:600 clamp(34px,5.2vw,86px)/1 var(--D);letter-spacing:-.01em;color:#fff}
 .tp-q em{font-style:normal}
-.tp-q .tw{color:rgba(214,224,255,.14);transition:color .4s,text-shadow .4s}
-.tp-q .tw.lit{color:#fff;text-shadow:0 0 30px rgba(140,180,255,.35)}
-.tp-q em .tw.lit{color:transparent;background:linear-gradient(100deg,#5ac8fa,#a9bcff 55%,#fff);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 .25em rgba(90,200,250,.45))}
+.tp-q{--p:1}
+.tp-q .tw{display:inline-block;white-space:nowrap}
+/* each letter's fill (--f) runs from 0 to 1 as the sweep passes it; the sweep's soft edge spans 8 letters */
+.tp-q .tc{--f:clamp(0,calc((var(--p)*(var(--n) + 8) - var(--i))/8),1);color:color-mix(in srgb,var(--on,#fff) calc(var(--f)*100%),rgba(214,224,255,.13))}
+
+
 .tp-hint{display:inline-flex;flex-direction:column;align-items:center;gap:12px;margin-top:44px;font:500 12px/1 var(--M);letter-spacing:0;color:rgba(214,224,255,.45);font-variant-numeric:tabular-nums}
 .tp-hint:after{content:"";width:1px;height:44px;background:linear-gradient(var(--sky),transparent);animation:tphint 1.8s ease-in-out infinite;transform-origin:top}
 @keyframes tphint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
@@ -1579,22 +1582,23 @@ function pbScroll(){if(axStatic)return;var r=ax.getBoundingClientRect();if(r.bot
 
 /* ---------- 3. turning point: the question lights up word by word, then Scoutly appears and its tools settle into orbit ---------- */
 var tp=$('turn'),tpQ=$('tpQ'),tpA=$('tpA');
-(function(){var tw=document.createTreeWalker(tpQ,NodeFilter.SHOW_TEXT),ns=[],t;while((t=tw.nextNode()))ns.push(t);
-  ns.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(\s+)/).forEach(function(w){if(!w)return;
-    if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}var s=document.createElement('span');s.className='tw';s.textContent=w;f.appendChild(s)});
-    t.parentNode.replaceChild(f,t)})})();
-var tpW=q('.tw',tpQ),tpStatic=RM,tpLast={},tpQW=0,TP_RY=-16;
-/* word centres along the line (measured untransformed), and the line's full width */
-/* layout offsets, so neither the slide nor the stage tilt skews the measurement */
-function tpMeasure(){tpQW=tpQ.offsetWidth;var q0=tpQ.offsetLeft;tpW.forEach(function(w){w.__c=w.offsetLeft-q0+w.offsetWidth/2;w.__l=null})}
-tpMeasure();addEventListener('resize',tpMeasure);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tpMeasure);
-if(tpStatic){tp.classList.add('tp-static');tpW.forEach(function(w){w.classList.add('lit')})}
-function turn(){if(tpStatic)return;var r=tp.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;var p=prog(tp);
-  /* the line glides from the right edge until its last word sits left of centre; each word lights as it passes ~60% of the screen */
-  var vw=innerWidth,g=band(p,0,.85),start=vw*.3,end=vw*.42-tpQW,tx=start+(end-start)*g;
-  tpQ.style.transform='translate3d('+tx.toFixed(1)+'px,0,0)';
-  tpW.forEach(function(w){var lit=tx+w.__c<vw*.6;if(w.__l!==lit){w.__l=lit;w.classList.toggle('lit',lit)}});
-}
+/* split the question into words (kept whole when it wraps) and letters, each letter numbered for the sweep;
+   the letters of "one place?" fill towards a light-blue ramp instead of white */
+(function(){var tw=document.createTreeWalker(tpQ,NodeFilter.SHOW_TEXT),ns=[],t,i=0;while((t=tw.nextNode()))ns.push(t);
+  ns.forEach(function(t){var inEm=!!(t.parentNode.closest&&t.parentNode.closest('em')),f=document.createDocumentFragment();
+    t.nodeValue.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}
+      var ws=document.createElement('span');ws.className='tw';
+      w.split('').forEach(function(ch){var c=document.createElement('span');c.className='tc';c.style.setProperty('--i',i++);if(inEm)c.dataset.em='1';c.textContent=ch;ws.appendChild(c)});
+      f.appendChild(ws)});
+    t.parentNode.replaceChild(f,t)});
+  tpQ.style.setProperty('--n',i);
+  var em=q('.tc[data-em]',tpQ),a=[90,200,250],b=[169,188,255];
+  em.forEach(function(c,k){var u=em.length>1?k/(em.length-1):0;c.style.setProperty('--on','rgb('+a.map(function(v,j){return Math.round(v+(b[j]-v)*u)}).join(',')+')')})})();
+var tpStatic=RM;
+if(tpStatic)tp.classList.add('tp-static');else tpQ.style.setProperty('--p',0);
+function turn(){if(tpStatic)return;var r=tp.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
+  /* the colour sweeps through the question over most of the pinned stretch */
+  tpQ.style.setProperty('--p',band(prog(tp),.06,.82).toFixed(4))}
 
 /* aurora: slow-moving brand colour fields behind the hero (WebGL, half resolution, paused off-screen) */
 (function(){var cv=$('hxAurora'),gl=cv.getContext('webgl',{antialias:false,alpha:false});if(!gl)return;
