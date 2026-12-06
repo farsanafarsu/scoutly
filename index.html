@@ -429,12 +429,12 @@ code{font:400 14px var(--M);font-variant-numeric:tabular-nums}
 .anat li:before{content:"0" counter(a);display:block;margin-bottom:16px;font:500 26px/1 var(--D);color:var(--sky)}
 .anat b{display:block;font:600 13.5px/1.3 var(--M);letter-spacing:0;font-variant-numeric:tabular-nums}.anat span{display:block;margin-top:8px;font:400 14px/1.65 var(--T);color:rgba(214,224,255,.65)}
 #faq{padding-top:clamp(170px,15vw,230px);padding-bottom:50px}
-#faq:after{content:"";position:absolute;left:0;right:0;top:0;height:clamp(110px,11vw,170px);background:radial-gradient(55% 42% at 50% 45%,rgba(47,91,255,.14),transparent 100%),linear-gradient(0deg,var(--blend));pointer-events:none}
+#faq:after{content:"";position:absolute;left:0;right:0;top:0;height:clamp(90px,12vh,140px);background:linear-gradient(0deg,var(--blend));pointer-events:none}
 #faq>*{z-index:1}
 /* fades between light and dark sections */
 .fade{position:relative;height:clamp(110px,11vw,170px);margin:-1px 0;pointer-events:none}
-.fade-dk{background:radial-gradient(55% 42% at 50% 55%,rgba(47,91,255,.15),transparent 100%),linear-gradient(180deg,var(--blend))}
-.fade-lt{background:radial-gradient(55% 42% at 50% 45%,rgba(47,91,255,.15),transparent 100%),linear-gradient(0deg,var(--blend))}
+.fade-dk{background:linear-gradient(180deg,var(--blend))}
+.fade-lt{background:linear-gradient(0deg,var(--blend))}
 .melt{height:clamp(90px,12vh,140px);background:linear-gradient(0deg,var(--blend))}
 /* ===== the problem, on a real-looking screen: one app window per tool over a wallpaper, and the ⌘+Tab switcher on top.
    The section pins; each scroll step presses the keys and brings the next tool's window forward. "Sound familiar?" (.chaos)
@@ -962,15 +962,15 @@ html.pl{overflow:hidden;scrollbar-gutter:stable}
 .bx h3{text-transform:none;font-weight:600;font-size:22px;letter-spacing:-.015em}
 .wm{padding-right:.1em;margin-right:-.1em}
 /* ===== continuity: one camera move from top to bottom =====
-   1. every light/dark change uses the same tall, eased melt and overlaps the section it leaves
+   1. every light/dark change uses the same short, plain blend
    2. pinned scenes dissolve out (--x 0..1 from JS) instead of being cut off where the pin ends
    3. a chapter rail on the right edge carries you through the whole page */
 .hx:after{display:block;z-index:2;height:clamp(140px,24vh,260px);background:linear-gradient(rgba(5,10,31,0),var(--nv) 85%)}
-.fade-dk{height:clamp(240px,40vh,420px);margin-top:-14vh;z-index:3;background:radial-gradient(50% 34% at 50% 62%,rgba(47,91,255,.2),transparent 100%),radial-gradient(30% 28% at 50% 40%,rgba(90,200,250,.12),transparent 100%),linear-gradient(180deg,var(--blend))}
-#faq{padding-top:clamp(220px,34vh,360px);padding-bottom:clamp(110px,16vh,170px)}
+.fade-dk{height:clamp(90px,12vh,140px);z-index:3;background:linear-gradient(180deg,var(--blend))}
+#faq{padding-top:clamp(130px,16vh,180px);padding-bottom:clamp(110px,16vh,170px)}
 /* who rises into the melt: its top is see-through, so the cards arrive while the light is still fading */
-.fade-dk+.hz{z-index:4;margin-top:-22vh;background:linear-gradient(rgba(5,10,31,0),var(--nv) 22vh)}
-#faq:after{height:clamp(240px,40vh,420px);background:radial-gradient(50% 34% at 50% 40%,rgba(47,91,255,.2),transparent 100%),radial-gradient(30% 28% at 50% 62%,rgba(90,200,250,.12),transparent 100%),linear-gradient(0deg,var(--blend))}
+.fade-dk+.hz{z-index:4}
+#faq:after{height:clamp(90px,12vh,140px);background:linear-gradient(0deg,var(--blend))}
 .tn{--x:0}
 .js .tn-field,.js .tn-count{opacity:calc(1 - var(--x))}
 /* the last step (with its CTA) holds on longer than the chips, then lifts away */
