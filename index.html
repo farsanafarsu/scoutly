@@ -306,6 +306,17 @@ a{color:inherit;text-decoration:none}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,o
 .mt{position:relative;overflow:clip;padding:10px 0 120px;background:var(--bg);color:var(--ink)}
 .mt:before{content:"";position:absolute;inset:0;background:radial-gradient(40% 30% at 50% 58%,rgba(47,91,255,.1),transparent 70%),radial-gradient(30% 30% at 12% 70%,rgba(90,200,250,.12),transparent 70%);pointer-events:none}
 .mt>.w{position:relative}
+/* pinned scene: --hu the heading leaving (0..1), --su the stage rising (0..1), --sk the stage's fit-to-screen scale, --ac the buttons */
+.mt.mt-pin{height:330vh;padding:0}
+.mt.mt-pin>.w{position:sticky;top:0;height:100vh;height:100svh}
+.mt-pin .mt-hd{position:absolute;left:24px;right:24px;top:max(92px,11vh);opacity:calc(1 - var(--hu,0));transform:translateY(calc(var(--hu,0)*-70px)) scale(calc(1 - var(--hu,0)*.06));transform-origin:50% 0}
+.mt-pin .sc{position:absolute;left:24px;right:24px;top:52%;margin:0;transform:translateY(calc(-50% + (1 - var(--su,0))*46vh)) scale(calc(var(--sk,1)*(.9 + var(--su,0)*.1)));transform-origin:50% 50%}
+.mt-pin .mt-acts{position:absolute;left:0;right:0;bottom:max(22px,3.5vh);margin:0;pointer-events:none}
+.js .mt-pin .mt-acts[data-rv]{opacity:var(--ac,0);transform:translateY(calc((1 - var(--ac,0))*16px));transition:none}
+.mt-pin.mt-done .mt-acts{pointer-events:auto}
+/* a thin progress bar under the scan window's title bar shows how far the scan has gone */
+.mt-pin .sc-bar{position:relative}
+.mt-pin .sc-bar:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--s)*100%);background:linear-gradient(90deg,var(--b),var(--sky));box-shadow:0 0 10px rgba(47,91,255,.5)}
 .mt-hd{display:flex;flex-direction:column;align-items:center;text-align:center}
 .mt-badge{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:999px;background:#fff;border:1px solid var(--ln);box-shadow:0 10px 24px -14px rgba(10,26,74,.35);font:500 13px/1 var(--T);color:var(--sl)}
 .mt-av{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(47,91,255,.12)}
@@ -1574,7 +1585,17 @@ function scSet(v){if(Math.abs(v-scLast)<.001)return;scLast=v;sc.style.setPropert
   scN.textContent=Math.round(37*v);scLeg.forEach(function(b){b.textContent=Math.round(+b.getAttribute('data-n')*v)});
   scSt.textContent=v>=1?'Done · 37 found':'Scanning…';scSt.classList.toggle('done',v>=1)}
 if(RM){sc.classList.add('sc-static');scSet(1)}else scSet(0);
-function meetScroll(){if(RM)return;var r=sc.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
+/* desktop: the section pins and the scene plays with the scroll; smaller screens and reduced motion keep the stacked layout */
+var mtSec=$('meet'),mtWide=matchMedia('(min-width:1101px)'),mtPinned=false;
+function mtMode(){var on=!RM&&mtWide.matches;if(on!==mtPinned){mtPinned=on;mtSec.classList.toggle('mt-pin',on);if(!on)['--hu','--su','--ac','--sk'].forEach(function(v){mtSec.style.removeProperty(v)});scMeasure()}
+  if(on)mtSec.style.setProperty('--sk',Math.min(1,(innerHeight-150)/(sc.offsetHeight||1)).toFixed(3))}
+mtMode();addEventListener('resize',function(){mtMode();scMeasure()});
+function meetScroll(){if(RM)return;
+  if(mtPinned){var m=mtSec.getBoundingClientRect();if(m.bottom<-50||m.top>innerHeight+50)return;var p=prog(mtSec);
+    mtSec.style.setProperty('--hu',ss(.03,.22,p).toFixed(3));mtSec.style.setProperty('--su',ss(.02,.25,p).toFixed(3));
+    var a=ss(.88,.97,p);mtSec.style.setProperty('--ac',a.toFixed(3));mtSec.classList.toggle('mt-done',a>.5);
+    scSet(band(p,.27,.86));return}
+  var r=sc.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
   scSet(clamp((innerHeight*.8-r.top)/(innerHeight*.62),0,1))}
 
 /* ---------- 1. hero: a dark Scoutly dashboard rises out of the glowing horizon as you scroll; the light builds with it ---------- */
