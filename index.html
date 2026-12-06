@@ -448,7 +448,8 @@ code{font:400 14px var(--M);font-variant-numeric:tabular-nums}
 @keyframes hxblink{50%{opacity:0}}
 .ax{position:relative;z-index:1;background:var(--nv);color:#fff}
 /* continuity: the turning point starts a screen early and slides up over the pinned finale, fading in from its top edge */
-.js .tp:not(.tp-static){z-index:2;margin-top:-100vh;background:linear-gradient(180deg,rgba(5,10,31,0) 0,var(--nv) 36vh)}
+/* the turning point starts only once the problem section has finished: no overlap, so its text never sits on the desktop */
+.js .tp:not(.tp-static){z-index:2}
 .js .ax{height:330vh}
 .ax-pin{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px 0 40px;overflow:hidden}
 .js .ax-pin{position:sticky;top:0;height:100vh;height:100svh}
