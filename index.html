@@ -795,6 +795,9 @@ html:not(.js) .ax-lines li,.ax.ax-static .ax-lines li{position:static;grid-area:
 .fin .acts .btn{height:54px;padding:0 26px}
 /* horizontal cards */
 .hz{position:relative}
+/* light/dark changes: the next section rises over the last like a sheet, with large rounded top corners (no gradient) */
+.mt,.hz,#faq{--sheet:clamp(28px,4vw,56px);z-index:3;margin-top:calc(var(--sheet)*-1);border-radius:var(--sheet) var(--sheet) 0 0;box-shadow:0 -24px 60px -40px rgba(5,10,31,.55)}
+.mt,.hz{overflow:clip}
 .hz-pin{position:relative;overflow:hidden;padding:110px 0}
 .hz-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:48px;align-items:center}
 .hz-h .btn{margin-top:30px}
@@ -970,10 +973,10 @@ html.pl{overflow:hidden;scrollbar-gutter:stable}
    3. a chapter rail on the right edge carries you through the whole page */
 .hx:after{display:block;z-index:2;height:clamp(140px,24vh,260px);background:linear-gradient(rgba(5,10,31,0),var(--nv) 85%)}
 .fade-dk{height:clamp(90px,12vh,140px);z-index:3;background:linear-gradient(180deg,var(--blend))}
-#faq{padding-top:clamp(130px,16vh,180px);padding-bottom:clamp(110px,16vh,170px)}
+#faq{padding-top:clamp(96px,11vh,130px);padding-bottom:clamp(110px,16vh,170px)}
 /* who rises into the melt: its top is see-through, so the cards arrive while the light is still fading */
 .fade-dk+.hz{z-index:4}
-#faq:after{height:clamp(90px,12vh,140px);background:linear-gradient(0deg,var(--blend))}
+#faq:after{display:none}
 .tn{--x:0}
 .js .tn-field,.js .tn-count{opacity:calc(1 - var(--x))}
 /* the last step (with its CTA) holds on longer than the chips, then lifts away */
@@ -1291,7 +1294,6 @@ requestAnimationFrame(frame);
   </div>
   <p class="fine" data-rv>Scoutly is in early access. Each tool page explains how it works, what data it relies on and where it stands today. See the <a href="about/#product-status">product status overview</a>.</p>
 </div></section>
-<div class="fade fade-lt melt" aria-hidden="true"></div>
 
 <!-- 3. MEET SCOUTLY: a live scan of a sample page; one finding is explained as what, where and how -->
 <section class="mt" id="meet" aria-labelledby="meetTitle"><div class="w mt-in">
@@ -1338,7 +1340,6 @@ requestAnimationFrame(frame);
   </div>
 </section>
 
-<div class="fade fade-dk" aria-hidden="true"></div>
 <!-- 6. THE SCOUTLY PHILOSOPHY (horizontal cards) -->
 <section class="hz dk" id="who" aria-labelledby="whoTitle">
   <div class="hz-pin">
