@@ -304,9 +304,8 @@ a{color:inherit;text-decoration:none}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,o
 .note{font:400 13px/1.65 var(--T);color:var(--mu)}
 /* meet: light. The intro on the left; a conversation with Scoutly on the right that plays with the scroll */
 .mt{position:relative;overflow:clip;padding:10px 0 120px;background:var(--bg);color:var(--ink)}
-.mt:before{content:"";position:absolute;inset:0;background:radial-gradient(40% 30% at 50% 58%,rgba(47,91,255,.1),transparent 70%),radial-gradient(30% 30% at 12% 70%,rgba(90,200,250,.12),transparent 70%);pointer-events:none}
 .mt>.w{position:relative}
-.mt-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:72px;align-items:center;padding-top:40px}
+.mt-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:72px;align-items:center;padding-top:16px}
 .mt-hd{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
 .mt-badge{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:999px;background:#fff;border:1px solid var(--ln);box-shadow:0 10px 24px -14px rgba(10,26,74,.35);font:500 13px/1 var(--T);color:var(--sl)}
 .mt-av{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(47,91,255,.12)}
@@ -436,7 +435,7 @@ code{font:400 14px var(--M);font-variant-numeric:tabular-nums}
 .fade{position:relative;height:clamp(110px,11vw,170px);margin:-1px 0;pointer-events:none}
 .fade-dk{background:radial-gradient(55% 42% at 50% 55%,rgba(47,91,255,.15),transparent 100%),linear-gradient(180deg,var(--blend))}
 .fade-lt{background:radial-gradient(55% 42% at 50% 45%,rgba(47,91,255,.15),transparent 100%),linear-gradient(0deg,var(--blend))}
-.melt{height:clamp(260px,46vh,460px);background:radial-gradient(50% 36% at 50% 40%,rgba(47,91,255,.2),transparent 100%),radial-gradient(30% 30% at 50% 62%,rgba(90,200,250,.14),transparent 100%),linear-gradient(0deg,var(--blend))}
+.melt{height:clamp(90px,12vh,140px);background:linear-gradient(0deg,var(--blend))}
 /* ===== the problem, on a real-looking screen: one app window per tool over a wallpaper, and the ⌘+Tab switcher on top.
    The section pins; each scroll step presses the keys and brings the next tool's window forward. "Sound familiar?" (.chaos)
    spills every window across the screen and the notifications pour in ===== */
@@ -1302,8 +1301,9 @@ requestAnimationFrame(frame);
   </div>
   <div class="ch-wrap">
     <div class="ch" id="ch" role="group" aria-label="Example conversation with Scoutly">
-      <div class="ch-hd"><span class="ch-av" aria-hidden="true"><img src="assets/scoutly-mark.svg" alt="" width="30" height="30"><i></i></span><span class="ch-who"><b>Scoutly</b><small id="chSt">Ready</small></span><em class="ch-live">Live</em></div>
+      <div class="ch-hd"><span class="ch-av" aria-hidden="true"><img src="assets/scoutly-mark.svg" alt="" width="30" height="30"><i></i></span><span class="ch-who"><b>Scoutly</b><small id="chSt">Online</small></span><em class="ch-live">Live</em></div>
       <div class="ch-body"><div class="ch-list">
+        <div class="m bot" data-at="0"><p>Hi, I’m Scoutly. Share a website and I’ll find what’s holding it back.</p></div>
         <div class="m me" data-at=".04"><p>Can you take a look at yourwebsite.com?</p></div>
         <div class="m ty" data-at=".08" data-end=".14" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="m bot" data-at=".14"><p>On it. I’m crawling your pages now.</p><div class="ch-crawl"><i><i id="chBar"></i></i><span><b id="chPages">0</b> of 25 pages</span></div></div>
@@ -1534,7 +1534,7 @@ var mtSec=$('meet'),chM=q('.m',mtSec),chBar=$('chBar'),chPages=$('chPages'),chSt
 function chSet(p){if(Math.abs(p-chLast)<.002)return;chLast=p;
   chM.forEach(function(m){var at=+m.getAttribute('data-at'),end=m.hasAttribute('data-end')?+m.getAttribute('data-end'):9;m.classList.toggle('on',p>=at&&p<end)});
   var c=band(p,.14,.32);chBar.style.width=(c*100).toFixed(1)+'%';chPages.textContent=Math.round(25*c);
-  chSt.textContent=p>=.85?'1 fixed · 36 to go':p>=.37?'Found 37 opportunities':p>=.14?'Crawling yourwebsite.com…':p>=.04?'Reading your message…':'Ready'}
+  chSt.textContent=p>=.85?'1 fixed · 36 to go':p>=.37?'Found 37 opportunities':p>=.14?'Crawling yourwebsite.com…':p>=.04?'Reading your message…':'Online'}
 function mtMode(){var on=!RM&&mtWide.matches;if(on!==mtPinned){mtPinned=on;mtSec.classList.toggle('mt-pin',on)}if(!on)chSet(1)}
 mtMode();addEventListener('resize',mtMode);
 function meetScroll(){if(!mtPinned)return;var r=mtSec.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;chSet(band(prog(mtSec),0,.95))}
