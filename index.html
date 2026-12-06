@@ -575,7 +575,7 @@ html:not(.js) .ax-lines li,.ax.ax-static .ax-lines li{position:static;grid-area:
 .tp-q{--p:1}
 .tp-q .tw{display:inline-block;white-space:nowrap}
 /* each letter's fill (--f) runs from 0 to 1 as the sweep passes it; the sweep's soft edge spans 8 letters */
-.tp-q .tc{--f:clamp(0,calc((var(--p)*(var(--n) + 8) - var(--i))/8),1);color:color-mix(in srgb,var(--on,#fff) calc(var(--f)*100%),rgba(214,224,255,.13))}
+.tp-q .tc{--f:clamp(0,calc((var(--p)*(var(--n) + 8) - var(--i))/8),1);color:var(--on,#fff);opacity:calc(.14 + var(--f)*.86)}
 
 
 .tp-hint{display:inline-flex;flex-direction:column;align-items:center;gap:12px;margin-top:44px;font:500 12px/1 var(--M);letter-spacing:0;color:rgba(214,224,255,.45);font-variant-numeric:tabular-nums}
