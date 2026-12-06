@@ -115,13 +115,13 @@
         sprite=(document.querySelector('body>svg[aria-hidden="true"]')||{}).outerHTML||'',
         meta=(opt.meta||[]).filter(function(m){return m[1]}).concat([['Generated',now.toLocaleString()]]);
       var html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(opt.title)+' — Scoutly</title>'+
-        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">'+
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">'+
         '<style>'+r[0]+'\n'+page+'\n'+
         'body{padding:32px 16px 48px}body:after{display:none}.rp{max-width:1200px;margin:0 auto}'+
         '.rp-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:2px solid var(--ink)}'+
-        '.rp-h .logo svg{width:30px;height:30px}.rp-h h1{margin-top:14px;font:500 clamp(24px,3vw,36px)/1.05 var(--D);text-transform:uppercase}'+
-        '.rp-m{display:grid;gap:4px;font:400 12px/1.5 var(--M);color:var(--sl);text-align:right}.rp-m b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}'+
-        '.rp-f{margin-top:28px;padding-top:14px;border-top:1px solid var(--ln);font:400 11px/1.6 var(--M);color:var(--mu)}'+
+        '.rp-h .logo svg{width:30px;height:30px}.rp-h h1{margin-top:14px;font:500 clamp(24px,3vw,36px)/1.05 var(--D)}'+
+        '.rp-m{display:grid;gap:4px;font:400 13.5px/1.5 var(--M);color:var(--sl);text-align:right;font-variant-numeric:tabular-nums}.rp-m b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}'+
+        '.rp-f{margin-top:28px;padding-top:14px;border-top:1px solid var(--ln);font:400 12.5px/1.6 var(--M);color:var(--mu);font-variant-numeric:tabular-nums}'+
         '@media(max-width:640px){.rp-m{text-align:left}}'+
         '@media print{body{padding:0;background:#fff}.panel,.kpi,.idea,.fd,tr{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}'+
         '</style></head><body>'+sprite+'<div class="rp"><header class="rp-h"><div><span class="logo">'+r[1].replace(/<\?xml[^>]*>/,'')+'<span>Scoutly</span></span><h1>'+esc(opt.title)+'</h1></div>'+

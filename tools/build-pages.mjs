@@ -126,7 +126,7 @@ ${p.noindex ? '' : `<meta property="og:url" content="${url}">\n`}<meta property=
 <meta property="og:image:alt" content="The Scoutly logo, a search lens with a spark inside, next to the headline Get found on Google. Get discovered by AI.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="${r}assets/site.css">
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
@@ -499,7 +499,7 @@ PAGES.push({
       body: split(`<p>Several AI companies publish the user agents their crawlers use and say they respect robots.txt. Some separate crawling for model training from crawling for search features, so you can allow one and not the other.</p>
         <p>Google, for example, provides the <code>Google-Extended</code> token to control whether content is used for its Gemini models, and says it doesn’t affect inclusion or ranking in Google Search.</p>
         <p>Whether to allow AI crawlers is a business decision with trade-offs. Check each provider’s current documentation before changing your rules, because crawler names and behavior change.</p>`,
-      mock('robots.txt', 'Example', `<pre style="margin:0;padding:18px;overflow-x:auto;font:400 13px/1.7 'Geist Mono',ui-monospace,monospace;color:var(--ink)"># Allow search engine crawlers
+      mock('robots.txt', 'Example', `<pre style="margin:0;padding:18px;overflow-x:auto;font:400 14.5px/1.7 'Instrument Sans',ui-monospace,monospace;color:var(--ink);font-variant-numeric:tabular-nums"># Allow search engine crawlers
 User-agent: Googlebot
 Allow: /
 

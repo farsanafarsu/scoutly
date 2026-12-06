@@ -9,18 +9,18 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <script>(function(){var u=null;try{u=sessionStorage.getItem('scoutly.user')}catch(_){return}if(!u)location.replace('login.html?mode=login')})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/app.css">
 <style>
 .mg{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;margin-top:20px}
 .groups{background:var(--card);border:1px solid var(--ln);align-self:start;position:sticky;top:84px;max-height:calc(100vh - 110px);overflow:auto}
-.groups h3{padding:12px 14px;border-bottom:1px solid var(--ln);font:600 10px/1 var(--M);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
-.groups button{display:flex;justify-content:space-between;width:100%;padding:8px 14px;border:0;border-bottom:1px solid var(--ln);background:none;font:400 12.5px/1.3 var(--M);color:var(--ink);cursor:pointer;text-align:left}
+.groups h3{padding:12px 14px;border-bottom:1px solid var(--ln);font:600 11.5px/1 var(--M);letter-spacing:0;color:var(--mu);font-variant-numeric:tabular-nums}
+.groups button{display:flex;justify-content:space-between;width:100%;padding:8px 14px;border:0;border-bottom:1px solid var(--ln);background:none;font:400 14px/1.3 var(--M);color:var(--ink);cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}
 .groups button:hover{background:#fff}.groups button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .groups button span{color:var(--mu)}.groups button[aria-pressed="true"] span{color:rgba(255,255,255,.7)}
 .res{min-width:0}.res .panel{margin-top:0}
 .kw-c{display:flex;align-items:center;gap:8px}.kw-c a{color:var(--ink)}.kw-c a:hover{color:var(--b)}
-.sel-n{font:500 11px/1 var(--M);color:var(--mu)}
+.sel-n{font:500 12.5px/1 var(--M);color:var(--mu);font-variant-numeric:tabular-nums}
 @media(max-width:900px){.mg{grid-template-columns:minmax(0,1fr)}.groups{position:static;max-height:220px}}
 </style>
 </head>

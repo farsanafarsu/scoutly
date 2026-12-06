@@ -9,18 +9,18 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <script>(function(){var u=null;try{u=sessionStorage.getItem('scoutly.user')}catch(_){return}if(!u)location.replace('login.html?mode=login')})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/app.css">
 <style>
 .comps{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.comps input{height:42px;padding:0 12px;border:1px solid var(--ln);border-radius:3px;font:400 13px/1 var(--M);width:100%}.comps input:focus{outline:0;border-color:var(--b)}
+.comps input{height:42px;padding:0 12px;border:1px solid var(--ln);border-radius:3px;font:400 14.5px/1 var(--M);width:100%;font-variant-numeric:tabular-nums}.comps input:focus{outline:0;border-color:var(--b)}
 .hint a{color:var(--b);text-decoration:underline}
 .idea{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 18px;border-bottom:1px solid var(--ln)}
 .idea:last-child{border-bottom:0}
 .idea .k{display:grid;gap:6px;align-content:start}
-.idea h4{font:600 14.5px/1.35 Instrument Sans,sans-serif}.idea p{margin-top:4px;font:400 12.5px/1.6 var(--M);color:var(--sl);overflow-wrap:anywhere}
+.idea h4{font:600 14.5px/1.35 Instrument Sans,sans-serif}.idea p{margin-top:4px;font:400 14px/1.6 var(--M);color:var(--sl);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .idea .terms{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.ok-row{display:flex;gap:10px;align-items:center;padding:9px 18px;border-bottom:1px solid var(--ln);font:400 12.5px/1.4 var(--M);color:var(--sl)}.ok-row svg{color:var(--ok);width:15px;height:15px;flex:none}
+.ok-row{display:flex;gap:10px;align-items:center;padding:9px 18px;border-bottom:1px solid var(--ln);font:400 14px/1.4 var(--M);color:var(--sl);font-variant-numeric:tabular-nums}.ok-row svg{color:var(--ok);width:15px;height:15px;flex:none}
 .pr-h{color:var(--cr)}.pr-m{color:#a46a00}.pr-l{color:var(--b)}
 @media(max-width:640px){.idea{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -105,7 +105,7 @@
         .map(function(k){return '<div class="kpi"><small><svg class="i"><use href="#i-'+k[0]+'"/></svg>'+k[1]+'</small><b>'+k[2]+'</b><span>'+k[3]+'</span></div>'}).join('');
       var PR={h:['High','pr-h'],m:['Medium','pr-m'],l:['Low','pr-l']};
       $('ideasP').textContent=me.finalUrl+' · “'+kw+'”';
-      $('ideas').innerHTML=r.ideas.map(function(x){return '<div class="idea"><div class="k"><span class="tag">'+x.cat+'</span><span class="'+PR[x.pr][1]+'" style="font:600 10.5px/1 var(--M);letter-spacing:.1em;text-transform:uppercase">'+PR[x.pr][0]+' priority</span></div><div><h4>'+esc(x.title)+'</h4><p>'+esc(x.detail)+'</p>'+(x.terms?'<div class="terms">'+x.terms.map(function(t){return '<span class="tag in">'+esc(t)+'</span>'}).join('')+'</div>':'')+'</div></div>'}).join('')||'<p class="pad meta-note">No ideas: this page is in great shape for this keyword.</p>';
+      $('ideas').innerHTML=r.ideas.map(function(x){return '<div class="idea"><div class="k"><span class="tag">'+x.cat+'</span><span class="'+PR[x.pr][1]+'" style="font:600 12px/1 var(--M);letter-spacing:0;font-variant-numeric:tabular-nums">'+PR[x.pr][0]+' priority</span></div><div><h4>'+esc(x.title)+'</h4><p>'+esc(x.detail)+'</p>'+(x.terms?'<div class="terms">'+x.terms.map(function(t){return '<span class="tag in">'+esc(t)+'</span>'}).join('')+'</div>':'')+'</div></div>'}).join('')||'<p class="pad meta-note">No ideas: this page is in great shape for this keyword.</p>';
       $('good').innerHTML=r.good.map(function(t){return '<div class="ok-row"><svg class="i"><use href="#i-check"/></svg>'+esc(t)+'</div>'}).join('');
       last={url:me.finalUrl,kw:kw,comps:comps.length};$('load').hidden=true;$('out').hidden=false;
     }).catch(function(e){$('load').hidden=true;$('err').textContent=e.message});
