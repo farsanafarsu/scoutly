@@ -722,12 +722,14 @@ html:not(.js) .ax-lines li,.ax.ax-static .ax-lines li{position:static;grid-area:
 /* tablets and phones: one column, each block carries its own visual */
 @media(max-width:960px){.ans-grid{grid-template-columns:minmax(0,1fr);gap:0}.ans-panel{display:none}.js .ans-list .ans-vis{display:block}.ans-vis{height:400px;margin-bottom:24px}.ans-b{min-height:0;padding:34px 0;opacity:1}.ans-list{padding-left:28px}.ans-b:before{left:-28px;top:42px;margin-top:0}.ans-list:before,.ans-list:after{left:5px}}
 @media(max-width:560px){.ans-vis{height:auto}.av-win{height:auto}.av-ws,.av-au{grid-template-columns:minmax(0,1fr)}.av-side{grid-template-columns:repeat(3,minmax(0,1fr))}.av-side li{padding:7px;font-size:11.5px}.av-ring{width:120px;height:120px;margin:0 auto}}
-/* the tools: full-width cards that stack as you scroll (--d: how many cards now lie over this one, set by JS) */
-.stk{position:relative;display:grid;gap:clamp(40px,9vh,100px);margin-top:64px;padding-bottom:20px}
-.stk-c{--d:0;position:sticky;top:calc(96px + var(--i)*14px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;min-height:min(560px,calc(100vh - 150px));padding:32px;border-radius:30px;overflow:hidden;isolation:isolate;
+/* the tools: a carousel. On wide screens the section pins and the cards slide sideways as you scroll (--a: 1 for the card in focus, 0 for its neighbours, set by JS); on phones it is a swipeable strip */
+.stk-story{position:relative;margin-top:56px}
+.stk-vp{--cw:min(1120px,calc(100vw - 220px));position:relative;width:100vw;margin-left:calc(50% - 50vw)}
+.stk{position:relative;display:flex;gap:28px;padding:0 calc((100vw - var(--cw))/2);will-change:transform}
+.stk-c{--a:1;position:relative;flex:none;width:var(--cw);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;min-height:min(560px,calc(100vh - 230px));padding:32px;border-radius:30px;overflow:hidden;isolation:isolate;
   background:radial-gradient(60% 80% at 0% 100%,color-mix(in srgb,var(--c) 20%,transparent),transparent 65%),radial-gradient(50% 60% at 100% 0%,rgba(47,91,255,.16),transparent 70%),linear-gradient(160deg,#0f1a48,#070d29 70%);
   border:1px solid color-mix(in srgb,var(--c) 30%,rgba(127,160,255,.12));box-shadow:0 -24px 70px -30px rgba(0,0,0,.95),0 40px 90px -50px color-mix(in srgb,var(--c) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.08);
-  transform-origin:50% 0;transform:scale(calc(1 - var(--d)*.045));filter:brightness(calc(1 - min(var(--d),2)*.24))}
+  transform:scale(calc(.9 + .1*var(--a)));opacity:calc(.4 + .6*var(--a));filter:brightness(calc(.6 + .4*var(--a)))}
 .stk-c:before{content:"";position:absolute;left:32px;right:32px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.8}
 .stk-tx{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:4px 0 2px}
 .stk-ix{display:flex;align-items:center;gap:12px;font:500 13.5px/1 var(--M);letter-spacing:0;font-variant-numeric:tabular-nums}
@@ -745,8 +747,21 @@ html:not(.js) .ax-lines li,.ax.ax-static .ax-lines li{position:static;grid-area:
 .stk .ex-v:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(127,160,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(127,160,255,.05) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(75% 70% at 50% 50%,#000,transparent);mask-image:radial-gradient(75% 70% at 50% 50%,#000,transparent);pointer-events:none}
 .stk-tag{position:relative;font:500 12px/1 var(--M);letter-spacing:0;color:rgba(214,224,255,.4);font-variant-numeric:tabular-nums}
 .stk .ex-art{margin-top:16px}
-@media(max-width:900px){.stk-c{grid-template-columns:minmax(0,1fr);gap:22px;min-height:0;padding:22px;border-radius:24px;top:calc(76px + var(--i)*10px)}.stk h3{margin-top:22px;font-size:clamp(30px,8vw,40px)}.stk-big{top:auto;bottom:-20px;left:auto;right:-6px;font-size:120px}.stk-go{margin-top:20px}.stk .ex-art{min-height:270px}}
-.stk-static .stk-c{position:relative;top:auto;transform:none;filter:none}
+@media(max-width:900px){.stk-c{grid-template-columns:minmax(0,1fr);gap:22px;min-height:0;padding:22px;border-radius:24px}.stk h3{margin-top:22px;font-size:clamp(30px,8vw,40px)}.stk-big{top:auto;bottom:-20px;left:auto;right:-6px;font-size:120px}.stk-go{margin-top:20px}.stk .ex-art{min-height:270px}}
+/* pinned: the story is tall, the stage sticks to the viewport and the track moves */
+.stk-pinned{height:calc(100vh + 5*70vh)}
+.stk-pinned .stk-pin{position:sticky;top:0;display:flex;flex-direction:column;justify-content:center;gap:30px;height:100vh;padding-top:64px}
+.stk-pinned .stk-vp{overflow:hidden;padding:24px 0}
+/* not pinned (phones, reduced motion): swipe, snapping card to card */
+.stk-story:not(.stk-pinned) .stk-vp{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 0 18px}
+.stk-story:not(.stk-pinned) .stk-vp::-webkit-scrollbar{display:none}
+.stk-story:not(.stk-pinned) .stk-c{scroll-snap-align:center}
+@media(max-width:900px){.stk-vp{--cw:calc(100vw - 48px)}.stk{gap:14px}}
+.stk-nav{display:flex;align-items:center;gap:18px;width:min(1120px,calc(100% - 0px));margin:0 auto;font:500 13px/1 var(--M);color:rgba(214,224,255,.5);font-variant-numeric:tabular-nums}
+.stk-nav b{color:#fff;font-weight:600}
+.stk-bar{position:relative;flex:1;height:2px;border-radius:2px;background:rgba(127,160,255,.16);overflow:hidden}
+.stk-bar i{position:absolute;inset:0;background:linear-gradient(90deg,#2f5bff,#5ac8fa,#a98bff);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.stk-story:not(.stk-pinned) .stk-nav{display:none}
 .ex-hd{display:flex;align-items:center;gap:12px}
 .ex-hd .bx-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 32%,transparent)}
 .ex-hd .bx-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1289,7 +1304,8 @@ requestAnimationFrame(frame);
     <p class="fh-sub" data-rv>Six focused tools in one workspace, from the first keyword idea to the fix that moves your rankings.</p>
   </div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98bff" stop-opacity=".35"/><stop offset="1" stop-color="#a98bff" stop-opacity="0"/></linearGradient></defs></svg>
-  <div class="stk" id="stk">
+  <div class="stk-story" id="stkStory"><div class="stk-pin">
+  <div class="stk-vp" id="stkVp"><div class="stk" id="stk">
     <article class="stk-c" style="--c:#6f8dff;--i:0">
       <div class="stk-tx">
         <p class="stk-ix"><span class="bx-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><b>01</b><em>/ 06</em></p>
@@ -1350,7 +1366,9 @@ requestAnimationFrame(frame);
       </div>
       <div class="ex-v stk-v"><p class="stk-tag" aria-hidden="true">Illustrative preview</p><div class="ex-art"><div class="xd"><div class="w3" style="--c:#5ac8fa"><span>Search visibility</span><b>68%</b><em>▲ 4.2 this month</em><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 24 L15 22 L30 25 L45 16 L60 18 L75 10 L90 11 L100 4"/></svg></div><div class="w3" style="--c:#6f8dff"><span>Keywords tracked</span><b>248</b><em>▲ 32 new</em><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 26 L15 23 L30 20 L45 21 L60 14 L75 15 L90 8 L100 6"/></svg></div><div class="w2" style="--c:#3ddba5"><span>Backlinks</span><b>184</b><em>▲ 12</em></div><div class="w2" style="--c:#a98bff"><span>Avg. position</span><b>8.4</b><em>▲ 2.1</em></div><div class="w2" style="--c:#f5b53d"><span>Site health</span><b>92</b><em>▲ 3</em></div></div><p class="ex-note">Sample data</p></div></div>
     </article>
-  </div>
+  </div></div>
+  <p class="stk-nav" aria-hidden="true"><b id="stkN">01</b><span class="stk-bar"><i id="stkBar"></i></span><span>06</span></p>
+  </div></div>
   <p class="fine" data-rv>Scoutly is in early access. Each tool page explains how it works, what data it relies on and where it stands today. See the <a href="about/#product-status">product status overview</a>.</p>
 </div></section>
 
@@ -1704,16 +1722,19 @@ function horizontal(){if(innerWidth<961){track.style.transform='';return}var p=p
 
 /* ---------- 5. ecosystem: the explorer follows the scroll. The section pins and each stretch of scrolling belongs to one tool;
    the active tab's bar fills as you go, and a click or an arrow key scrolls to that tool's stretch ---------- */
-/* tools stack: each card's arrival (0..1 as it slides up to its pinned spot) pushes every card above it back and darker;
-   a card's preview plays once the card is well on screen and not yet buried */
-var stk=$('stk'),stkC=q('.stk-c',stk),stkV=q('.stk-v',stk),stkTop=[],stkOn=!RM;
-function stkMeasure(){stkC.forEach(function(c,i){stkTop[i]=parseFloat(getComputedStyle(c).top)||0})}
-stkMeasure();addEventListener('resize',stkMeasure);
-if(!stkOn){stk.classList.add('stk-static');stkV.forEach(function(v){v.classList.add('on')})}
-function exScroll(){if(!stkOn)return;var r=stk.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-  var H=innerHeight*.8,acc=0,i,t,e;
-  for(i=stkC.length-1;i>=0;i--){t=stkC[i].getBoundingClientRect().top;e=clamp(1-(t-stkTop[i])/H,0,1);
-    stkC[i].style.setProperty('--d',acc.toFixed(3));stkV[i].classList.toggle('on',t<innerHeight*.72&&acc<1.5);acc+=i>0?e:0}}
+/* tools carousel: pinned on wide screens, vertical scroll slides the track one card at a time
+   (each card holds for a moment before the next slides in); the card in focus plays its preview */
+var stkStory=$('stkStory'),stk=$('stk'),stkC=q('.stk-c',stk),stkV=q('.stk-v',stk),stkN=$('stkN'),stkBar=$('stkBar'),stkWide=matchMedia('(min-width:901px)'),stkPin=false,stkCur=-1;
+function stkMode(){var on=!RM&&stkWide.matches;if(on===stkPin)return;stkPin=on;stkStory.classList.toggle('stk-pinned',on);
+  if(!on){stk.style.transform='';stkC.forEach(function(c){c.style.setProperty('--a',1)});stkV.forEach(function(v){v.classList.add('on')})}else exScroll()}
+stkMode();addEventListener('resize',stkMode);
+function exScroll(){if(!stkPin)return;var r=stkStory.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  var n=stkC.length,x=prog(stkStory)*(n-1),k=Math.min(Math.floor(x),n-2),step=stkC[1].offsetLeft-stkC[0].offsetLeft,cur;
+  x=k+ss(.15,.85,x-k);
+  stk.style.transform='translate3d('+(-x*step).toFixed(1)+'px,0,0)';
+  stkC.forEach(function(c,i){c.style.setProperty('--a',(1-Math.min(Math.abs(i-x),1)).toFixed(3))});
+  stkBar.style.setProperty('--p',(x/(n-1)).toFixed(4));
+  cur=Math.round(x);if(cur!==stkCur){stkCur=cur;stkN.textContent=('0'+(cur+1)).slice(-2);stkV.forEach(function(v,i){v.classList.toggle('on',i===cur)})}}
 
 /* ---------- faq: category filters; answers open and close with a smooth height animation, one at a time ---------- */
 var fq=$('faq'),fqItems=q('.fq-list details',fq),fqCats=q('.fq-cats button',fq);
