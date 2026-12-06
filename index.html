@@ -71,14 +71,52 @@ a{color:inherit;text-decoration:none}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,o
 .hd.on-dk{color:#fff}.hd.on-dk.s{background:rgba(5,10,31,.72)}
 .hd.on-dk .btn.sm:not(.d){color:#fff}.hd.on-dk .btn.d{background:#fff;border-color:#fff;color:var(--nv)}
 .logo{display:flex;align-items:center;gap:9px;font:600 16px/1 var(--D);letter-spacing:.1em;text-transform:uppercase}.logo img{width:30px;height:30px;object-fit:contain}
-.nl{display:flex;align-items:center;margin-left:auto;font:500 11px/1 var(--M);letter-spacing:.12em;text-transform:uppercase}
-.nl a{padding:10px 6px;opacity:.72;transition:opacity .2s}.nl a:hover,.nl a.on{opacity:1}.nl i{font-style:normal;opacity:.3}
-.act{display:flex;align-items:center;gap:8px}
-.nav-burger{display:none;width:40px;height:40px;border:1px solid currentColor;border-radius:3px;background:none;color:inherit;cursor:pointer;place-content:center;gap:5px;padding:0}.nav-burger i{display:block;width:16px;height:1.5px;background:currentColor;transition:transform .25s,opacity .25s}
+/* nav: sentence-case links with chevrons; panels drop down below */
+.hd-in{height:72px}
+.nl{display:flex;align-items:center;gap:4px;margin:0 auto;font:500 15.5px/1 var(--T);letter-spacing:-.005em}
+.nl>a,.dd-b{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;opacity:.86;cursor:pointer;transition:opacity .2s,background .2s}
+.nl>a:hover,.dd-b:hover,.dd.op .dd-b{opacity:1;background:rgba(10,26,74,.06)}
+.hd.on-dk .nl>a:hover,.hd.on-dk .dd-b:hover,.hd.on-dk .dd.op .dd-b{background:rgba(255,255,255,.08)}
+.nl>a:focus-visible,.dd-b:focus-visible,.nv-in:focus-visible,.nv-cta:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.dd-c{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:transform .25s}
+.dd.op .dd-c{transform:rotate(180deg)}
+.nl-m{display:none!important}
+.dd{position:relative}
+.dd-p{position:absolute;left:50%;top:calc(100% + 12px);z-index:5;width:310px;padding:8px;border-radius:16px;background:#fff;color:var(--ink);border:1px solid var(--ln);box-shadow:0 30px 70px -30px rgba(10,26,74,.45),0 8px 20px -12px rgba(10,26,74,.2);
+  opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
+.dd-p:before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.dd.op .dd-p{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.dd-wide{width:620px;padding:16px 16px 10px}
+.dd-h{padding:2px 8px 10px;font:600 10.5px/1 var(--M);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.dd-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.dd-i{display:flex;align-items:flex-start;gap:12px;padding:10px;border-radius:12px;transition:background .2s}
+.dd-i:hover,.dd-i:focus-visible{background:#f1f4fb;outline:0}
+.dd-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--g);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.dd-ic svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dd-i b{display:block;font:600 14.5px/1.25 var(--T);color:var(--ink)}
+.dd-i small{display:block;margin-top:3px;font:400 12.5px/1.4 var(--T);color:var(--sl)}
+.dd-t{padding:11px 12px}
+.dd-f{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:12px 10px 4px;border-top:1px solid var(--ln);font:600 13.5px/1 var(--T);color:var(--b)}
+.dd-f span{transition:transform .2s}.dd-f:hover span{transform:translateX(3px)}
+.act{display:flex;align-items:center;gap:18px}
+.nv-in{display:inline-flex;align-items:center;gap:8px;font:500 15.5px/1 var(--T);opacity:.86;transition:opacity .2s}
+.nv-in:hover{opacity:1}
+.nv-in svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+.nv-cta{height:46px;padding:0 24px;border:0;border-radius:10px;background:var(--b);color:#fff;font:600 15px/1 var(--T);cursor:pointer;box-shadow:0 10px 24px -12px rgba(47,91,255,.8);transition:background .2s,box-shadow .2s,transform .2s}
+.nv-cta:hover{background:var(--b2);box-shadow:0 14px 30px -12px rgba(47,91,255,.9);transform:translateY(-1px)}
+.nav-burger{display:none;width:40px;height:40px;border:1px solid currentColor;border-radius:10px;background:none;color:inherit;cursor:pointer;place-content:center;gap:5px;padding:0}.nav-burger i{display:block;width:16px;height:1.5px;background:currentColor;transition:transform .25s,opacity .25s}
 .hd.open .nav-burger i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}.hd.open .nav-burger i:nth-child(2){opacity:0}.hd.open .nav-burger i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-@media(max-width:1060px){.nl{display:none}.nav-burger{display:grid}.act{margin-left:auto}
-  .hd.open .nl{display:flex;flex-direction:column;align-items:flex-start;position:absolute;left:0;right:0;top:100%;padding:12px 24px 20px;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--ln)}.hd.open .nl i{display:none}.hd.open .nl a{padding:12px 0;font-size:13px;opacity:1}}
-@media(max-width:560px){.act .btn.sm:first-child{display:none}.w{padding:0 18px}}
+/* phones and tablets: the burger opens one list; Product and Resources expand in place */
+@media(max-width:1060px){.nl{display:none}.nav-burger{display:grid}.act{margin-left:auto;gap:12px}
+  .hd.open .nl{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 72px);overflow:auto;padding:10px 20px 22px;background:#fff;color:var(--ink);border-bottom:1px solid var(--ln);box-shadow:0 30px 60px -30px rgba(10,26,74,.4)}
+  .hd.open .nl>a,.hd.open .dd-b{justify-content:space-between;width:100%;height:52px;padding:0 4px;border-radius:0;border-bottom:1px solid var(--ln);font-size:16px;opacity:1;background:none}
+  .hd.open .nl-m{display:flex!important;border-bottom:0!important;color:var(--b)}
+  .dd-p,.dd-wide{position:static;width:auto;display:none;margin:4px 0 8px;padding:4px;border:0;box-shadow:none;background:#f6f8fc;opacity:1;visibility:visible;transform:none;transition:none}
+  .dd-p:before{display:none}
+  .dd.op .dd-p{display:block;transform:none}
+  .dd-g{grid-template-columns:minmax(0,1fr)}
+  .dd-h{padding-top:8px}}
+@media(max-width:560px){.nv-in{display:none}.nv-cta{height:40px;padding:0 16px;font-size:14px}.w{padding:0 18px}}
 /* sections */
 .sec{position:relative;padding:130px 0}
 .grid-bg{background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:88px 88px;background-position:center top}
@@ -851,13 +889,13 @@ html:not(.js) .ax-lines li,.ax.ax-static .ax-lines li{position:static;grid-area:
 @media(max-width:600px){.scope-chips li:nth-child(2n){display:none}.scope-chips li{font-size:10px;padding:7px 9px}.spec,.dark3,.pri,.tgrid,.anat,.fin-row,.d-cards{grid-template-columns:1fr}.sp{min-height:0}.sp h3{padding-top:24px}.scan{flex-direction:column;align-items:stretch}.scan .btn{width:100%}.faq .a{padding-right:0}.tn-chip{width:46px;height:46px;margin:-23px;font-size:11px}.tn-chip small{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hx-float li,.hx-h1 em,.hx-caret{animation:none}.js [data-rv]{transition-duration:.01s}}
 /* ===== phones, small phones and short landscape screens ===== */
-@media(max-width:1024px){.lbl,.hx-k,.ft-st{font-size:11.5px}.hd .btn.sm{font-size:11px}.hx-pill b{font-size:11px}}
+@media(max-width:1024px){.lbl,.hx-k,.ft-st{font-size:11.5px}.hx-pill b{font-size:11px}}
 @media(max-width:600px){
   .sp a{display:inline-flex;margin-top:6px;padding:12px 0}.meet-link{display:inline-block;padding-top:14px}.ft-up{padding:12px 0;margin-top:14px}.ft nav a{padding:10px 0}
   .scan input{flex:none}  /* in the stacked form, flex:1 collapsed the field to its text height */
   .d-main,.d-list{grid-template-columns:minmax(0,1fr)}.d-main{padding:16px}.d-top{flex-wrap:wrap}.d-top b{font-size:16px}.d-ch{flex-wrap:wrap}.d-list>div{gap:8px}.d-list span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
-@media(max-width:400px){.hd-in{gap:10px}.logo{gap:7px;letter-spacing:.06em}.act{gap:6px}.act .btn.d{padding:0 10px;letter-spacing:.06em}}
+@media(max-width:400px){.hd-in{gap:10px}.logo{gap:7px;letter-spacing:.06em}.act{gap:6px}.nv-cta{padding:0 12px}}
 
 /* without JavaScript: plain stacked layout */
 html:not(.js) .tn-pin{height:auto;display:block;padding:100px 0}html:not(.js) .tn-st{margin:0 auto 56px}html:not(.js) .tn-count{display:none}
@@ -953,8 +991,17 @@ requestAnimationFrame(frame);
 <header class="hd" id="nav">
   <div class="w hd-in">
     <a href="./" class="logo" aria-label="Scoutly home"><img src="assets/scoutly-mark.svg" alt="" width="30" height="30"><span>Scoutly</span></a>
-    <nav class="nl" id="navLinks" aria-label="Primary"><a href="#problem">Why Scoutly</a><i aria-hidden="true">/</i><a href="#features">Features</a><i aria-hidden="true">/</i><a href="#how">How it works</a><i aria-hidden="true">/</i><a href="website-seo-audit/">SEO audit</a><i aria-hidden="true">/</i><a href="ai-search-visibility/">AI search</a><i aria-hidden="true">/</i><a href="#faq">FAQ</a><i aria-hidden="true">/</i><a href="seo-glossary/">Glossary</a></nav>
-    <div class="act"><a class="btn sm" href="login.html?mode=login">Log in</a><button class="btn sm d" type="button" id="demoOpen" aria-haspopup="dialog">Book a demo</button><button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><i></i><i></i><i></i></button></div>
+    <nav class="nl" id="navLinks" aria-label="Primary">
+      <div class="dd"><button class="dd-b" type="button" aria-expanded="false" aria-controls="ddProduct">Product<svg class="dd-c" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+        <div class="dd-p dd-wide" id="ddProduct"><p class="dd-h">Six tools, one workspace</p><div class="dd-g"><a class="dd-i" href="website-seo-audit/"><span class="dd-ic" style="--g:linear-gradient(160deg,#ffcb6b,#e08a00)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><span><b>Website SEO Audit</b><small>Find the technical issues holding pages back</small></span></a><a class="dd-i" href="backlink-checker/"><span class="dd-ic" style="--g:linear-gradient(160deg,#3ddba5,#128a5c)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><span><b>Backlink Checker</b><small>See and organise the links pointing to you</small></span></a><a class="dd-i" href="keyword-research/"><span class="dd-ic" style="--g:linear-gradient(160deg,#6f8dff,#2f5bff)" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></span><span><b>Keyword Research</b><small>Discover and organise keyword opportunities</small></span></a><a class="dd-i" href="broken-link-checker/"><span class="dd-ic" style="--g:linear-gradient(160deg,#ff9a9d,#e5484d)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h2M14 12h2"/></svg></span><span><b>Broken Link Checker</b><small>Catch links that lead nowhere</small></span></a><a class="dd-i" href="competitor-analysis/"><span class="dd-ic" style="--g:linear-gradient(160deg,#6fe0f0,#0e8fb0)" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg></span><span><b>Competitor Analysis</b><small>Find the gaps your rivals rank for</small></span></a><a class="dd-i" href="ai-search-visibility/"><span class="dd-ic" style="--g:linear-gradient(160deg,#b39dff,#6440e8)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></span><span><b>AI Search Visibility</b><small>How you show up in AI answers</small></span></a></div><a class="dd-f" href="#features">Explore all the tools <span aria-hidden="true">→</span></a></div></div>
+      <a href="#problem">Why Scoutly</a>
+      <a href="#how">How it works</a>
+      <div class="dd"><button class="dd-b" type="button" aria-expanded="false" aria-controls="ddRes">Resources<svg class="dd-c" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+        <div class="dd-p" id="ddRes"><a class="dd-i dd-t" href="seo-glossary/"><span><b>SEO glossary</b><small>Plain-language definitions of SEO terms</small></span></a><a class="dd-i dd-t" href="aeo-geo/"><span><b>AEO &amp; GEO guide</b><small>Getting found in answer and AI search</small></span></a><a class="dd-i dd-t" href="#faq"><span><b>FAQ</b><small>Straight answers about Scoutly</small></span></a><a class="dd-i dd-t" href="about/"><span><b>About Scoutly</b><small>Who we are and why we’re building it</small></span></a><a class="dd-i dd-t" href="about/#product-status"><span><b>Product status</b><small>What works today and what’s next</small></span></a></div></div>
+      <a href="#faq">FAQ</a>
+      <a class="nl-m" href="login.html?mode=login">Log in</a>
+    </nav>
+    <div class="act"><a class="nv-in" href="login.html?mode=login">Log in<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l4-4-4-4"/><path d="M14 12H4"/></svg></a><button class="nv-cta" type="button" id="demoOpen" aria-haspopup="dialog">Book a demo</button><button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><i></i><i></i><i></i></button></div>
   </div>
 </header>
 <main id="main">
@@ -1324,6 +1371,19 @@ function darkAt(y){for(var i=0;i<darks.length;i++){var e=darks[i],r=e.getBoundin
     if(e.id==='faq'){var fh=parseFloat(getComputedStyle(e,':after').height)||0;if(y-r.top<fh*.5)return true;continue}
     var f=(y-r.top)/(r.height||1);if(e.classList.contains('fade-dk')?f>.5:f<.5)return true}
   return false}
+/* nav drop-downs: hover on desktop, click or Enter anywhere; Escape or a click outside closes; one open at a time */
+(function(){var dds=q('.dd',hd),wide=matchMedia('(min-width:1061px)'),tm;
+  function set(d,on){d.classList.toggle('op',on);d.querySelector('.dd-b').setAttribute('aria-expanded',on)}
+  function closeAll(x){dds.forEach(function(d){if(d!==x)set(d,false)})}
+  dds.forEach(function(d){var b=d.querySelector('.dd-b');
+    b.addEventListener('click',function(){var on=!d.classList.contains('op');closeAll(d);set(d,on)});
+    d.addEventListener('mouseenter',function(){if(!wide.matches)return;clearTimeout(tm);closeAll(d);set(d,true)});
+    d.addEventListener('mouseleave',function(){if(!wide.matches)return;tm=setTimeout(function(){set(d,false)},160)});
+    d.addEventListener('focusout',function(e){if(wide.matches&&!d.contains(e.relatedTarget))set(d,false)});
+    d.addEventListener('click',function(e){if(e.target.closest('.dd-p a'))set(d,false)})});
+  document.addEventListener('click',function(e){if(!e.target.closest('.dd'))closeAll()});
+  addEventListener('keydown',function(e){if(e.key!=='Escape')return;var o=dds.filter(function(d){return d.classList.contains('op')})[0];if(o){set(o,false);o.querySelector('.dd-b').focus()}});
+  addEventListener('scroll',function(){if(wide.matches)closeAll()},{passive:true})})();
 function hdTheme(){hd.classList.toggle('on-dk',darkAt(34));if(rail)rail.classList.toggle('on-dk',darkAt(innerHeight/2))}
 
 /* chapter rail: one thread through the page; dots sit where each chapter starts, the line fills as you go */
