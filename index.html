@@ -903,29 +903,54 @@ html:not(.js) .ax-lines li,.ax.ax-static .ax-lines li{position:static;grid-area:
 .fin-row b{font:600 11.5px/1.3 var(--M);letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}.fin-row p{margin-top:8px;font:400 14.5px/1.65 var(--T);color:rgba(214,224,255,.65)}
 /* footer */
 /* footer: continues the dark final CTA; a wordmark that lights up under the cursor, with Scoutly perched on top */
-.ft{position:relative;overflow:hidden;padding:96px 0 28px;background:linear-gradient(180deg,var(--nv) 0%,#081236 45%,#050a1f 100%);color:#fff}
-.ft:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(45% 45% at 85% 100%,rgba(122,92,255,.18),transparent 70%)}
-.ft>.w{position:relative}
-.fin:before{background:radial-gradient(50% 50% at 82% 30%,rgba(47,91,255,.28),transparent 70%),radial-gradient(40% 40% at 10% 85%,rgba(90,200,250,.08),transparent 70%)}
-.ft-top{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:40px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.08)}
-.ft-brand .logo{color:#fff}
-.ft-brand p{max-width:330px;margin-top:18px;font:400 15px/1.65 var(--T);color:rgba(214,224,255,.62)}
-.ft-st{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:8px 13px;border:1px solid rgba(127,160,255,.24);border-radius:999px;background:rgba(255,255,255,.03);font:500 10.5px/1 var(--M);letter-spacing:.1em;text-transform:uppercase;color:rgba(214,224,255,.78)}
-.ft-st i{width:7px;height:7px;border-radius:50%;background:#3ddba5;animation:hxlive 2s ease-out infinite}
-.ft-up{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font:600 11px/1 var(--M);letter-spacing:.12em;text-transform:uppercase;color:var(--sky);transition:gap .25s,color .25s}.ft-up:hover{gap:12px;color:#fff}
-.ft nav h2{margin-bottom:16px;font:600 11px/1 var(--M);letter-spacing:.14em;text-transform:uppercase;color:rgba(214,224,255,.42)}
-.ft nav a{display:inline-flex;align-items:center;gap:6px;padding:6px 0;font:400 15px/1.3 var(--T);color:rgba(230,236,255,.82);transition:color .25s}
-.ft nav a:after{content:"↗";font-size:12px;color:var(--sky);opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .25s}
-.ft nav a:hover{color:#fff}.ft nav a:hover:after{opacity:1;transform:none}
-.ft-mark{position:relative;margin-top:64px}
+/* footer: light, a faint grid fading in; small blue column heads over larger dark links */
+.ft{position:relative;overflow:hidden;padding:88px 0 0;background:linear-gradient(180deg,var(--bg) 0%,#e8f1ff 55%,#dfeafe 100%);color:var(--ink)}
+.ft:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(47,91,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,255,.07) 1px,transparent 1px);background-size:90px 90px;background-position:center top;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 45%,#000 75%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 45%,#000 75%,transparent)}
+.ft:after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;pointer-events:none;background:radial-gradient(50% 60% at 50% 100%,rgba(90,200,250,.18),transparent 70%)}
+.ft>.w,.ft>.ft-mark,.ft>.ft-b{position:relative;z-index:1}
+.ft-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.9fr);gap:32px}
+.ft nav h2{margin-bottom:26px;font:600 15px/1 var(--T);letter-spacing:-.005em;color:#6d8fe8}
+.ft nav ul{display:grid;gap:4px}
+.ft nav a,.ft nav button{display:inline-block;padding:9px 0;border:0;background:none;font:400 17px/1.3 var(--T);color:#1b2440;cursor:pointer;transition:color .2s}
+.ft nav a:hover,.ft nav button:hover{color:var(--b)}
+.ft-side{display:grid;align-content:start;gap:22px}
+.ft-card{display:flex;align-items:center;gap:20px;width:100%;padding:12px;border:1px solid rgba(255,255,255,.9);border-radius:12px;background:rgba(255,255,255,.75);box-shadow:0 20px 40px -30px rgba(10,26,74,.45);text-align:left;cursor:pointer;transition:box-shadow .25s,transform .25s}
+.ft-card:hover{transform:translateY(-2px);box-shadow:0 26px 50px -28px rgba(10,26,74,.55)}
+.ft-thumb{position:relative;flex:none;display:grid;grid-template-rows:auto auto 1fr;gap:5px;width:150px;height:92px;padding:7px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 3px #1c4ed8,0 6px 14px -8px rgba(10,26,74,.5);overflow:hidden}
+.tb-bar{display:flex;gap:3px}.tb-bar i{width:5px;height:5px;border-radius:50%;background:#d5ddf0}
+.tb-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.tb-kpis i{height:12px;border-radius:3px;background:#eef2fb}
+.tb-chart{display:grid;grid-template-columns:1.4fr 1fr;gap:5px;min-height:0}
+.tb-chart svg{width:100%;height:100%;background:#f4f7fd;border-radius:3px}.tb-chart path{fill:none;stroke:var(--b);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.tb-bars{display:flex;align-items:flex-end;gap:2px;padding:3px;border-radius:3px;background:#f4f7fd}.tb-bars i{flex:1;height:var(--h);border-radius:1px;background:linear-gradient(180deg,#5ac8fa,#a98bff)}
+.tb-play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:30px;height:30px;margin:-15px;border-radius:50%;background:rgba(47,91,255,.9);box-shadow:0 6px 16px -4px rgba(47,91,255,.7);transition:transform .25s}
+.tb-play svg{width:14px;height:14px;margin-left:2px;fill:#fff}
+.ft-card:hover .tb-play{transform:scale(1.1)}
+.ft-ct small{display:block;font:600 15px/1 var(--T);color:#6d8fe8}
+.ft-ct b{display:block;margin-top:10px;font:500 17px/1.2 var(--T);color:#1b2440}
+.ft-ct em{display:block;margin-top:6px;font:400 13px/1.4 var(--T);font-style:normal;color:var(--sl)}
+.ft-st{display:inline-flex;align-items:center;justify-self:start;white-space:nowrap;gap:9px;padding:8px 13px;border:1px solid rgba(47,91,255,.2);border-radius:999px;background:rgba(255,255,255,.6);font:500 10.5px/1 var(--M);letter-spacing:.12em;text-transform:uppercase;color:var(--b)}
+.ft-st i{width:7px;height:7px;border-radius:50%;background:#17a673;animation:hxlive 2s ease-out infinite}
+.ft-note{max-width:360px;font:400 12.5px/1.6 var(--T);color:var(--mu)}
+/* the wordmark: pale letters, the brand gradient follows the pointer */
+.ft-mark{max-width:1240px;margin:70px auto -2.2%;padding:0 24px}
 .ft-mark svg{display:block;width:100%;height:auto;overflow:visible}
 .ft-mark text{font:700 205px/1 var(--D);letter-spacing:-.005em}
-.fm-o{fill:rgba(160,185,255,.075)}
+.fm-o{fill:rgba(255,255,255,.7);stroke:rgba(47,91,255,.08);stroke-width:1.5}
 .fm-f{fill:url(#ftG)}
-.ft-b a.by-me{color:rgba(214,224,255,.8);text-decoration:underline;text-underline-offset:3px;transition:color .2s}.ft-b a.by-me:hover{color:#fff}
-.ft-b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:26px;font:400 12.5px/1.6 var(--T);color:rgba(214,224,255,.45)}
-@media(max-width:960px){.ft-top{grid-template-columns:repeat(3,minmax(0,1fr))}.ft-brand{grid-column:1/-1}}
-@media(max-width:600px){.ft{padding-top:72px}.ft-top{grid-template-columns:1fr 1fr;gap:32px 20px}.ft-mark{margin-top:56px}}
+/* the bottom bar */
+.ft-b{background:#fff;border-top:1px solid rgba(10,26,74,.08)}
+.ft-bi{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:76px}
+.ft-bl{display:flex;flex-wrap:wrap;gap:4px 28px}
+.ft-bl a{font:400 15.5px/1 var(--T);color:#1b2440;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;transition:color .2s}.ft-bl a:hover{color:var(--b)}
+.ft-bc{font:400 15px/1.5 var(--T);color:#7d88a3;text-align:center}
+.ft-b a.by-me{color:#1b2440;text-decoration:underline;text-underline-offset:3px;transition:color .2s}.ft-b a.by-me:hover{color:var(--b)}
+.ft-up{justify-self:end;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;border:1px solid var(--ln);border-radius:8px;background:#fff;font:600 14.5px/1 var(--T);color:#1b2440;transition:border-color .2s,box-shadow .2s}
+.ft-up:hover{border-color:rgba(47,91,255,.4);box-shadow:0 8px 20px -12px rgba(47,91,255,.5)}
+.ft-up svg{width:14px;height:14px;fill:none;stroke:var(--b);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1100px){.ft-top{grid-template-columns:repeat(4,minmax(0,1fr))}.ft-side{grid-column:1/-1;grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:center}.ft-side .ft-st,.ft-side .ft-note{grid-column:2}.ft-side .ft-card{grid-row:1/3}}
+@media(max-width:760px){.ft{padding-top:64px}.ft-top{grid-template-columns:1fr 1fr;gap:34px 20px}.ft-side{grid-template-columns:minmax(0,1fr)}.ft-side .ft-st,.ft-side .ft-note,.ft-side .ft-card{grid-column:auto;grid-row:auto}.ft nav h2{margin-bottom:14px}.ft nav a,.ft nav button{font-size:15.5px;padding:8px 0}
+  .ft-bi{grid-template-columns:1fr;justify-items:center;padding:18px 0;text-align:center}.ft-up{justify-self:center}.ft-mark{margin-top:48px}}
+@media(max-width:420px){.ft-card{flex-direction:column;align-items:flex-start}.ft-thumb{width:100%;height:120px}}
 @media(prefers-reduced-motion:reduce){.ft-st i{animation:none}}
 /* demo dialog */
 .demo{padding:0;border:0;background:transparent;max-width:min(560px,calc(100% - 32px));width:100%;color:#fff}
@@ -965,9 +990,9 @@ html:not(.js) .ax-lines li,.ax.ax-static .ax-lines li{position:static;grid-area:
 @media(max-width:600px){.scope-chips li:nth-child(2n){display:none}.scope-chips li{font-size:10px;padding:7px 9px}.spec,.dark3,.pri,.tgrid,.anat,.fin-row,.d-cards{grid-template-columns:1fr}.sp{min-height:0}.sp h3{padding-top:24px}.scan{flex-direction:column;align-items:stretch}.scan .btn{width:100%}.faq .a{padding-right:0}.tn-chip{width:46px;height:46px;margin:-23px;font-size:11px}.tn-chip small{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hx-float li,.hx-h1 em,.hx-caret{animation:none}.js [data-rv]{transition-duration:.01s}}
 /* ===== phones, small phones and short landscape screens ===== */
-@media(max-width:1024px){.lbl,.hx-k,.ft-st{font-size:11.5px}.hx-pill b{font-size:11px}}
+@media(max-width:1024px){.lbl,.hx-k{font-size:11.5px}.hx-pill b{font-size:11px}}
 @media(max-width:600px){
-  .sp a{display:inline-flex;margin-top:6px;padding:12px 0}.meet-link{display:inline-block;padding-top:14px}.ft-up{padding:12px 0;margin-top:14px}.ft nav a{padding:10px 0}
+  .sp a{display:inline-flex;margin-top:6px;padding:12px 0}.meet-link{display:inline-block;padding-top:14px}.ft nav a{padding:10px 0}
   .scan input{flex:none}  /* in the stacked form, flex:1 collapsed the field to its text height */
   .d-main,.d-list{grid-template-columns:minmax(0,1fr)}.d-main{padding:16px}.d-top{flex-wrap:wrap}.d-top b{font-size:16px}.d-ch{flex-wrap:wrap}.d-list>div{gap:8px}.d-list span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
@@ -1430,7 +1455,6 @@ requestAnimationFrame(frame);
   </div>
 </div></section>
 
-<div class="fade fade-dk" aria-hidden="true"></div>
 </main>
 <dialog class="demo" id="demo" aria-labelledby="demoTitle">
   <form class="demo-card" id="demoForm" method="dialog" novalidate>
@@ -1449,32 +1473,39 @@ requestAnimationFrame(frame);
     <p class="demo-note" id="demoNote" role="status"></p>
   </form>
 </dialog>
-<footer class="ft dk" id="ft">
+<footer class="ft" id="ft">
   <div class="w">
     <div class="ft-top">
-      <div class="ft-brand">
-        <a class="logo" href="./" aria-label="Scoutly home"><img src="assets/scoutly-mark.svg" alt="" width="30" height="30" loading="lazy"><span>Scoutly</span></a>
-        <p>Your workspace for website SEO audits, backlink intelligence, and visibility in search and AI answers.</p>
-        <span class="ft-st"><i aria-hidden="true"></i>Website audit is live · Early access</span><br>
-        <a class="ft-up" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+      <nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul><li><a href="website-seo-audit/">Website SEO Audit</a></li><li><a href="backlink-checker/">Backlink Explorer</a></li><li><a href="broken-link-checker/">Broken Link Checker</a></li><li><a href="keyword-research/">Keyword Research</a></li><li><a href="competitor-analysis/">Competitor Analysis</a></li><li><a href="ai-search-visibility/">AI Search Visibility</a></li></ul></nav>
+      <nav aria-labelledby="f-resources"><h2 id="f-resources">Resources</h2><ul><li><a href="seo-glossary/">SEO glossary</a></li><li><a href="aeo-geo/">AEO &amp; GEO guide</a></li><li><a href="website-seo-audit/#what-it-checks">Technical SEO checks</a></li><li><a href="backlink-checker/#link-building">Link-building guidance</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+      <nav aria-labelledby="f-company"><h2 id="f-company">Company</h2><ul><li><a href="about/">About Scoutly</a></li><li><a href="about/#product-status">Product status</a></li><li><a href="about/#data-sources">Data sources</a></li></ul></nav>
+      <nav aria-labelledby="f-start"><h2 id="f-start">Get started</h2><ul><li><a href="login.html">Start your first audit</a></li><li><button type="button" data-demo>Book a demo</button></li><li><a href="login.html?mode=login">Log in</a></li></ul></nav>
+      <div class="ft-side">
+        <button class="ft-card" type="button" data-demo>
+          <span class="ft-thumb" aria-hidden="true"><span class="tb-bar"><i></i><i></i><i></i></span><span class="tb-kpis"><i></i><i></i><i></i><i></i></span><span class="tb-chart"><svg viewBox="0 0 100 34" preserveAspectRatio="none"><path d="M0 30 L14 26 L28 27 L42 19 L56 20 L70 12 L84 10 L100 4"/></svg><span class="tb-bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:80%"></i><i style="--h:70%"></i><i style="--h:95%"></i></span></span><span class="tb-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+          <span class="ft-ct"><small>Platform</small><b>Book a live demo</b><em>See Scoutly on your own website <span aria-hidden="true">→</span></em></span>
+        </button>
+        <p class="ft-st"><i aria-hidden="true"></i>Website audit is live · Early access</p>
+        <p class="ft-note">Example findings and screenshots on these pages use fictional data; real audit results only appear in the app after a crawl.</p>
       </div>
-      <nav aria-labelledby="f-platform"><h2 id="f-platform">Platform</h2><ul><li><a href="website-seo-audit/">Website SEO Audit</a></li><li><a href="backlink-checker/">Backlink Explorer</a></li><li><a href="broken-link-checker/">Broken Link Checker</a></li><li><a href="keyword-research/">Keyword Research</a></li><li><a href="competitor-analysis/">Competitor Analysis</a></li><li><a href="ai-search-visibility/">AI Search Visibility</a></li><li><a href="aeo-geo/">AEO &amp; GEO</a></li></ul></nav>
-      <nav aria-labelledby="f-resources"><h2 id="f-resources">Resources</h2><ul><li><a href="seo-glossary/">SEO glossary</a></li><li><a href="website-seo-audit/#what-it-checks">Technical SEO checks</a></li><li><a href="backlink-checker/#link-building">Link-building guidance</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
-      <nav aria-labelledby="f-company"><h2 id="f-company">Company</h2><ul><li><a href="about/">About Scoutly</a></li><li><a href="about/#product-status">Product status</a></li><li><a href="about/#data-sources">Data sources</a></li><li><a href="login.html?mode=login">Log in</a></li></ul></nav>
     </div>
-    <div class="ft-mark" id="ftMark" aria-hidden="true">
-      <svg viewBox="0 0 1000 190">
-        <defs>
-          <linearGradient id="ftG" x1="0" x2="1"><stop offset="0" stop-color="#5ac8fa"/><stop offset=".5" stop-color="#2f5bff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient>
-          <radialGradient id="ftR"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-          <mask id="ftM" maskUnits="userSpaceOnUse" x="0" y="-40" width="1000" height="260"><circle id="ftC" cx="-300" cy="95" r="190" fill="url(#ftR)"/></mask>
-        </defs>
-        <text class="fm-o" x="500" y="168" text-anchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs">SCOUTLY</text>
-        <text class="fm-f" x="500" y="168" text-anchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs" mask="url(#ftM)">SCOUTLY</text>
-      </svg>
-    </div>
-    <div class="ft-b"><p>© 2026 Scoutly. All rights reserved. · Built by <a class="by-me" href="https://farsanaa.in" target="_blank" rel="noopener">Farsana N</a></p><p>Scoutly is in early access. Example findings and screenshots on these pages use fictional data; real audit results only appear in the app after a crawl.</p></div>
   </div>
+  <div class="ft-mark" id="ftMark" aria-hidden="true">
+    <svg viewBox="0 0 1000 190">
+      <defs>
+        <linearGradient id="ftG" x1="0" x2="1"><stop offset="0" stop-color="#5ac8fa"/><stop offset=".5" stop-color="#2f5bff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient>
+        <radialGradient id="ftR"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <mask id="ftM" maskUnits="userSpaceOnUse" x="0" y="-40" width="1000" height="260"><circle id="ftC" cx="-300" cy="95" r="190" fill="url(#ftR)"/></mask>
+      </defs>
+      <text class="fm-o" x="500" y="168" text-anchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs">SCOUTLY</text>
+      <text class="fm-f" x="500" y="168" text-anchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs" mask="url(#ftM)">SCOUTLY</text>
+    </svg>
+  </div>
+  <div class="ft-b"><div class="w ft-bi">
+    <p class="ft-bl"><a href="about/">About</a><a href="about/#product-status">Product status</a></p>
+    <p class="ft-bc">© 2026 Scoutly · Built by <a class="by-me" href="https://farsanaa.in" target="_blank" rel="noopener">Farsana N</a></p>
+    <a class="ft-up" href="#main">Back to top<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5 6 4.5 9 7.5"/></svg></a>
+  </div></div>
 </footer>
 
 <script src="assets/site.js"></script>
@@ -1722,6 +1753,7 @@ fqItems.forEach(function(d){var a=q('.a',d)[0];q('summary',d)[0].addEventListene
   fqItems.forEach(function(o){if(o!==d&&o.open)o.open=false});d.open=true;a.animate([{height:'0px',paddingBottom:'0px',opacity:0},{height:a.offsetHeight+'px',opacity:1}],{duration:340,easing:ease})})});
 
 /* ---------- footer: the wordmark lights up under the cursor; on touch it sweeps by itself ---------- */
+q('[data-demo]').forEach(function(b){b.addEventListener('click',function(){$('demoOpen').click()})});
 var ftEl=$('ft'),ftMark=$('ftMark'),ftC=$('ftC'),ftX=-300,ftY=95,ftTX=-300,ftTY=95,ftHover=false,ftVis=false;
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){ftVis=e[0].isIntersecting},{threshold:.15}).observe(ftEl);
 ftMark.addEventListener('pointermove',function(e){var r=ftMark.getBoundingClientRect();ftHover=true;ftTX=(e.clientX-r.left)/r.width*1000;ftTY=(e.clientY-r.top)/r.width*1000},{passive:true});
