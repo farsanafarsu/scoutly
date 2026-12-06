@@ -347,100 +347,61 @@ a{color:inherit;text-decoration:none}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,o
 .scan .btn{height:44px}.scan[aria-busy="true"] .btn{opacity:.7;pointer-events:none}.scan input[aria-invalid="true"]{color:var(--cr)}
 .msg{min-height:20px;margin-top:8px;font:500 13.5px/1.5 var(--M);color:var(--b);font-variant-numeric:tabular-nums}.msg.err{color:var(--cr)}.dk .msg{color:var(--sky)}.dk .msg.err{color:#ff9a9d}
 .note{font:400 13px/1.65 var(--T);color:var(--mu)}
-/* meet: light. The intro on the left; a conversation with Scoutly on the right that plays with the scroll */
-.mt{position:relative;overflow:clip;padding:10px 0 120px;background:var(--bg);color:var(--ink)}
-.mt>.w{position:relative}
-.mt-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:72px;align-items:center;padding-top:16px}
-.mt-hd{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
-.mt-badge{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:999px;background:#fff;border:1px solid var(--ln);box-shadow:0 10px 24px -14px rgba(10,26,74,.35);font:500 13px/1 var(--T);color:var(--sl)}
-.mt-av{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(47,91,255,.12)}
+/* meet: dark, centred. Scoutly speaks one finding at a time: the words fill in as you scroll, the key phrase lights up,
+   and the tool that found it grows in the row below (pinned on wide screens; on phones it rotates on its own) */
+.mt{position:relative;overflow:clip;background:var(--nv);color:#fff}
+.mt:before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,120%);height:80%;transform:translate(-50%,-40%);background:radial-gradient(closest-side,rgba(122,92,255,.2),rgba(47,91,255,.08) 55%,transparent);pointer-events:none}
+.mt-pin{position:relative;padding:clamp(90px,9vw,130px) 0}
+.mt-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.mt-badge{display:inline-flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border-radius:999px;border:1px solid rgba(127,160,255,.25);background:rgba(255,255,255,.04);font:500 13.5px/1.2 var(--T);color:rgba(214,224,255,.85)}
+.mt-av{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff}
 .mt-av img{width:22px;height:22px;border-radius:6px}
-.mt-av i{position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#3ddba5;box-shadow:0 0 0 2px #fff;animation:mtlive 2s ease-out infinite}
-@keyframes mtlive{0%{box-shadow:0 0 0 2px #fff,0 0 0 2px rgba(23,166,115,.5)}100%{box-shadow:0 0 0 2px #fff,0 0 0 9px rgba(23,166,115,0)}}
-.mt .dh{max-width:860px;margin-top:26px;font-size:clamp(34px,4.3vw,68px);line-height:1.02;color:var(--ink)}
-.mt .dh>span{text-wrap:balance}
-.mt .dh>span:first-child{font-size:max(.4em,17px);font-weight:500;line-height:1.2;letter-spacing:-.01em;color:var(--sl)}
-.mt .dh .l2{margin-top:.14em;font-size:1em;color:var(--ink)}
-.mt .dh .l2 .hl{color:var(--b)}
-.mt-lede{max-width:520px;margin-top:22px;font:400 17px/1.6 var(--T);color:var(--sl);text-wrap:balance}
-.mt-promise{display:grid;gap:12px;margin-top:26px}
-.mt-promise li{display:inline-flex;align-items:center;gap:10px;font:500 13.5px/1 var(--T);color:var(--ink)}
-.mt-promise li:before{content:"";width:18px;height:18px;border-radius:50%;background:rgba(23,166,115,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5.2 9.3l2.5 2.5 5.1-5.4' fill='none' stroke='%230f8a5c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
-.mt-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:34px}
+.mt-av i{position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#17a673;box-shadow:0 0 0 2px var(--nv);animation:hxlive 2s ease-out infinite}
+.mq-stage{display:grid;width:100%;max-width:1180px;margin-top:clamp(34px,4vw,54px)}
+.mq-q{grid-area:1/1;align-self:center;margin:0;opacity:0;transform:translateY(26px);filter:blur(8px);visibility:hidden;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .6s ease,visibility 0s .8s}
+.mq-q.on{opacity:1;transform:none;filter:none;visibility:visible;transition-delay:0s}
+.mq-q blockquote{margin:0}
+.mq-q p{font:500 clamp(26px,3.2vw,52px)/1.18 var(--D);letter-spacing:-.025em;color:#fff;text-wrap:balance}
+.mq-q em{font-style:normal;color:#a9b8ff}
+.mq-w{color:rgba(214,224,255,.22);transition:color .35s ease}.mq-w.lit{color:#fff}
+.mq-q em .mq-w.lit{color:#a9b8ff;text-shadow:0 0 28px rgba(122,92,255,.45)}
+.mq-q figcaption{display:flex;justify-content:center;gap:10px;margin-top:clamp(22px,2.4vw,34px);font:500 clamp(15px,1.15vw,18px)/1.3 var(--T)}
+.mq-q figcaption b{font-weight:600;color:#fff}.mq-q figcaption span{color:rgba(214,224,255,.55)}
+.mq-avs{display:flex;align-items:flex-end;justify-content:center;gap:14px;height:104px;margin-top:clamp(28px,3vw,40px)}
+.mq-av{display:grid;place-items:center;width:64px;height:64px;padding:0;border:0;border-radius:16px;cursor:pointer;color:#fff;
+  background:radial-gradient(80% 80% at 30% 20%,color-mix(in srgb,var(--c) 55%,#fff 10%),color-mix(in srgb,var(--c) 30%,#0a1230));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);opacity:.5;filter:saturate(.6);transition:width .5s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s,box-shadow .4s,border-radius .5s}
+.mq-av svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:width .5s,height .5s}
+.mq-av:hover{opacity:.85}
+.mq-av.on{width:100px;height:100px;border-radius:22px;opacity:1;filter:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 24px 50px -18px var(--c)}
+.mq-av.on svg{width:38px;height:38px}
+.mq-av:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.mt-acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 20px;margin-top:clamp(30px,3vw,44px)}
 .mt-go{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 7px 0 22px;border-radius:999px;background:#fff;color:var(--nv);font:600 14.5px/1 var(--T);transition:box-shadow .25s}
 .mt-go span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--b);color:#fff;transition:transform .25s}
 .mt-go:hover{box-shadow:0 14px 34px -12px rgba(90,200,250,.65)}.mt-go:hover span{transform:translateX(3px)}
-.mt .mt-go{background:var(--nv);color:#fff}.mt .mt-go:hover{box-shadow:0 14px 34px -12px rgba(47,91,255,.6)}
-.mt-link{display:inline-flex;align-items:center;gap:8px;padding:12px 6px;font:600 14px/1 var(--T);color:var(--ink);transition:color .25s,gap .25s}
-.mt-link:hover{color:var(--b);gap:12px}
-@media(prefers-reduced-motion:reduce){.mt-av i{animation:none}}
-/* pinned on desktop: the section holds while the conversation plays */
-.mt.mt-pin{height:320vh;padding:0}
-.mt.mt-pin>.w{position:sticky;top:0;height:100vh;height:100svh;padding-top:72px;align-content:center}
-/* the chat window */
-.ch{display:flex;flex-direction:column;border-radius:24px;background:#fff;border:1px solid var(--ln);box-shadow:0 60px 110px -50px rgba(10,26,74,.45),0 0 0 8px rgba(255,255,255,.5);overflow:hidden}
-.mt-pin .ch{height:min(600px,calc(100vh - 150px))}
-.ch-hd{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--ln);background:linear-gradient(180deg,#fff,#f7f9fd)}
-.ch-av{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(47,91,255,.1)}
-.ch-av img{width:30px;height:30px;border-radius:8px}
-.ch-av i{position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;background:#17a673;box-shadow:0 0 0 2px #fff}
-.ch-who b{display:block;font:600 16px/1.2 var(--T);color:var(--ink)}
-.ch-who small{display:block;margin-top:3px;font:400 13px/1.2 var(--T);color:var(--sl)}
-.ch-live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(23,166,115,.1);font:600 12px/1 var(--T);font-style:normal;color:#0f8a5c}
-.ch-live:before{content:"";width:6px;height:6px;border-radius:50%;background:#17a673;animation:mtlive 2s ease-out infinite}
-.ch-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;overflow:hidden;background:radial-gradient(60% 40% at 80% 0%,rgba(47,91,255,.05),transparent 70%)}
-.mt-pin .ch-body:before{content:"";position:absolute;left:0;right:0;top:0;height:60px;z-index:1;background:linear-gradient(180deg,#fff,transparent);pointer-events:none}
-.ch-list{display:flex;flex-direction:column;gap:12px}
-.m{display:none;max-width:86%;font:400 15px/1.5 var(--T)}
-.m.on{display:block;animation:chin .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes chin{from{opacity:0;transform:translateY(12px) scale(.98)}}
-.m p+p{margin-top:6px}
-.m b{font-weight:600}
-.m.me{align-self:flex-end;padding:11px 15px;border-radius:18px 18px 4px 18px;background:var(--b);color:#fff;box-shadow:0 10px 24px -14px rgba(47,91,255,.8)}
-.m.bot{align-self:flex-start;padding:12px 15px;border-radius:18px 18px 18px 4px;background:#f1f4fb;color:var(--ink)}
-.m.card{width:86%;padding:14px 16px;background:#fff;border:1px solid color-mix(in srgb,var(--c) 28%,var(--ln));border-left:3px solid var(--c);box-shadow:0 16px 30px -24px rgba(10,26,74,.5)}
-.m.card .ck{display:flex;justify-content:space-between;font:600 12.5px/1 var(--T);color:var(--c)}
-.m.card .ck em{font-style:normal;color:var(--mu)}
-.m.card>b{display:block;margin-top:8px;font:600 16px/1.3 var(--T);color:var(--ink)}
-.m.card>span{display:block;margin-top:4px;font-size:14px;color:var(--sl)}
-.ch-code{display:inline-block;margin-top:10px;padding:4px 9px;border-radius:999px;background:rgba(229,72,77,.08);font:600 12px/1.2 var(--T);color:#cc3439}
-.ch-path{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
-.ch-path span{padding:4px 8px;border-radius:6px;background:rgba(122,92,255,.08);font:500 12px/1 var(--T);color:#5b3fd9}
-.ch-path span+span:before{content:"›";margin:0 6px 0 -2px;color:var(--mu)}
-.ch-diff{display:grid;gap:3px;margin-top:10px;padding:8px 10px;border-radius:10px;background:#f6f8fc;border:1px solid var(--ln);font:500 13px/1.35 var(--T)}
-.ch-diff del{color:#cc3439}.ch-diff del:before{content:"− "}
-.ch-diff ins{color:#0f8a5c;text-decoration:none}.ch-diff ins:before{content:"+ "}
-.ch-crawl{margin-top:10px}
-.ch-crawl>i{display:block;height:6px;border-radius:6px;background:rgba(10,26,74,.08);overflow:hidden}
-.ch-crawl>i>i{display:block;width:0;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--b),var(--sky))}
-.ch-crawl span{display:block;margin-top:6px;font-size:13px;color:var(--sl)}
-.ch-sev{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.ch-sev span{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid var(--ln);font:600 12.5px/1 var(--T);color:var(--ink)}
-.ch-sev span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
-.ch-ok{position:relative;padding-left:28px}
-.ch-ok:before{content:"✓";position:absolute;left:0;top:1px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#17a673;color:#fff;font:700 11px/1 var(--T)}
-.m.ty{padding:14px 16px;border-radius:18px 18px 18px 4px;background:#f1f4fb;align-self:flex-start}
-.m.ty.on{display:flex;gap:5px}
-.m.ty i{width:7px;height:7px;border-radius:50%;background:#9aa6c2;animation:chdot 1.2s ease-in-out infinite}
-.m.ty i:nth-child(2){animation-delay:.15s}.m.ty i:nth-child(3){animation-delay:.3s}
-@keyframes chdot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-.ch-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 14px 14px;padding:10px 10px 10px 16px;border:1px solid var(--ln);border-radius:14px;font:400 14.5px/1 var(--T);color:var(--mu)}
-.ch-ft i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--b)}
-.ch-ft svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ch-note{margin-top:12px;text-align:right;font:500 12px/1 var(--T);color:var(--mu)}
-@media(max-width:1100px){.mt-in{grid-template-columns:minmax(0,1fr);gap:44px}.ch-wrap{max-width:600px}}
-@media(max-width:560px){.m{max-width:92%;font-size:14.5px}.m.card{width:100%}.ch-body{padding:14px}}
-@media(prefers-reduced-motion:reduce){.m.on{animation:none}.m.ty i,.ch-live:before{animation:none}}
+.mt-link{display:inline-flex;align-items:center;gap:8px;padding:12px 6px;font:600 14px/1 var(--T);color:#fff;transition:gap .25s,color .25s}
+.mt-link:hover{color:#8fb0ff;gap:12px}
+.mq-note{margin-top:22px;font:500 12px/1 var(--T);color:rgba(214,224,255,.4)}
+/* pinned: the section is tall, the stage holds still while the five findings play */
+.mt.mt-pinned{height:calc(100vh + 5*85vh)}
+.mt-pinned .mt-pin{position:sticky;top:0;display:flex;align-items:center;height:100vh;height:100svh;padding:64px 0 0}
+.mt-pinned .mt-in{width:100%}
+@media(max-width:600px){.mq-avs{gap:10px;height:80px}.mq-av{width:46px;height:46px;border-radius:12px}.mq-av svg{width:20px;height:20px}.mq-av.on{width:72px;height:72px;border-radius:18px}.mq-av.on svg{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.mt-av i{animation:none}.mq-q{transition:none}.mq-w{color:inherit}}
 
 /* tunnel */
-.tn{position:relative;background:var(--bg)}
+.tn{position:relative;background:var(--nv);color:#fff}
+.tn .dh{color:#fff}
+.tn-pin:before{background:radial-gradient(40% 40% at 50% 50%,rgba(47,91,255,.22),transparent 70%)!important}
 .js .tn{height:460vh}
 .tn-pin{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;text-align:center}
 .js .tn-pin{position:sticky;top:0}
 .tn-pin:before{content:"";position:absolute;inset:0;background:radial-gradient(40% 40% at 50% 50%,rgba(47,91,255,.1),transparent 70%)}
 .tn-field{position:absolute;inset:0;perspective:900px;overflow:hidden}
-.tn-chip{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:64px;height:64px;margin:-32px;border-radius:12px;background:linear-gradient(145deg,#fff,#dfe5f1);box-shadow:inset 0 0 0 1px rgba(10,26,74,.08),0 18px 30px -16px rgba(10,26,74,.35);font:600 14.5px/1 var(--M);color:var(--b);will-change:transform,opacity;font-variant-numeric:tabular-nums}
+.tn-chip{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:64px;height:64px;margin:-32px;border-radius:12px;background:linear-gradient(145deg,#16245e,#0b1438);box-shadow:inset 0 0 0 1px rgba(127,160,255,.22),0 18px 30px -16px rgba(0,0,0,.8);font:600 14.5px/1 var(--M);color:var(--b);will-change:transform,opacity;font-variant-numeric:tabular-nums}
 .tn-chip.b{background:linear-gradient(145deg,#4d74ff,#1f45d6);color:#fff}
+.tn-chip{color:#8fb0ff}.tn-chip small{color:rgba(214,224,255,.45)!important}.tn-count{color:rgba(214,224,255,.5)!important}.tn-count b{color:#fff!important}
 .tn-chip small{position:absolute;left:110%;top:30%;white-space:nowrap;font:500 9.5px/1.3 var(--M);letter-spacing:0;color:var(--mu);font-variant-numeric:tabular-nums}
 .tn-st{grid-area:1/1;position:relative;z-index:2;max-width:760px;padding:0 24px;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .js .tn-st{opacity:0;transform:translateY(24px) scale(.98);pointer-events:none}.js .tn-st.on{opacity:1;transform:none;pointer-events:auto}
@@ -855,8 +816,7 @@ html:not(.js) .ax-lines li,.ax.ax-static .ax-lines li{position:static;grid-area:
 .fin .acts .btn{height:54px;padding:0 26px}
 /* horizontal cards */
 .hz{position:relative}
-/* light/dark changes: the next section rises over the last like a sheet, with large rounded top corners (no gradient) */
-.mt,.hz,#faq{--sheet:clamp(28px,4vw,56px);z-index:3;margin-top:calc(var(--sheet)*-1);border-radius:var(--sheet) var(--sheet) 0 0;box-shadow:0 -24px 60px -40px rgba(5,10,31,.55)}
+/* the page is one continuous dark surface: sections meet edge to edge, no sheets or seams */
 .mt,.hz{overflow:clip}
 .hz-pin{position:relative;overflow:hidden;padding:110px 0}
 .hz-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:48px;align-items:center}
@@ -1441,39 +1401,26 @@ requestAnimationFrame(frame);
 </div></section>
 
 <!-- 3. MEET SCOUTLY: a live scan of a sample page; one finding is explained as what, where and how -->
-<section class="mt" id="meet" aria-labelledby="meetTitle"><div class="w mt-in">
-  <div class="mt-hd">
-    <p class="mt-badge" data-rv><span class="mt-av" aria-hidden="true"><img src="assets/scoutly-mark.svg" alt="" width="22" height="22"><i></i></span>Meet your SEO investigation partner</p>
-    <h2 class="dh" id="meetTitle"><span data-scr>Hi, I’m Scoutly.</span> <span class="l2" data-scr>Let’s find your next <span class="hl">growth opportunity.</span></span></h2>
-    <p class="mt-lede" data-rv>I explore your website, check the signals that matter and turn scattered SEO data into one clear action plan.</p>
-    <ul class="mt-promise" data-rv><li>Findings in plain language</li><li>A clear place to start</li><li>Fixes you can re-check</li></ul>
-    <div class="mt-acts" data-rv><a class="mt-go" href="login.html">Let Scoutly investigate<span aria-hidden="true">→</span></a><a class="mt-link" href="#how">See how it works <span aria-hidden="true">→</span></a></div>
-  </div>
-  <div class="ch-wrap">
-    <div class="ch" id="ch" role="group" aria-label="Example conversation with Scoutly">
-      <div class="ch-hd"><span class="ch-av" aria-hidden="true"><img src="assets/scoutly-mark.svg" alt="" width="30" height="30"><i></i></span><span class="ch-who"><b>Scoutly</b><small id="chSt">Online</small></span><em class="ch-live">Live</em></div>
-      <div class="ch-body"><div class="ch-list">
-        <div class="m bot" data-at="0"><p>Hi, I’m Scoutly. Share a website and I’ll find what’s holding it back.</p></div>
-        <div class="m me" data-at=".04"><p>Can you take a look at yourwebsite.com?</p></div>
-        <div class="m ty" data-at=".08" data-end=".14" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="m bot" data-at=".14"><p>On it. I’m crawling your pages now.</p><div class="ch-crawl"><i><i id="chBar"></i></i><span><b id="chPages">0</b> of 25 pages</span></div></div>
-        <div class="m ty" data-at=".32" data-end=".37" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="m bot" data-at=".37"><p>Done. I found <b>37 opportunities</b>. Here’s the one to fix first.</p><p class="ch-sev"><span style="--c:#e5484d">4 high</span><span style="--c:#e08a00">12 medium</span><span style="--c:#2f9fd8">21 ideas</span></p></div>
-        <div class="m bot card" data-at=".47" style="--c:#e5484d"><p class="ck">What<em>01</em></p><b>A broken link</b><span>A link on your blog points to a page that no longer exists.</span><code class="ch-code">404 · Page not found</code></div>
-        <div class="m bot card" data-at=".56" style="--c:#7a5cff"><p class="ck">Where<em>02</em></p><b>/journal · “Read our SEO guide”</b><p class="ch-path"><span>yourwebsite.com</span><span>journal</span><span>paragraph 2</span><span>link</span></p></div>
-        <div class="m bot card" data-at=".65" style="--c:#17a673"><p class="ck">How<em>03</em></p><b>Point it to the live guide</b><p class="ch-diff"><del>/old-seo-guide</del><ins>/guides/seo</ins></p></div>
-        <div class="m me" data-at=".75"><p>Fixed it. Can you check?</p></div>
-        <div class="m ty" data-at=".79" data-end=".85" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="m bot" data-at=".85"><p class="ch-ok">Re-checked: the link now returns <b>200 OK</b>.</p><p>That’s one done, <b>36</b> to go on your action plan.</p></div>
-      </div></div>
-      <div class="ch-ft" aria-hidden="true"><span>Ask Scoutly about your site…</span><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
+<section class="mt dk" id="meet" aria-labelledby="meetTitle">
+  <div class="mt-pin">
+    <div class="w mt-in">
+      <p class="mt-badge"><span class="mt-av" aria-hidden="true"><img src="assets/scoutly-mark.svg" alt="" width="22" height="22"><i></i></span><span id="meetTitle">Hi, I’m Scoutly, your SEO investigation partner</span></p>
+      <div class="mq-stage" aria-live="polite">
+      <figure class="mq-q on" data-mq="0"><blockquote><p>“Your blog links to a page that no longer exists. <em>Point it to the live guide</em> and I’ll re-check it in seconds.”</p></blockquote><figcaption><b>Scoutly</b><span>on Website SEO audit</span></figcaption></figure>
+      <figure class="mq-q" data-mq="1"><blockquote><p>““seo dashboard” gets 1.6k searches a month and your rivals rank for it. <em>One focused page could put you on page one.</em>”</p></blockquote><figcaption><b>Scoutly</b><span>on Keyword research</span></figcaption></figure>
+      <figure class="mq-q" data-mq="2"><blockquote><p>“You gained 12 backlinks this week, <em>but two of your best ones now land on a 404.</em> Redirect them to keep their value.”</p></blockquote><figcaption><b>Scoutly</b><span>on Backlink explorer</span></figcaption></figure>
+      <figure class="mq-q" data-mq="3"><blockquote><p>“Your pricing page slipped from #3 to #6 after the title change. <em>Put the keyword back in the title</em> and watch it recover.”</p></blockquote><figcaption><b>Scoutly</b><span>on Rank tracking</span></figcaption></figure>
+      <figure class="mq-q" data-mq="4"><blockquote><p>“AI answers about your topic cite a competitor’s guide, <em>not yours.</em> Here’s what their page covers that yours doesn’t.”</p></blockquote><figcaption><b>Scoutly</b><span>on AI search visibility</span></figcaption></figure>
+      </div>
+      <div class="mq-avs" role="group" aria-label="What Scoutly investigates"><button type="button" class="mq-av on" style="--c:#f5b53d" data-mq="0" aria-label="Website SEO audit" aria-current="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></button><button type="button" class="mq-av" style="--c:#6f8dff" data-mq="1" aria-label="Keyword research"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="mq-av" style="--c:#3ddba5" data-mq="2" aria-label="Backlink explorer"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></button><button type="button" class="mq-av" style="--c:#a98bff" data-mq="3" aria-label="Rank tracking"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></button><button type="button" class="mq-av" style="--c:#5ac8fa" data-mq="4" aria-label="AI search visibility"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></button></div>
+      <div class="mt-acts"><a class="mt-go" href="login.html">Let Scoutly investigate<span aria-hidden="true">→</span></a><a class="mt-link" href="#how">See how it works <span aria-hidden="true">→</span></a></div>
+      <p class="mq-note">Illustrative examples · sample data</p>
     </div>
-    <p class="ch-note">Illustrative example · sample data</p>
   </div>
-</div></section>
+</section>
 
 <!-- 4. HOW IT WORKS: pinned tunnel -->
-<section class="tn" id="how" aria-labelledby="howTitle">
+<section class="tn dk" id="how" aria-labelledby="howTitle">
   <div class="tn-pin">
     <div class="tn-field" id="tnField" aria-hidden="true"></div>
     <div class="tn-st" data-tn="0"><p class="lbl">How Scoutly works</p><h2 class="dh sm" id="howTitle"><span data-scr>From website URL</span> <span class="l2" data-scr>to actionable insights.</span></h2><p class="tx c">Four steps, from the first crawl to tracking progress across audits.</p></div>
@@ -1729,16 +1676,25 @@ if('IntersectionObserver' in window){
 }else q('[data-rv]').forEach(function(e){e.classList.add('in')});
 function count(el){if(RM)return;var to=+el.dataset.to,t0=performance.now();(function f(now){var p=clamp((now-t0)/1400,0,1),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=(v<10?'0':'')+v;if(p<1)requestAnimationFrame(f)})(t0)}
 
-/* ---------- meet: a conversation with Scoutly that plays with the scroll (pinned on desktop); messages show from their data-at,
-   typing bubbles only until data-end, and the crawl bar fills while Scoutly crawls ---------- */
-var mtSec=$('meet'),chM=q('.m',mtSec),chBar=$('chBar'),chPages=$('chPages'),chSt=$('chSt'),mtWide=matchMedia('(min-width:1101px)'),mtPinned=false,chLast=-1;
-function chSet(p){if(Math.abs(p-chLast)<.002)return;chLast=p;
-  chM.forEach(function(m){var at=+m.getAttribute('data-at'),end=m.hasAttribute('data-end')?+m.getAttribute('data-end'):9;m.classList.toggle('on',p>=at&&p<end)});
-  var c=band(p,.14,.32);chBar.style.width=(c*100).toFixed(1)+'%';chPages.textContent=Math.round(25*c);
-  chSt.textContent=p>=.85?'1 fixed · 36 to go':p>=.37?'Found 37 opportunities':p>=.14?'Crawling yourwebsite.com…':p>=.04?'Reading your message…':'Online'}
-function mtMode(){var on=!RM&&mtWide.matches;if(on!==mtPinned){mtPinned=on;mtSec.classList.toggle('mt-pin',on)}if(!on)chSet(1)}
+/* ---------- meet: Scoutly speaks one finding at a time. Pinned on wide screens: each finding owns a stretch of the scroll,
+   its words fill in (eased, so it stays smooth) and the next finding takes over. Elsewhere it rotates every 6s. Tool tiles jump to a finding ---------- */
+var mtSec=$('meet'),mqQ=q('.mq-q',mtSec),mqA=q('.mq-av',mtSec),mqW=[],mtWide=matchMedia('(min-width:901px)'),mtPinned=false,mqCur=-1,mqT=0,mqS=0,mqTimer=0;
+mqQ.forEach(function(f,i){var p=q('p',f)[0],tw=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),ns=[],t;while((t=tw.nextNode()))ns.push(t);
+  ns.forEach(function(n){var fr=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){fr.appendChild(document.createTextNode(w));return}
+    var sp=document.createElement('span');sp.className='mq-w';sp.textContent=w;fr.appendChild(sp)});n.parentNode.replaceChild(fr,n)});
+  mqW[i]=q('.mq-w',p)});
+function mqShow(k){if(k===mqCur)return;mqCur=k;mqQ.forEach(function(f,i){f.classList.toggle('on',i===k)});mqA.forEach(function(a,i){a.classList.toggle('on',i===k);if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+function mqFill(k,f){var ws=mqW[k],n=Math.round(f*ws.length);ws.forEach(function(w,i){w.classList.toggle('lit',i<n)})}
+function mqAuto(){clearInterval(mqTimer);mqTimer=setInterval(function(){var k=(mqCur+1)%mqQ.length;mqShow(k);mqFill(k,1)},6000)}
+function mtMode(){var on=!RM&&mtWide.matches;if(on===mtPinned&&mqCur>=0)return;mtPinned=on;mtSec.classList.toggle('mt-pinned',on);
+  if(on){clearInterval(mqTimer);meetScroll()}else{mqW.forEach(function(ws,i){mqFill(i,1)});mqShow(Math.max(mqCur,0));if(!RM)mqAuto()}}
 mtMode();addEventListener('resize',mtMode);
-function meetScroll(){if(!mtPinned)return;var r=mtSec.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;chSet(band(prog(mtSec),0,.95))}
+mqA.forEach(function(a,i){a.addEventListener('click',function(){if(mtPinned){var y=mtSec.getBoundingClientRect().top+scrollY,d=mtSec.offsetHeight-innerHeight;scrollTo({top:y+d*(i+.72)/mqQ.length,behavior:'smooth'})}else{mqShow(i);mqFill(i,1);mqAuto()}})});
+function meetScroll(){if(!mtPinned)return;var r=mtSec.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;mqT=prog(mtSec)}
+/* eased follow: the fill glides toward the scroll position instead of jumping with each wheel tick */
+(function mqLoop(){requestAnimationFrame(mqLoop);if(!mtPinned)return;var r=mtSec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  mqS+=(mqT-mqS)*.12;if(Math.abs(mqT-mqS)<.0004)mqS=mqT;
+  var n=mqQ.length,x=Math.min(mqS*n,n-.0001),k=Math.floor(x);mqShow(k);mqFill(k,ss(.05,.72,x-k));if(k>0)mqFill(k-1,1)})();
 
 /* ---------- 1. hero: a dark Scoutly dashboard rises out of the glowing horizon as you scroll; the light builds with it ---------- */
 function band(p,a,b){return clamp((p-a)/(b-a),0,1)}
